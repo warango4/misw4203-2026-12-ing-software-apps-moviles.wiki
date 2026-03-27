@@ -85,8 +85,6 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 | T9 | Crear pruebas unitarias para el flujo de creacion de album            | Por asignar | 2 pts      |
 
 
----
-
 ### HU08 - Asociar tracks con un album
 
 **Como** coleccionista **quiero** agregar tracks a un album **para** actualizar el catalogo.
