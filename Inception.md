@@ -1,4 +1,4 @@
-# Inception - Backlog de Producto y Diseno UX/UI
+# Backlog de Producto y Diseno UX/UI
 
 ## Criterios de estimacion (Story Points - escala Fibonacci)
 
