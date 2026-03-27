@@ -45,10 +45,10 @@ El equipo tendra una sesion semanal los dias martes a las 6:00 p. m. (hora COL).
 
 ## Secciones del proyecto
 
-- [Inception](#)
-- [Sprint 1](#)
-- [Sprint 2](#)
-- [Sprint 3](#)
+- [Inception](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Inception)
+- [Sprint 1](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Sprint-1)
+- [Sprint 2](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Sprint-2)
+- [Sprint 3](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Sprint-3)
 
 ## Repositorio Backend de referencia
 
