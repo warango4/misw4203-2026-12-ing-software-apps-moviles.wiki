@@ -1,5 +1,3 @@
-# Sprint 1
-
 ## Objetivo del Sprint
 
 Implementar HU01 y HU02: catalogo de albumes y detalle de album.
