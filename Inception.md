@@ -34,11 +34,11 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 
 ### Distribucion por Sprint
 
-| Sprint   | HUs incluidas        | Story Points | Total acumulado HUs |
-|----------|----------------------|--------------|---------------------|
-| Sprint 1 | HU01, HU02           | - pts        | 2 HUs               |
-| Sprint 2 | HU03, HU04, HU05     | - pts        | 5 HUs               |
-| Sprint 3 | HU06, HU07, HU08     | - pts        | 8 HUs               |
+| Sprint   | HUs incluidas        | Total acumulado HUs |
+|----------|----------------------|---------------------|
+| Sprint 1 | HU01, HU02           | 2 HUs               |
+| Sprint 2 | HU03, HU04, HU05     | 5 HUs               |
+| Sprint 3 | HU06, HU07, HU08     | 8 HUs               |
 
 ---
 
