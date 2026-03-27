@@ -1,5 +1,3 @@
-# Sprint 3
-
 ## Objetivo del Sprint
 
 Implementar HU06, HU07 y HU08: detalle de coleccionista, creacion de album y asociacion de tracks.
