@@ -1,1 +1,139 @@
-Page
+# Inception - Backlog de Producto y Diseno UX/UI
+
+## Criterios de estimacion (Story Points - escala Fibonacci)
+
+| Puntos | Descripcion |
+|--------|-------------|
+| 1      | Tarea sin complejidad |
+| 2      | Tarea simple con bajo riesgo |
+| 3      | Tarea de complejidad media |
+| 5      | Tarea compleja |
+| 8      | Tarea de alta complejidad o con riesgo tecnico |
+
+---
+
+## Backlog de Producto
+
+Las historias HU01 a HU06 corresponden a funcionalidades de consulta sobre el catalogo de albumes, artistas y coleccionistas, y el backend ya provee los endpoints necesarios para su implementacion.
+
+Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y asociacion de datos) que requieren verificacion previa del estado de los endpoints en el backend.
+
+### Resumen del Backlog
+
+| HU   | Nombre                                    | Story Points | Iteracion | Tipo de actor   |
+|------|-------------------------------------------|--------------|-----------|-----------------|
+| HU01 | Consultar catalogo de albumes             |              | Sprint 1  | Usuario visitante |
+| HU02 | Consultar la informacion detallada de un album |         | Sprint 1  | Usuario visitante |
+| HU03 | Consultar el listado de artistas          |              | Sprint 2  | Usuario visitante |
+| HU04 | Consultar la informacion detallada de un artista |       | Sprint 2  | Usuario visitante |
+| HU05 | Consultar listado de coleccionistas       |              | Sprint 2  | Usuario visitante |
+| HU06 | Consultar la informacion detallada de un coleccionista |   | Sprint 3 | Usuario visitante |
+| HU07 | Crear un album                            |              | Sprint 3  | Coleccionista |
+| HU08 | Asociar tracks con un album               |              | Sprint 3  | Coleccionista |
+| **Total** |                                      |              |           |               |
+
+### Distribucion por Sprint
+
+| Sprint   | HUs incluidas        | Story Points | Total acumulado HUs |
+|----------|----------------------|--------------|---------------------|
+| Sprint 1 | HU01, HU02           | - pts        | 2 HUs               |
+| Sprint 2 | HU03, HU04, HU05     | - pts        | 5 HUs               |
+| Sprint 3 | HU06, HU07, HU08     | - pts        | 8 HUs               |
+
+---
+
+## Detalle de Historias de Usuario
+### HU01 - XXX
+
+### HU02 - XXX
+
+### HU03 - XXX
+
+### HU04 - XXX
+
+### HU05 - XXX
+
+### HU06 - XXX
+
+### HU07 - Crear un album
+
+**Como** coleccionista **quiero** agregar un album al listado.
+
+**Story Points:** 5  
+**Iteracion:** Sprint 3  
+
+#### Criterios de aceptacion
+
+- El coleccionista puede ingresar los datos del album desde un formulario en la app.
+- Los campos obligatorios son: nombre, genero, sello discografico, descripcion, fecha de lanzamiento y URL de la portada.
+- Al guardar exitosamente, el nuevo album aparece en el catalogo (HU01).
+- Si la peticion falla, se muestra un mensaje de error al usuario.
+- Los campos vacios u obligatorios sin llenar muestran validacion visual antes de enviar.
+
+#### Tareas
+
+| #  | Tarea                                                                 | Responsable | Estimacion |
+|----|-----------------------------------------------------------------------|-------------|------------|
+| T1 | Verificar si el endpoint `POST /albums` existe en el backend          | Por asignar | 1 pt       |
+| T2 | Implementar entidad y repositorio `Album` en backend                  | Por asignar | 2 pts      |
+| T3 | Implementar servicio y controlador `POST /albums`                     | Por asignar | 2 pts      |
+| T4 | Crear formulario de creacion de album en Android                      | Por asignar | 3 pts      |
+| T5 | Implementar ViewModel para HU07 con manejo de estado                  | Por asignar | 2 pts      |
+| T6 | Implementar llamada `POST /albums`                                    | Por asignar | 2 pts      |
+| T7 | Implementar validacion de campos obligatorios en el formulario        | Por asignar | 2 pts      |
+| T8 | Implementar manejo de errores y mensajes al usuario                   | Por asignar | 1 pt       |
+| T9 | Crear pruebas unitarias para el flujo de creacion de album            | Por asignar | 2 pts      |
+
+
+---
+
+### HU08 - Asociar tracks con un album
+
+**Como** coleccionista **quiero** agregar tracks a un album **para** actualizar el catalogo.
+
+**Story Points:** 5  
+**Iteracion:** Sprint 3  
+
+#### Criterios de aceptacion
+
+- Desde el detalle de un album (HU02), el coleccionista puede agregar un nuevo track.
+- Los campos del track son: nombre, duracion y URL del recurso de audio.
+- Al guardar exitosamente, el track aparece en el listado de tracks del album.
+- Si la peticion falla, se muestra un mensaje de error al usuario.
+- Los campos vacios u obligatorios sin llenar muestran validacion visual antes de enviar.
+
+#### Tareas
+
+| #   | Tarea                                                                          | Responsable | Estimacion |
+|-----|--------------------------------------------------------------------------------|-------------|------------|
+| T1  | Verificar si el endpoint `POST /albums/:id/tracks` existe en el backend        | Por asignar | 1 pt       |
+| T2  | Implementar entidad y repositorio `Track` en backend                           | Por asignar | 2 pts      |
+| T3  | Implementar servicio y controlador `POST /albums/:id/tracks`                   | Por asignar | 2 pts      |
+| T4  | Crear formulario de asociacion de track a album en Android                     | Por asignar | 3 pts      |
+| T5  | Implementar ViewModel para HU08 con manejo de estado                           | Por asignar | 2 pts      |
+| T6  | Implementar llamada `POST /albums/:id/tracks`                                  | Por asignar | 2 pts      |
+| T7  | Implementar validacion de campos obligatorios en el formulario                 | Por asignar | 2 pts      |
+| T8  | Implementar manejo de errores y mensajes al usuario                            | Por asignar | 1 pt       |
+| T9  | Crear pruebas unitarias para el flujo de asociacion de track                   | Por asignar | 2 pts      |
+
+
+---
+
+## Diseno UX/UI
+
+El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, componentes graficos y transiciones que soportan las 8 historias de usuario.
+
+**Enlace al prototipo:** [Insertar enlace aqui]
+
+### Pantallas incluidas en el prototipo
+
+| HU   | Pantalla(s)                                                      |
+|------|------------------------------------------------------------------|
+| HU01 | Pantalla principal - Catalogo de albumes (RecyclerView + cards) |
+| HU02 | Detalle de album (portada, descripcion, tracks, performers)      |
+| HU03 | Listado de artistas (RecyclerView + cards)                       |
+| HU04 | Detalle de artista (foto, descripcion, albumes asociados)        |
+| HU05 | Listado de coleccionistas (RecyclerView + cards)                 |
+| HU06 | Detalle de coleccionista (datos, albumes y artistas favoritos)   |
+| HU07 | Formulario de creacion de album (campos + validacion)            |
+| HU08 | Formulario de asociacion de track a album (campos + validacion)  |
