@@ -78,11 +78,10 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 | T2 | Implementar entidad y repositorio `Album` en backend                  | Por asignar | 2 pts      |
 | T3 | Implementar servicio y controlador `POST /albums`                     | Por asignar | 2 pts      |
 | T4 | Crear formulario de creacion de album en Android                      | Por asignar | 3 pts      |
-| T5 | Implementar ViewModel para HU07 con manejo de estado                  | Por asignar | 2 pts      |
-| T6 | Implementar llamada `POST /albums`                                    | Por asignar | 2 pts      |
-| T7 | Implementar validacion de campos obligatorios en el formulario        | Por asignar | 2 pts      |
-| T8 | Implementar manejo de errores y mensajes al usuario                   | Por asignar | 1 pt       |
-| T9 | Crear pruebas unitarias para el flujo de creacion de album            | Por asignar | 2 pts      |
+| T5 | Implementar llamada `POST /albums`                                    | Por asignar | 2 pts      |
+| T6 | Implementar validacion de campos obligatorios en el formulario        | Por asignar | 2 pts      |
+| T7 | Implementar manejo de errores y mensajes al usuario                   | Por asignar | 1 pt       |
+| T8 | Crear pruebas unitarias para el flujo de creacion de album            | Por asignar | 2 pts      |
 
 
 ### HU08 - Asociar tracks con un album
@@ -108,11 +107,10 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 | T2  | Implementar entidad y repositorio `Track` en backend                           | Por asignar | 2 pts      |
 | T3  | Implementar servicio y controlador `POST /albums/:id/tracks`                   | Por asignar | 2 pts      |
 | T4  | Crear formulario de asociacion de track a album en Android                     | Por asignar | 3 pts      |
-| T5  | Implementar ViewModel para HU08 con manejo de estado                           | Por asignar | 2 pts      |
-| T6  | Implementar llamada `POST /albums/:id/tracks`                                  | Por asignar | 2 pts      |
-| T7  | Implementar validacion de campos obligatorios en el formulario                 | Por asignar | 2 pts      |
-| T8  | Implementar manejo de errores y mensajes al usuario                            | Por asignar | 1 pt       |
-| T9  | Crear pruebas unitarias para el flujo de asociacion de track                   | Por asignar | 2 pts      |
+| T5  | Implementar llamada `POST /albums/:id/tracks`                                  | Por asignar | 2 pts      |
+| T6  | Implementar validacion de campos obligatorios en el formulario                 | Por asignar | 2 pts      |
+| T7  | Implementar manejo de errores y mensajes al usuario                            | Por asignar | 1 pt       |
+| T8  | Crear pruebas unitarias para el flujo de asociacion de track                   | Por asignar | 2 pts      |
 
 
 ---
