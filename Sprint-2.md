@@ -1,5 +1,3 @@
-# Sprint 2
-
 ## Objetivo del Sprint
 
 Implementar HU03, HU04 y HU05: listado y detalle de artistas, listado de coleccionistas.
