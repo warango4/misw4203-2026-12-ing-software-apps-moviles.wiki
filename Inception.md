@@ -127,11 +127,11 @@ El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, com
 
 | HU   | Pantalla(s)                                                      |
 |------|------------------------------------------------------------------|
-| HU01 | Pantalla principal - Catalogo de albumes (RecyclerView + cards) |
+| HU01 | Pantalla principal - Catalogo de albumes                         |
 | HU02 | Detalle de album (portada, descripcion, tracks, performers)      |
-| HU03 | Listado de artistas (RecyclerView + cards)                       |
+| HU03 | Listado de artistas                                              |
 | HU04 | Detalle de artista (foto, descripcion, albumes asociados)        |
-| HU05 | Listado de coleccionistas (RecyclerView + cards)                 |
+| HU05 | Listado de coleccionistas                                        |
 | HU06 | Detalle de coleccionista (datos, albumes y artistas favoritos)   |
 | HU07 | Formulario de creacion de album (campos + validacion)            |
 | HU08 | Formulario de asociacion de track a album (campos + validacion)  |
