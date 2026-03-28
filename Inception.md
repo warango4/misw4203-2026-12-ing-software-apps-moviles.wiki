@@ -1,4 +1,4 @@
-# Backlog de Producto y Diseno UX/UI
+# Backlog de Producto y Diseño UX/UI
 
 ## Criterios de estimacion (Story Points - escala Fibonacci)
 
@@ -14,9 +14,9 @@
 
 ## Backlog de Producto
 
-Las historias HU01 a HU06 corresponden a funcionalidades de consulta sobre el catalogo de albumes, artistas y coleccionistas, y el backend ya provee los endpoints necesarios para su implementacion.
+Las historias HU01 a HU06 corresponden a funcionalidades de consulta sobre el catálogo de álbumes, artistas y coleccionistas, y el backend ya provee los endpoints necesarios para su implementacion.
 
-Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y asociacion de datos) que requieren verificacion previa del estado de los endpoints en el backend.
+Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y asociación de datos) que requieren verificación previa del estado de los endpoints en el backend.
 
 ### Resumen del Backlog
 
@@ -43,11 +43,61 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 ---
 
 ## Detalle de Historias de Usuario
-### HU01 - XXX
+
+### HU01 - Consultar catálogo de álbumes
+
+**Como** usuario visitante **quiero** navegar el catálogo de los álbumes **para** escoger los que más me interesan.
+
+**Story Points:** 5
+**Iteracion:** Sprint 1
+
+#### Criterios de aceptacion
+
+- Desde la pantalla inicial debo tener un botón para acceder al catálogo de álbumes.
+- El catálogo debe mostrar la carátula del álbum, su nombre y el género musical.
+- Al hacer click en cada álbum se debe ir a la página de detalle del álbum (HU02).
+
+#### Tareas
+
+| #   | Tarea                                                                             | Responsable |
+|-----|-----------------------------------------------------------------------------------|-------------|
+| T1  | Actualizar / definir documento arquitectura que incluya el catálogo de álbumes    | Por asignar |
+| T2  | Crear botón en la pantalla inicial para ir al catálogo de álbumes                 | Por asignar |
+| T3  | Crear listado de álbumes en Android / consumir servicio del backend               | Por asignar |
+| T4  | Crear componente álbum con los valores definidos (carátula, nombre, género)       | Por asignar |
+| T5  | Navegar desde el componente álbum a la pantalla con el detalle del mismo          | Por asignar |
+| T6  | Revisión / implementación de elementos de interfaz de usuario                     | Por asignar |
+| T7  | Pruebas manuales de la funcionalidad                                              | Por asignar |
+| T8  | Casos de prueba en Espresso                                                       | Por asignar |
 
 ---
 
-### HU02 - XXX
+### HU02 - Consultar la información detallada de un álbum
+
+**Como** usuario visitante **quiero** ver el detalle de un álbum **para** ampliar la información sobre él.
+
+**Story Points:** 5
+**Iteracion:** Sprint 1
+
+#### Criterios de aceptacion
+
+- Desde el catálogo de álbumes puedo acceder al detalle de un álbum.
+- El detalle debe mostrar: carátula, nombre, fecha de lanzamiento, descripción, género y sello discográfico.
+- El detalle debe mostrar el listado de tracks del álbum con su nombre y duración.
+- El usuario debe poder navegar nuevamente al listado de álbumes.
+
+#### Tareas
+
+| #   | Tarea                                                                                  | Responsable |
+|-----|----------------------------------------------------------------------------------------|-------------|
+| T1  | Actualizar / definir documento arquitectura que incluya el detalle del álbum           | Por asignar |
+| T2  | Crear pantalla de detalle del álbum en Android                                         | Por asignar |
+| T3  | Consumir servicio del backend para obtener la información detallada del álbum          | Por asignar |
+| T4  | Mostrar los campos del álbum: carátula, nombre, fecha, descripción, género, sello      | Por asignar |
+| T5  | Mostrar el listado de tracks del álbum con nombre y duración                           | Por asignar |
+| T6  | Revisión / implementación de elementos de interfaz de usuario                          | Por asignar |
+| T7  | Pruebas manuales de la funcionalidad                                                   | Por asignar |
+| T8  | Casos de prueba en Espresso                                                            | Por asignar |
 
 ---
 
@@ -224,9 +274,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 
 ---
 
-## Diseno UX/UI
+## Diseño UX/UI
 
-El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, componentes graficos y transiciones que soportan las 8 historias de usuario.
+El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, componentes gráficos y transiciones que soportan las 8 historias de usuario.
 
 **Enlace al prototipo:** [Insertar enlace aqui]
 
@@ -234,11 +284,11 @@ El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, com
 
 | HU   | Pantalla(s)                                                      |
 |------|------------------------------------------------------------------|
-| HU01 | Pantalla principal - Catalogo de albumes                         |
-| HU02 | Detalle de album (portada, descripcion, tracks, performers)      |
+| HU01 | Pantalla principal - Catálogo de álbumes                         |
+| HU02 | Detalle de álbum (portada, descripcion, tracks, performers)      |
 | HU03 | Listado de artistas                                              |
-| HU04 | Detalle de artista (foto, descripcion, albumes asociados)        |
+| HU04 | Detalle de artista (foto, descripción, álbumes asociados)        |
 | HU05 | Listado de coleccionistas                                        |
-| HU06 | Detalle de coleccionista (datos, albumes y artistas favoritos)   |
-| HU07 | Formulario de creacion de album (campos + validacion)            |
-| HU08 | Formulario de asociacion de track a album (campos + validacion)  |
+| HU06 | Detalle de coleccionista (datos, álbumes y artistas favoritos)   |
+| HU07 | Formulario de creación de álbum (campos + validación)            |
+| HU08 | Formulario de asociación de track a album (campos + validacion)  |
