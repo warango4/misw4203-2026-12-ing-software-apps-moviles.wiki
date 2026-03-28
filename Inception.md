@@ -99,9 +99,60 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 | T7  | Pruebas manuales de la funcionalidad      | Por asignar | 
 | T8  | Casos de prueba en Espresso      | Por asignar | 
 
-### HU05 - XXX
+## HU05 - Consultar listado de coleccionistas
 
-### HU06 - XXX
+**Como** usuario visitante **quiero** ver el listado de coleccionistas **para** seleccionar el que más me interese  
+
+- **Story Points:** 5  
+- **Iteración:** Sprint 2  
+
+### Criterios de aceptación
+- Desde la pantalla inicial debo tener un botón para acceder al listado de coleccionistas.
+- El listado debe mostrar el nombre del coleccionista, su teléfono y su correo.
+- Al hacer click en cada coleccionista se debe ir a la página de detalle del mismo.
+
+### Tareas
+
+| #  | Tarea                                                                 | Responsable   |
+|----|----------------------------------------------------------------------|--------------|
+| T1 | Actualizar / definir documento arquitectura que incluya el listado de coleccionistas | Por asignar |
+| T2 | Crear botón en la pantalla inicial para ir al listado de coleccionistas | Por asignar |
+| T3 | Crear listado de coleccionistas / consumir servicio del backend | Por asignar |
+| T4 | Crear componente coleccionista con los valores definidos (nombre, teléfono, correo) | Por asignar |
+| T5 | Navegar desde el componente coleccionista a la pantalla con el detalle del mismo | Por asignar |
+| T6 | Revisión / implementación de elementos de interfaz de usuario | Por asignar |
+| T7 | Pruebas manuales de la funcionalidad | Por asignar |
+| T8 | Casos de prueba para listado y navegación a detalle | Por asignar |
+
+
+---
+
+## HU06 - Consultar la información detallada de un coleccionista
+
+**Como** usuario visitante **quiero** ver el detalle de un coleccionista **para** conocer sus gustos musicales  
+
+- **Story Points:** 5  
+- **Iteración:** Sprint 3  
+
+### Criterios de aceptación
+- Desde el listado de coleccionistas, al hacer click en un elemento, debo acceder al detalle del coleccionista.
+- El detalle debe mostrar como mínimo nombre, teléfono y correo.
+- El detalle debe mostrar secciones de comentarios, performers favoritos y álbumes si están disponibles.
+- Debe existir opción para volver desde el detalle al listado.
+
+### Tareas
+
+| #  | Tarea                                                                 | Responsable   |
+|----|----------------------------------------------------------------------|--------------|
+| T1 | Actualizar / definir documento arquitectura que incluya el detalle de coleccionista | Por asignar |
+| T2 | Crear pantalla de detalle de coleccionista | Por asignar |
+| T3 | Consumir servicio backend correspondiente desde la pantalla de detalle | Por asignar |
+| T4 | Crear componentes de detalle para datos principales del coleccionista | Por asignar |
+| T5 | Implementar secciones para comentarios, performers favoritos y álbumes (si aplica) | Por asignar |
+| T6 | Implementar navegación de regreso del detalle al listado | Por asignar |
+| T7 | Revisión / implementación de elementos de interfaz de usuario | Por asignar |
+| T8 | Pruebas manuales del flujo listado -> detalle -> listado | Por asignar |
+| T9 | Casos de prueba para detalle y retorno al listado | Por asignar |
 
 ### HU07 - Crear un album
 
