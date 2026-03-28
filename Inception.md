@@ -12,6 +12,12 @@
 
 ---
 
+## Reuniones del Equipo
+
+### Semana 1: https://uniandes-my.sharepoint.com/:v:/g/personal/w_arangoc_uniandes_edu_co/IQCGXZVpQ2FXQaSMNZy7KYtjAWYMX-n-SXOlBYpWWd5yI9Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=fdM77h
+
+---
+
 ## Backlog de Producto
 
 Las historias HU01 a HU06 corresponden a funcionalidades de consulta sobre el catálogo de álbumes, artistas y coleccionistas, y el backend ya provee los endpoints necesarios para su implementacion.
@@ -20,17 +26,17 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 ### Resumen del Backlog
 
-| HU   | Nombre                                    | Story Points | Iteracion | Tipo de actor   |
-|------|-------------------------------------------|--------------|-----------|-----------------|
-| HU01 | Consultar catalogo de albumes             |              | Sprint 1  | Usuario visitante |
-| HU02 | Consultar la informacion detallada de un album |         | Sprint 1  | Usuario visitante |
-| HU03 | Consultar el listado de artistas          |              | Sprint 2  | Usuario visitante |
-| HU04 | Consultar la informacion detallada de un artista |       | Sprint 2  | Usuario visitante |
-| HU05 | Consultar listado de coleccionistas       |              | Sprint 2  | Usuario visitante |
-| HU06 | Consultar la informacion detallada de un coleccionista |   | Sprint 3 | Usuario visitante |
-| HU07 | Crear un album                            |              | Sprint 3  | Coleccionista |
-| HU08 | Asociar tracks con un album               |              | Sprint 3  | Coleccionista |
-| **Total** |                                      |              |           |               |
+| HU        | Nombre                                                 | Story Points | Iteracion | Tipo de actor     |
+|-----------|--------------------------------------------------------|--------------|-----------|-------------------|
+| HU01      | Consultar catalogo de albumes                          | 5            | Sprint 1  | Usuario visitante |
+| HU02      | Consultar la informacion detallada de un album         | 5            | Sprint 1  | Usuario visitante |
+| HU03      | Consultar el listado de artistas                       | 5            | Sprint 2  | Usuario visitante |
+| HU04      | Consultar la informacion detallada de un artista       | 5            | Sprint 2  | Usuario visitante |
+| HU05      | Consultar listado de coleccionistas                    | 5            | Sprint 2  | Usuario visitante |
+| HU06      | Consultar la informacion detallada de un coleccionista | 5            | Sprint 3  | Usuario visitante |
+| HU07      | Crear un album                                         | 8            | Sprint 3  | Coleccionista     |
+| HU08      | Asociar tracks con un album                            | 5            | Sprint 3  | Coleccionista     |
+| **Total** |                                                        | **43**       |           |                   |
 
 ### Distribucion por Sprint
 
@@ -217,7 +223,7 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 **Como** coleccionista **quiero** agregar un album al listado.
 
-**Story Points:** 5  
+**Story Points:** 8  
 **Iteracion:** Sprint 3  
 
 #### Criterios de aceptacion
