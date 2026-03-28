@@ -286,7 +286,7 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, componentes gráficos y transiciones que soportan las 8 historias de usuario.
 
-**Enlace al prototipo:** [Insertar enlace aqui]
+**Enlace al prototipo:** [Prototipo Navegable](https://project-vinyls-music-catalog-502.magicpatterns.app/)
 
 ### Pantallas incluidas en el prototipo
 
