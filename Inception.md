@@ -230,16 +230,17 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 #### Tareas
 
-| #  | Tarea                                                                 | Responsable |
-|----|-----------------------------------------------------------------------|-------------|
-| T1 | Verificar si el endpoint `POST /albums` existe en el backend          | Por asignar |
-| T2 | Implementar entidad y repositorio `Album` en backend                  | Por asignar |
-| T3 | Implementar servicio y controlador `POST /albums`                     | Por asignar |
-| T4 | Crear formulario de creacion de album en Android                      | Por asignar |
-| T5 | Implementar llamada `POST /albums`                                    | Por asignar |
-| T6 | Implementar validacion de campos obligatorios en el formulario        | Por asignar |
-| T7 | Implementar manejo de errores y mensajes al usuario                   | Por asignar |
-| T8 | Crear pruebas unitarias para el flujo de creacion de album            | Por asignar |
+| #  | Tarea                                                                                 | Responsable |
+|----|---------------------------------------------------------------------------------------|-------------|
+| T1 | Actualizar / definir documento de arquitectura que incluya la creacion de albumes     | Por asignar |
+| T2 | Añadir navegacion desde el boton + en la pantalla del catalogo de albumes             | Por asignar |
+| T3 | Crear vista del formulario de crear album (Activity)                                  | Por asignar |
+| T4 | Agregar logica y validaciones del formulario de crear album                           | Por asignar |
+| T5 | Crear servicio de registro de un album / consumir endpoint POST /albums del backend   | Por asignar |
+| T6 | Crear ventanas de error y exito en el registro                                        | Por asignar |
+| T7 | Añadir navegacion para volver a la pantalla del catalogo de albumes                   | Por asignar |
+| T8 | Pruebas manuales de la funcionalidad                                                  | Por asignar |
+| T9 | Casos de prueba E2E en Espresso                                                       | Por asignar |
 
 ---
 
@@ -260,16 +261,17 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 #### Tareas
 
-| #   | Tarea                                                                          | Responsable |
-|-----|--------------------------------------------------------------------------------|-------------|
-| T1  | Verificar si el endpoint `POST /albums/:id/tracks` existe en el backend        | Por asignar |
-| T2  | Implementar entidad y repositorio `Track` en backend                           | Por asignar |
-| T3  | Implementar servicio y controlador `POST /albums/:id/tracks`                   | Por asignar |
-| T4  | Crear formulario de asociacion de track a album en Android                     | Por asignar |
-| T5  | Implementar llamada `POST /albums/:id/tracks`                                  | Por asignar |
-| T6  | Implementar validacion de campos obligatorios en el formulario                 | Por asignar |
-| T7  | Implementar manejo de errores y mensajes al usuario                            | Por asignar |
-| T8  | Crear pruebas unitarias para el flujo de asociacion de track                   | Por asignar |
+| #  | Tarea                                                                                        | Responsable |
+|----|----------------------------------------------------------------------------------------------|-------------|
+| T1 | Actualizar / definir documento de arquitectura que incluya la asociacion de tracks a albumes | Por asignar |
+| T2 | Añadir navegacion desde el boton + en la pantalla de detalle del album                       | Por asignar |
+| T3 | Crear vista del formulario de asociar track a un album (Activity)                            | Por asignar |
+| T4 | Agregar logica y validaciones del formulario de asociar track                                | Por asignar |
+| T5 | Crear servicio de asociacion de track / consumir endpoint POST /albums/:id/tracks            | Por asignar |
+| T6 | Crear ventanas de error y exito en la asociacion                                             | Por asignar |
+| T7 | Añadir navegacion para volver a la pantalla de detalle del album                             | Por asignar |
+| T8 | Pruebas manuales de la funcionalidad                                                         | Por asignar |
+| T9 | Casos de prueba E2E en Espresso                                                              | Por asignar |
 
 
 ---
