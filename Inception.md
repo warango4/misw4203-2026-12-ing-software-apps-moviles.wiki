@@ -103,8 +103,8 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 
 **Como** usuario visitante **quiero** ver el listado de coleccionistas **para** seleccionar el que más me interese  
 
-- **Story Points:** 5  
-- **Iteración:** Sprint 2  
+**Story Points:** 5  
+**Iteración:** Sprint 2  
 
 ### Criterios de aceptación
 - Desde la pantalla inicial debo tener un botón para acceder al listado de coleccionistas.
@@ -131,8 +131,8 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 
 **Como** usuario visitante **quiero** ver el detalle de un coleccionista **para** conocer sus gustos musicales  
 
-- **Story Points:** 5  
-- **Iteración:** Sprint 3  
+**Story Points:** 5  
+**Iteración:** Sprint 3  
 
 ### Criterios de aceptación
 - Desde el listado de coleccionistas, al hacer click en un elemento, debo acceder al detalle del coleccionista.
