@@ -48,7 +48,7 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 **Como** usuario visitante **quiero** navegar el catálogo de los álbumes **para** escoger los que más me interesan.
 
-**Story Points:** 5
+**Story Points:** 5  
 **Iteracion:** Sprint 1
 
 #### Criterios de aceptacion
@@ -76,7 +76,7 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 **Como** usuario visitante **quiero** ver el detalle de un álbum **para** ampliar la información sobre él.
 
-**Story Points:** 5
+**Story Points:** 5  
 **Iteracion:** Sprint 1
 
 #### Criterios de aceptacion
