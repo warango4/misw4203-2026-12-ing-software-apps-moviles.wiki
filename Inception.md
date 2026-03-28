@@ -47,9 +47,57 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 
 ### HU02 - XXX
 
-### HU03 - XXX
+### HU03 - Consultar el listado de artistas
 
-### HU04 - XXX
+**Como** usuario visitante **quiero** ver el listado de artistas **para** escoger los que más me interesan.
+
+**Story Points:** 5  
+**Iteracion:** Sprint 2  
+
+#### Criterios de aceptacion
+
+- Desde la pantalla inicial debo tener un botón para acceder al listado de artistas
+- El listado debe mostrar el nombre del artista, su imagen y el número de albúms que tiene.
+- Al hacer click en cada artista se debe ir a la página de detalle del artista.
+
+#### Tareas
+
+| #   | Tarea                                                                          | Responsable | 
+|-----|--------------------------------------------------------------------------------|-------------|
+| T1  | Actualizar / definir documento arquitectura que incluya el listado de artistas | Por asignar |
+| T2  | Crear botón en la pantalla inicial para ir al listado de artistas          | Por asignar | 
+| T3  | Crear listado de artistas en Android / consumir servicio del backend           | Por asignar | 
+| T4  | Crear componente artista con los valor definidos                               | Por asignar |
+| T5  | Navegar desde el component artista a la pantalla con el detalle del mismo      | Por asignar | 
+| T6  | Revisión / implementación de elementos de interfaz de usuario     | Por asignar | 
+| T7  | Pruebas manuales de la funcionalidad      | Por asignar | 
+| T8  | Casos de prueba en Espresso      | Por asignar |
+
+### HU04 - Consultar la informacion detallada de un artista
+
+**Como** usuario visitante **quiero** ver el detalle de un artista **para** ampliar la información sobre él
+
+**Story Points:** 5  
+**Iteracion:** Sprint 2  
+
+#### Criterios de aceptacion
+
+- Desde el listado de un artista (HU03), puedo navegar a esta página.
+- Los campos del artista que se deben visualizar en la pantalla son: nombre, descripción, imagen y albúms asociados a ese artista en particular.
+- El usuario debe poder navegar nuevamente al listado de artistas.
+- El usuario puede navegar a un álbum específico del artista que está visualizando.
+
+#### Tareas
+
+| #   | Tarea                                                                          | Responsable | 
+|-----|--------------------------------------------------------------------------------|-------------|
+| T1  | Actualizar / definir documento arquitectura que incluya el listado de artistas | Por asignar |
+| T2  | Crear pantalla de artista / consumir servicio del backend           | Por asignar | 
+| T3  | Desplegar información de artista                               | Por asignar |
+| T4  | Navegar a cada albúm específico asociado al artista     | Por asignar | 
+| T6  | Revisión / implementación de elementos de interfaz de usuario     | Por asignar | 
+| T7  | Pruebas manuales de la funcionalidad      | Por asignar | 
+| T8  | Casos de prueba en Espresso      | Por asignar | 
 
 ### HU05 - XXX
 
