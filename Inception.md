@@ -45,7 +45,11 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 ## Detalle de Historias de Usuario
 ### HU01 - XXX
 
+---
+
 ### HU02 - XXX
+
+---
 
 ### HU03 - Consultar el listado de artistas
 
@@ -73,6 +77,8 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 | T7  | Pruebas manuales de la funcionalidad      | Por asignar | 
 | T8  | Casos de prueba en Espresso      | Por asignar |
 
+---
+
 ### HU04 - Consultar la informacion detallada de un artista
 
 **Como** usuario visitante **quiero** ver el detalle de un artista **para** ampliar la información sobre él
@@ -99,7 +105,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 | T7  | Pruebas manuales de la funcionalidad      | Por asignar | 
 | T8  | Casos de prueba en Espresso      | Por asignar | 
 
-## HU05 - Consultar listado de coleccionistas
+---
+
+### HU05 - Consultar listado de coleccionistas
 
 **Como** usuario visitante **quiero** ver el listado de coleccionistas **para** seleccionar el que más me interese  
 
@@ -124,10 +132,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 | T7 | Pruebas manuales de la funcionalidad | Por asignar |
 | T8 | Casos de prueba para listado y navegación a detalle | Por asignar |
 
-
 ---
 
-## HU06 - Consultar la información detallada de un coleccionista
+### HU06 - Consultar la información detallada de un coleccionista
 
 **Como** usuario visitante **quiero** ver el detalle de un coleccionista **para** conocer sus gustos musicales  
 
@@ -154,6 +161,8 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 | T8 | Pruebas manuales del flujo listado -> detalle -> listado | Por asignar |
 | T9 | Casos de prueba para detalle y retorno al listado | Por asignar |
 
+---
+
 ### HU07 - Crear un album
 
 **Como** coleccionista **quiero** agregar un album al listado.
@@ -171,17 +180,18 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 
 #### Tareas
 
-| #  | Tarea                                                                 | Responsable | Estimacion |
-|----|-----------------------------------------------------------------------|-------------|------------|
-| T1 | Verificar si el endpoint `POST /albums` existe en el backend          | Por asignar | 1 pt       |
-| T2 | Implementar entidad y repositorio `Album` en backend                  | Por asignar | 2 pts      |
-| T3 | Implementar servicio y controlador `POST /albums`                     | Por asignar | 2 pts      |
-| T4 | Crear formulario de creacion de album en Android                      | Por asignar | 3 pts      |
-| T5 | Implementar llamada `POST /albums`                                    | Por asignar | 2 pts      |
-| T6 | Implementar validacion de campos obligatorios en el formulario        | Por asignar | 2 pts      |
-| T7 | Implementar manejo de errores y mensajes al usuario                   | Por asignar | 1 pt       |
-| T8 | Crear pruebas unitarias para el flujo de creacion de album            | Por asignar | 2 pts      |
+| #  | Tarea                                                                 | Responsable |
+|----|-----------------------------------------------------------------------|-------------|
+| T1 | Verificar si el endpoint `POST /albums` existe en el backend          | Por asignar |
+| T2 | Implementar entidad y repositorio `Album` en backend                  | Por asignar |
+| T3 | Implementar servicio y controlador `POST /albums`                     | Por asignar |
+| T4 | Crear formulario de creacion de album en Android                      | Por asignar |
+| T5 | Implementar llamada `POST /albums`                                    | Por asignar |
+| T6 | Implementar validacion de campos obligatorios en el formulario        | Por asignar |
+| T7 | Implementar manejo de errores y mensajes al usuario                   | Por asignar |
+| T8 | Crear pruebas unitarias para el flujo de creacion de album            | Por asignar |
 
+---
 
 ### HU08 - Asociar tracks con un album
 
@@ -200,16 +210,16 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creacion y as
 
 #### Tareas
 
-| #   | Tarea                                                                          | Responsable | Estimacion |
-|-----|--------------------------------------------------------------------------------|-------------|------------|
-| T1  | Verificar si el endpoint `POST /albums/:id/tracks` existe en el backend        | Por asignar | 1 pt       |
-| T2  | Implementar entidad y repositorio `Track` en backend                           | Por asignar | 2 pts      |
-| T3  | Implementar servicio y controlador `POST /albums/:id/tracks`                   | Por asignar | 2 pts      |
-| T4  | Crear formulario de asociacion de track a album en Android                     | Por asignar | 3 pts      |
-| T5  | Implementar llamada `POST /albums/:id/tracks`                                  | Por asignar | 2 pts      |
-| T6  | Implementar validacion de campos obligatorios en el formulario                 | Por asignar | 2 pts      |
-| T7  | Implementar manejo de errores y mensajes al usuario                            | Por asignar | 1 pt       |
-| T8  | Crear pruebas unitarias para el flujo de asociacion de track                   | Por asignar | 2 pts      |
+| #   | Tarea                                                                          | Responsable |
+|-----|--------------------------------------------------------------------------------|-------------|
+| T1  | Verificar si el endpoint `POST /albums/:id/tracks` existe en el backend        | Por asignar |
+| T2  | Implementar entidad y repositorio `Track` en backend                           | Por asignar |
+| T3  | Implementar servicio y controlador `POST /albums/:id/tracks`                   | Por asignar |
+| T4  | Crear formulario de asociacion de track a album en Android                     | Por asignar |
+| T5  | Implementar llamada `POST /albums/:id/tracks`                                  | Por asignar |
+| T6  | Implementar validacion de campos obligatorios en el formulario                 | Por asignar |
+| T7  | Implementar manejo de errores y mensajes al usuario                            | Por asignar |
+| T8  | Crear pruebas unitarias para el flujo de asociacion de track                   | Por asignar |
 
 
 ---
