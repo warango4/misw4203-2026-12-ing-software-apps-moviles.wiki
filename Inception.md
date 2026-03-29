@@ -182,7 +182,7 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T1 | Actualizar / definir documento arquitectura que incluya el listado de coleccionistas | Por asignar |
 | T2 | Crear botón en la pantalla inicial para ir al listado de coleccionistas | Por asignar |
 | T3 | Crear listado de coleccionistas / consumir servicio del backend | Por asignar |
-| T4 | Crear componente coleccionista con los valores definidos (nombre, teléfono, correo) | Por asignar |
+| T4 | Crear componente coleccionista con los valores definidos (nombre, correo) | Por asignar |
 | T5 | Navegar desde el componente coleccionista a la pantalla con el detalle del mismo | Por asignar |
 | T6 | Revisión / implementación de elementos de interfaz de usuario | Por asignar |
 | T7 | Pruebas manuales de la funcionalidad | Por asignar |
