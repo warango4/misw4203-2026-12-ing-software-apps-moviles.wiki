@@ -238,15 +238,15 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 | #  | Tarea                                                                                 | Responsable |
 |----|---------------------------------------------------------------------------------------|-------------|
-| T1 | Actualizar / definir documento de arquitectura que incluya la creacion de albumes     | Por asignar |
-| T2 | Añadir navegacion desde el boton + en la pantalla del catalogo de albumes             | Por asignar |
-| T3 | Crear vista del formulario de crear album (Activity)                                  | Por asignar |
-| T4 | Agregar logica y validaciones del formulario de crear album                           | Por asignar |
-| T5 | Crear servicio de registro de un album / consumir endpoint POST /albums del backend   | Por asignar |
-| T6 | Crear ventanas de error y exito en el registro                                        | Por asignar |
-| T7 | Añadir navegacion para volver a la pantalla del catalogo de albumes                   | Por asignar |
-| T8 | Pruebas manuales de la funcionalidad                                                  | Por asignar |
-| T9 | Casos de prueba E2E en Espresso                                                       | Por asignar |
+| T1 | Actualizar / definir documento de arquitectura que incluya la creacion de albumes     | Julio Urian|
+| T2 | Añadir navegacion desde el boton + en la pantalla del catalogo de albumes             | Andres Echeverry |
+| T3 | Crear vista del formulario de crear album (Activity)                                  | Andres Echeverry |
+| T4 | Agregar logica y validaciones del formulario de crear album                           | Sebastian Vega  |
+| T5 | Crear servicio de registro de un album / consumir endpoint POST /albums del backend   | Sebastian Vega  |
+| T6 | Crear ventanas de error y exito en el registro                                        | Wendy Arango |
+| T7 | Añadir navegacion para volver a la pantalla del catalogo de albumes                   | Andres Echeverry |
+| T8 | Pruebas manuales de la funcionalidad                                                  | Julio Urian |
+| T9 | Casos de prueba E2E en Espresso                                                       | Sebastian Vega  |
 
 ---
 
