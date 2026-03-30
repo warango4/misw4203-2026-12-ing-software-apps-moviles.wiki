@@ -96,14 +96,14 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 | #   | Tarea                                                                                  | Responsable |
 |-----|----------------------------------------------------------------------------------------|-------------|
-| T1  | Actualizar / definir documento arquitectura que incluya el detalle del álbum           | Por asignar |
-| T2  | Crear pantalla de detalle del álbum en Android                                         | Por asignar |
-| T3  | Consumir servicio del backend para obtener la información detallada del álbum          | Por asignar |
-| T4  | Mostrar los campos del álbum: carátula, nombre, fecha, descripción, género, sello      | Por asignar |
-| T5  | Mostrar el listado de tracks del álbum con nombre y duración                           | Por asignar |
-| T6  | Revisión / implementación de elementos de interfaz de usuario                          | Por asignar |
-| T7  | Pruebas manuales de la funcionalidad                                                   | Por asignar |
-| T8  | Casos de prueba en Espresso                                                            | Por asignar |
+| T1  | Actualizar / definir documento arquitectura que incluya el detalle del álbum           | Sebastian Vega |
+| T2  | Crear pantalla de detalle del álbum en Android                                         | Wendy Arango |
+| T3  | Consumir servicio del backend para obtener la información detallada del álbum          | Andres Echeverry |
+| T4  | Mostrar los campos del álbum: carátula, nombre, fecha, descripción, género, sello      | Andres Echeverry  |
+| T5  | Mostrar el listado de tracks del álbum con nombre y duración                           | Sebastian Vega |
+| T6  | Revisión / implementación de elementos de interfaz de usuario                          | Wendy Arango |
+| T7  | Pruebas manuales de la funcionalidad                                                   | Julio Urian |
+| T8  | Casos de prueba en Espresso                                                            | Julio Urian |
 
 ---
 
