@@ -67,14 +67,14 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 | #   | Tarea                                                                             | Responsable |
 |-----|-----------------------------------------------------------------------------------|-------------|
-| T1  | Actualizar / definir documento arquitectura que incluya el catálogo de álbumes    | Por asignar |
-| T2  | Crear botón en la pantalla inicial para ir al catálogo de álbumes                 | Por asignar |
-| T3  | Crear listado de álbumes en Android / consumir servicio del backend               | Por asignar |
-| T4  | Crear componente álbum con los valores definidos (carátula, nombre, género)       | Por asignar |
-| T5  | Navegar desde el componente álbum a la pantalla con el detalle del mismo          | Por asignar |
-| T6  | Revisión / implementación de elementos de interfaz de usuario                     | Por asignar |
-| T7  | Pruebas manuales de la funcionalidad                                              | Por asignar |
-| T8  | Casos de prueba en Espresso                                                       | Por asignar |
+| T1  | Actualizar / definir documento arquitectura que incluya el catálogo de álbumes    | Wendy Arango |
+| T2  | Crear botón en la pantalla inicial para ir al catálogo de álbumes                 | Sebastian Vega  |
+| T3  | Crear listado de álbumes en Android / consumir servicio del backend               | Julio Urian |
+| T4  | Crear componente álbum con los valores definidos (carátula, nombre, género)       | Andres Echeverry |
+| T5  | Navegar desde el componente álbum a la pantalla con el detalle del mismo          | Andres Echeverry  |
+| T6  | Revisión / implementación de elementos de interfaz de usuario                     | Wendy Arango |
+| T7  | Pruebas manuales de la funcionalidad                                              | Sebastian Vega |
+| T8  | Casos de prueba en Espresso                                                       | Julio Urian |
 
 ---
 
