@@ -124,14 +124,14 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 | #   | Tarea                                                                          | Responsable | 
 |-----|--------------------------------------------------------------------------------|-------------|
-| T1  | Actualizar / definir documento arquitectura que incluya el listado de artistas | Por asignar |
-| T2  | Crear botón en la pantalla inicial para ir al listado de artistas          | Por asignar | 
-| T3  | Crear listado de artistas en Android / consumir servicio del backend           | Por asignar | 
-| T4  | Crear componente artista con los valor definidos                               | Por asignar |
-| T5  | Navegar desde el component artista a la pantalla con el detalle del mismo      | Por asignar | 
-| T6  | Revisión / implementación de elementos de interfaz de usuario     | Por asignar | 
-| T7  | Pruebas manuales de la funcionalidad      | Por asignar | 
-| T8  | Casos de prueba en Espresso      | Por asignar |
+| T1  | Actualizar / definir documento arquitectura que incluya el listado de artistas | Andres Echeverry |
+| T2  | Crear botón en la pantalla inicial para ir al listado de artistas          | Sebastian Vega | 
+| T3  | Crear listado de artistas en Android / consumir servicio del backend           | Wendy Arango | 
+| T4  | Crear componente artista con los valor definidos                               | Julio Urian |
+| T5  | Navegar desde el component artista a la pantalla con el detalle del mismo      | Julio Urian | 
+| T6  | Revisión / implementación de elementos de interfaz de usuario     | Andres Echeverry | 
+| T7  | Pruebas manuales de la funcionalidad      | Sebastian Vega | 
+| T8  | Casos de prueba en Espresso      | Wendy Arango |
 
 ---
 
