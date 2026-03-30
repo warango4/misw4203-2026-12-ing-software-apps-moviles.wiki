@@ -269,15 +269,15 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 | #  | Tarea                                                                                        | Responsable |
 |----|----------------------------------------------------------------------------------------------|-------------|
-| T1 | Actualizar / definir documento de arquitectura que incluya la asociacion de tracks a albumes | Por asignar |
-| T2 | Añadir navegacion desde el boton + en la pantalla de detalle del album                       | Por asignar |
-| T3 | Crear vista del formulario de asociar track a un album (Activity)                            | Por asignar |
-| T4 | Agregar logica y validaciones del formulario de asociar track                                | Por asignar |
-| T5 | Crear servicio de asociacion de track / consumir endpoint POST /albums/:id/tracks            | Por asignar |
-| T6 | Crear ventanas de error y exito en la asociacion                                             | Por asignar |
-| T7 | Añadir navegacion para volver a la pantalla de detalle del album                             | Por asignar |
-| T8 | Pruebas manuales de la funcionalidad                                                         | Por asignar |
-| T9 | Casos de prueba E2E en Espresso                                                              | Por asignar |
+| T1 | Actualizar / definir documento de arquitectura que incluya la asociacion de tracks a albumes | Sebastian Vega |
+| T2 | Añadir navegacion desde el boton + en la pantalla de detalle del album                       | Julio Urian |
+| T3 | Crear vista del formulario de asociar track a un album (Activity)                            | Andres Echeverry |
+| T4 | Agregar logica y validaciones del formulario de asociar track                                | Sebastian Vega |
+| T5 | Crear servicio de asociacion de track / consumir endpoint POST /albums/:id/tracks            | Wendy Arango |
+| T6 | Crear ventanas de error y exito en la asociacion                                             | Andres Echeverry |
+| T7 | Añadir navegacion para volver a la pantalla de detalle del album                             | Julio Urian |
+| T8 | Pruebas manuales de la funcionalidad                                                         | Sebastian Vega |
+| T9 | Casos de prueba E2E en Espresso                                                              | Wendy Arango |
 
 
 ---
