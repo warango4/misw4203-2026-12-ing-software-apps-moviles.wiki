@@ -153,13 +153,13 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 | #   | Tarea                                                                          | Responsable | 
 |-----|--------------------------------------------------------------------------------|-------------|
-| T1  | Actualizar / definir documento arquitectura que incluya el listado de artistas | Por asignar |
-| T2  | Crear pantalla de artista / consumir servicio del backend           | Por asignar | 
-| T3  | Desplegar información de artista                               | Por asignar |
-| T4  | Navegar a cada albúm específico asociado al artista     | Por asignar | 
-| T6  | Revisión / implementación de elementos de interfaz de usuario     | Por asignar | 
-| T7  | Pruebas manuales de la funcionalidad      | Por asignar | 
-| T8  | Casos de prueba en Espresso      | Por asignar | 
+| T1  | Actualizar / definir documento arquitectura que incluya el listado de artistas | Julio Urian |
+| T2  | Crear pantalla de artista / consumir servicio del backend           | Sebastian Vega | 
+| T3  | Desplegar información de artista                               | Wendy Arango |
+| T4  | Navegar a cada albúm específico asociado al artista     | Wendy Arango | 
+| T6  | Revisión / implementación de elementos de interfaz de usuario     | Julio Urian | 
+| T7  | Pruebas manuales de la funcionalidad      | Andres Echeverry | 
+| T8  | Casos de prueba en Espresso      | Andres Echeverry | 
 
 ---
 
