@@ -207,15 +207,15 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 | #  | Tarea                                                                 | Responsable   |
 |----|----------------------------------------------------------------------|--------------|
-| T1 | Actualizar / definir documento arquitectura que incluya el detalle de coleccionista | Por asignar |
-| T2 | Crear pantalla de detalle de coleccionista | Por asignar |
-| T3 | Consumir servicio backend correspondiente desde la pantalla de detalle | Por asignar |
-| T4 | Crear componentes de detalle para datos principales del coleccionista | Por asignar |
-| T5 | Implementar secciones para comentarios, performers favoritos y álbumes (si aplica) | Por asignar |
-| T6 | Implementar navegación de regreso del detalle al listado | Por asignar |
-| T7 | Revisión / implementación de elementos de interfaz de usuario | Por asignar |
-| T8 | Pruebas manuales del flujo listado -> detalle -> listado | Por asignar |
-| T9 | Casos de prueba para detalle y retorno al listado | Por asignar |
+| T1 | Actualizar / definir documento arquitectura que incluya el detalle de coleccionista | Andres Echeverry |
+| T2 | Crear pantalla de detalle de coleccionista | Wendy Arango |
+| T3 | Consumir servicio backend correspondiente desde la pantalla de detalle | Wendy Arango |
+| T4 | Crear componentes de detalle para datos principales del coleccionista | Julio Urian |
+| T5 | Implementar secciones para comentarios, performers favoritos y álbumes (si aplica) | Sebastian Vega |
+| T6 | Implementar navegación de regreso del detalle al listado | Julio Urian |
+| T7 | Revisión / implementación de elementos de interfaz de usuario | Andres Echeverry |
+| T8 | Pruebas manuales del flujo listado -> detalle -> listado | Sebastian Vega |
+| T9 | Casos de prueba para detalle y retorno al listado | Sebastian Vega |
 
 ---
 
