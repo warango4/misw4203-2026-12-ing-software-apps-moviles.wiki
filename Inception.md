@@ -14,7 +14,7 @@
 
 ## Reuniones del Equipo
 
-**Franja obligatoria de reunion:** Lunes — el equipo tiene disponibilidad los lunes para revision y sincronizacion del avance semanal, adicionalmente a la sesion fija los martes a las 6:00 PM (hora Colombia, UTC-5) a traves de Microsoft Teams.
+**Reunión de EQuipo:** Lunes, el equipo tiene disponibilidad los lunes para revision y sincronizacion del avance semanal, adicionalmente a la sesion fija los martes a las 6:00 PM (hora Colombia, UTC-5) a traves de Microsoft Teams.
 
 ### Semana 1: [Grabacion Semana 1](https://uniandes-my.sharepoint.com/:v:/g/personal/w_arangoc_uniandes_edu_co/IQCGXZVpQ2FXQaSMNZy7KYtjAWYMX-n-SXOlBYpWWd5yI9Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=fdM77h)
 
