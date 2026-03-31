@@ -19,7 +19,7 @@ Proyecto desarrollado para **The Software Design Company (TSDC)** como parte del
 
 ## Franja de reunion
 
-**Dia:** Martes  
+**Dia:** Lunes  
 **Hora:** 6:00 PM (UTC-5, hora Colombia)  
 **Duracion:** Maximo una hora, salvo que la situacion requiera mayor dedicacion  
 **Canal de Reunión:** Microsoft Teams  
