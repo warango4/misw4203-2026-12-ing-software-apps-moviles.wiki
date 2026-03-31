@@ -2,19 +2,23 @@
 
 ## Criterios de estimacion (Story Points - escala Fibonacci)
 
-| Puntos | Descripcion |
-|--------|-------------|
-| 1      | Tarea sin complejidad |
-| 2      | Tarea simple con bajo riesgo |
-| 3      | Tarea de complejidad media |
-| 5      | Tarea compleja |
+| Puntos | Descripcion                              |
+|--------|------------------------------------------|
+| 1      | Tarea sin complejidad                    |
+| 2      | Tarea simple con bajo riesgo             |
+| 3      | Tarea de complejidad media               |
+| 5      | Tarea compleja                           |
 | 8      | Tarea de alta complejidad o con riesgo tecnico |
 
 ---
 
 ## Reuniones del Equipo
 
+**Franja obligatoria de reunion:** Lunes — el equipo tiene disponibilidad los lunes para revision y sincronizacion del avance semanal, adicionalmente a la sesion fija los martes a las 6:00 PM (hora Colombia, UTC-5) a traves de Microsoft Teams.
+
 ### Semana 1: [Grabacion Semana 1](https://uniandes-my.sharepoint.com/:v:/g/personal/w_arangoc_uniandes_edu_co/IQCGXZVpQ2FXQaSMNZy7KYtjAWYMX-n-SXOlBYpWWd5yI9Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=fdM77h)
+
+### Semana 2: 
 
 ---
 
@@ -27,7 +31,7 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 ### Resumen del Backlog
 
 | HU        | Nombre                                                 | Story Points | Iteracion | Tipo de actor     |
-|-----------|--------------------------------------------------------|--------------|-----------|-------------------|
+|-----------|--------------------------------------------------------|:------------:|-----------|-------------------|
 | HU01      | Consultar catalogo de albumes                          | 5            | Sprint 1  | Usuario visitante |
 | HU02      | Consultar la informacion detallada de un album         | 5            | Sprint 1  | Usuario visitante |
 | HU03      | Consultar el listado de artistas                       | 5            | Sprint 2  | Usuario visitante |
@@ -40,11 +44,11 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 ### Distribucion por Sprint
 
-| Sprint   | HUs incluidas        | Total acumulado HUs |
-|----------|----------------------|---------------------|
-| Sprint 1 | HU01, HU02           | 2 HUs               |
-| Sprint 2 | HU03, HU04, HU05     | 5 HUs               |
-| Sprint 3 | HU06, HU07, HU08     | 8 HUs               |
+| Sprint   | HUs incluidas    | Total acumulado HUs |
+|----------|------------------|:-------------------:|
+| Sprint 1 | HU01, HU02       | 2 HUs               |
+| Sprint 2 | HU03, HU04, HU05 | 5 HUs               |
+| Sprint 3 | HU06, HU07, HU08 | 8 HUs               |
 
 ---
 
@@ -65,16 +69,16 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 #### Tareas
 
-| #   | Tarea                                                                             | Responsable |
-|-----|-----------------------------------------------------------------------------------|-------------|
-| T1  | Actualizar / definir documento arquitectura que incluya el catálogo de álbumes    | Wendy Arango |
-| T2  | Crear botón en la pantalla inicial para ir al catálogo de álbumes                 | Sebastian Vega  |
-| T3  | Crear listado de álbumes en Android / consumir servicio del backend               | Julio Urian |
-| T4  | Crear componente álbum con los valores definidos (carátula, nombre, género)       | Andres Echeverry |
-| T5  | Navegar desde el componente álbum a la pantalla con el detalle del mismo          | Andres Echeverry  |
-| T6  | Revisión / implementación de elementos de interfaz de usuario                     | Wendy Arango |
-| T7  | Pruebas manuales de la funcionalidad                                              | Sebastian Vega |
-| T8  | Casos de prueba en Espresso                                                       | Julio Urian |
+| #  | Tarea                                                                          | Responsable      |
+|----|--------------------------------------------------------------------------------|------------------|
+| T1 | Actualizar / definir documento arquitectura que incluya el catálogo de álbumes | Wendy Arango     |
+| T2 | Crear botón en la pantalla inicial para ir al catálogo de álbumes              | Sebastian Vega   |
+| T3 | Crear listado de álbumes en Android / consumir servicio del backend            | Julio Urian      |
+| T4 | Crear componente álbum con los valores definidos (carátula, nombre, género)    | Andres Echeverry |
+| T5 | Navegar desde el componente álbum a la pantalla con el detalle del mismo       | Andres Echeverry |
+| T6 | Revisión / implementación de elementos de interfaz de usuario                  | Wendy Arango     |
+| T7 | Pruebas manuales de la funcionalidad                                           | Sebastian Vega   |
+| T8 | Casos de prueba en Espresso                                                    | Julio Urian      |
 
 ---
 
@@ -94,16 +98,16 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 
 #### Tareas
 
-| #   | Tarea                                                                                  | Responsable |
-|-----|----------------------------------------------------------------------------------------|-------------|
-| T1  | Actualizar / definir documento arquitectura que incluya el detalle del álbum           | Sebastian Vega |
-| T2  | Crear pantalla de detalle del álbum en Android                                         | Wendy Arango |
-| T3  | Consumir servicio del backend para obtener la información detallada del álbum          | Andres Echeverry |
-| T4  | Mostrar los campos del álbum: carátula, nombre, fecha, descripción, género, sello      | Andres Echeverry  |
-| T5  | Mostrar el listado de tracks del álbum con nombre y duración                           | Sebastian Vega |
-| T6  | Revisión / implementación de elementos de interfaz de usuario                          | Wendy Arango |
-| T7  | Pruebas manuales de la funcionalidad                                                   | Julio Urian |
-| T8  | Casos de prueba en Espresso                                                            | Julio Urian |
+| #  | Tarea                                                                             | Responsable      |
+|----|-----------------------------------------------------------------------------------|------------------|
+| T1 | Actualizar / definir documento arquitectura que incluya el detalle del álbum      | Sebastian Vega   |
+| T2 | Crear pantalla de detalle del álbum en Android                                    | Wendy Arango     |
+| T3 | Consumir servicio del backend para obtener la información detallada del álbum     | Andres Echeverry |
+| T4 | Mostrar los campos del álbum: carátula, nombre, fecha, descripción, género, sello | Andres Echeverry |
+| T5 | Mostrar el listado de tracks del álbum con nombre y duración                      | Sebastian Vega   |
+| T6 | Revisión / implementación de elementos de interfaz de usuario                     | Wendy Arango     |
+| T7 | Pruebas manuales de la funcionalidad                                              | Julio Urian      |
+| T8 | Casos de prueba en Espresso                                                       | Julio Urian      |
 
 ---
 
@@ -112,173 +116,175 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 **Como** usuario visitante **quiero** ver el listado de artistas **para** escoger los que más me interesan.
 
 **Story Points:** 5  
-**Iteracion:** Sprint 2  
+**Iteracion:** Sprint 2
 
 #### Criterios de aceptacion
 
-- Desde la pantalla inicial debo tener un botón para acceder al listado de artistas
-- El listado debe mostrar el nombre del artista, su imagen y el número de albúms que tiene.
+- Desde la pantalla inicial debo tener un botón para acceder al listado de artistas.
+- El listado debe mostrar el nombre del artista, su imagen y el número de álbums que tiene.
 - Al hacer click en cada artista se debe ir a la página de detalle del artista.
 
 #### Tareas
 
-| #   | Tarea                                                                          | Responsable | 
-|-----|--------------------------------------------------------------------------------|-------------|
-| T1  | Actualizar / definir documento arquitectura que incluya el listado de artistas | Andres Echeverry |
-| T2  | Crear botón en la pantalla inicial para ir al listado de artistas          | Sebastian Vega | 
-| T3  | Crear listado de artistas en Android / consumir servicio del backend           | Wendy Arango | 
-| T4  | Crear componente artista con los valor definidos                               | Julio Urian |
-| T5  | Navegar desde el component artista a la pantalla con el detalle del mismo      | Julio Urian | 
-| T6  | Revisión / implementación de elementos de interfaz de usuario     | Andres Echeverry | 
-| T7  | Pruebas manuales de la funcionalidad      | Sebastian Vega | 
-| T8  | Casos de prueba en Espresso      | Wendy Arango |
+| #  | Tarea                                                                          | Responsable      |
+|----|--------------------------------------------------------------------------------|------------------|
+| T1 | Actualizar / definir documento arquitectura que incluya el listado de artistas | Andres Echeverry |
+| T2 | Crear botón en la pantalla inicial para ir al listado de artistas              | Sebastian Vega   |
+| T3 | Crear listado de artistas en Android / consumir servicio del backend           | Wendy Arango     |
+| T4 | Crear componente artista con los valores definidos                             | Julio Urian      |
+| T5 | Navegar desde el componente artista a la pantalla con el detalle del mismo     | Julio Urian      |
+| T6 | Revisión / implementación de elementos de interfaz de usuario                  | Andres Echeverry |
+| T7 | Pruebas manuales de la funcionalidad                                           | Sebastian Vega   |
+| T8 | Casos de prueba en Espresso                                                    | Wendy Arango     |
 
 ---
 
-### HU04 - Consultar la informacion detallada de un artista
+### HU04 - Consultar la información detallada de un artista
 
-**Como** usuario visitante **quiero** ver el detalle de un artista **para** ampliar la información sobre él
+**Como** usuario visitante **quiero** ver el detalle de un artista **para** ampliar la información sobre él.
 
 **Story Points:** 5  
-**Iteracion:** Sprint 2  
+**Iteracion:** Sprint 2
 
 #### Criterios de aceptacion
 
-- Desde el listado de un artista (HU03), puedo navegar a esta página.
-- Los campos del artista que se deben visualizar en la pantalla son: nombre, descripción, imagen y albúms asociados a ese artista en particular.
+- Desde el listado de artistas (HU03), puedo navegar a esta página.
+- Los campos del artista que se deben visualizar en la pantalla son: nombre, descripción, imagen y álbums asociados a ese artista en particular.
 - El usuario debe poder navegar nuevamente al listado de artistas.
 - El usuario puede navegar a un álbum específico del artista que está visualizando.
 
 #### Tareas
 
-| #   | Tarea                                                                          | Responsable | 
-|-----|--------------------------------------------------------------------------------|-------------|
-| T1  | Actualizar / definir documento arquitectura que incluya el listado de artistas | Julio Urian |
-| T2  | Crear pantalla de artista / consumir servicio del backend           | Sebastian Vega | 
-| T3  | Desplegar información de artista                               | Wendy Arango |
-| T4  | Navegar a cada albúm específico asociado al artista     | Wendy Arango | 
-| T6  | Revisión / implementación de elementos de interfaz de usuario     | Julio Urian | 
-| T7  | Pruebas manuales de la funcionalidad      | Andres Echeverry | 
-| T8  | Casos de prueba en Espresso      | Andres Echeverry | 
+| #  | Tarea                                                                          | Responsable      |
+|----|--------------------------------------------------------------------------------|------------------|
+| T1 | Actualizar / definir documento arquitectura que incluya el detalle de artista  | Julio Urian      |
+| T2 | Crear pantalla de artista / consumir servicio del backend                      | Sebastian Vega   |
+| T3 | Desplegar información del artista                                              | Wendy Arango     |
+| T4 | Navegar a cada álbum específico asociado al artista                            | Wendy Arango     |
+| T5 | Implementar navegación de regreso al listado de artistas                       | Julio Urian      |
+| T6 | Revisión / implementación de elementos de interfaz de usuario                  | Julio Urian      |
+| T7 | Pruebas manuales de la funcionalidad                                           | Andres Echeverry |
+| T8 | Casos de prueba en Espresso                                                    | Andres Echeverry |
 
 ---
 
 ### HU05 - Consultar listado de coleccionistas
 
-**Como** usuario visitante **quiero** ver el listado de coleccionistas **para** seleccionar el que más me interese  
+**Como** usuario visitante **quiero** ver el listado de coleccionistas **para** seleccionar el que más me interese.
 
 **Story Points:** 5  
-**Iteración:** Sprint 2  
+**Iteración:** Sprint 2
 
-### Criterios de aceptación
+#### Criterios de aceptación
+
 - Desde la pantalla inicial debo tener un botón para acceder al listado de coleccionistas.
 - El listado debe mostrar el nombre del coleccionista, su teléfono y su correo.
 - Al hacer click en cada coleccionista se debe ir a la página de detalle del mismo.
 
-### Tareas
+#### Tareas
 
-| #  | Tarea                                                                 | Responsable   |
-|----|----------------------------------------------------------------------|--------------|
-| T1 | Actualizar / definir documento arquitectura que incluya el listado de coleccionistas | Julio Urian  |
-| T2 | Crear botón en la pantalla inicial para ir al listado de coleccionistas | Wendy Arango |
-| T3 | Crear listado de coleccionistas / consumir servicio del backend | Andres Echeverry  |
-| T4 | Crear componente coleccionista con los valores definidos (nombre, correo) | Sebastian Vega |
-| T5 | Navegar desde el componente coleccionista a la pantalla con el detalle del mismo | Sebastian Vega |
-| T6 | Revisión / implementación de elementos de interfaz de usuario | Andres Echeverry  |
-| T7 | Pruebas manuales de la funcionalidad | Julio Urian |
-| T8 | Casos de prueba para listado y navegación a detalle | Wendy Arango |
+| #  | Tarea                                                                                        | Responsable      |
+|----|----------------------------------------------------------------------------------------------|------------------|
+| T1 | Actualizar / definir documento arquitectura que incluya el listado de coleccionistas         | Julio Urian      |
+| T2 | Crear botón en la pantalla inicial para ir al listado de coleccionistas                      | Wendy Arango     |
+| T3 | Crear listado de coleccionistas / consumir servicio del backend                              | Andres Echeverry |
+| T4 | Crear componente coleccionista con los valores definidos (nombre, teléfono y correo)         | Sebastian Vega   |
+| T5 | Navegar desde el componente coleccionista a la pantalla con el detalle del mismo             | Sebastian Vega   |
+| T6 | Revisión / implementación de elementos de interfaz de usuario                                | Andres Echeverry |
+| T7 | Pruebas manuales de la funcionalidad                                                         | Julio Urian      |
+| T8 | Casos de prueba para listado y navegación a detalle                                          | Wendy Arango     |
 
 ---
 
 ### HU06 - Consultar la información detallada de un coleccionista
 
-**Como** usuario visitante **quiero** ver el detalle de un coleccionista **para** conocer sus gustos musicales  
+**Como** usuario visitante **quiero** ver el detalle de un coleccionista **para** conocer sus gustos musicales.
 
 **Story Points:** 5  
-**Iteración:** Sprint 3  
+**Iteración:** Sprint 3
 
-### Criterios de aceptación
+#### Criterios de aceptación
+
 - Desde el listado de coleccionistas, al hacer click en un elemento, debo acceder al detalle del coleccionista.
 - El detalle debe mostrar como mínimo nombre, teléfono y correo.
 - El detalle debe mostrar secciones de comentarios, performers favoritos y álbumes si están disponibles.
 - Debe existir opción para volver desde el detalle al listado.
 
-### Tareas
+#### Tareas
 
-| #  | Tarea                                                                 | Responsable   |
-|----|----------------------------------------------------------------------|--------------|
-| T1 | Actualizar / definir documento arquitectura que incluya el detalle de coleccionista | Andres Echeverry |
-| T2 | Crear pantalla de detalle de coleccionista | Wendy Arango |
-| T3 | Consumir servicio backend correspondiente desde la pantalla de detalle | Wendy Arango |
-| T4 | Crear componentes de detalle para datos principales del coleccionista | Julio Urian |
-| T5 | Implementar secciones para comentarios, performers favoritos y álbumes (si aplica) | Sebastian Vega |
-| T6 | Implementar navegación de regreso del detalle al listado | Julio Urian |
-| T7 | Revisión / implementación de elementos de interfaz de usuario | Andres Echeverry |
-| T8 | Pruebas manuales del flujo listado -> detalle -> listado | Sebastian Vega |
-| T9 | Casos de prueba para detalle y retorno al listado | Sebastian Vega |
+| #  | Tarea                                                                                        | Responsable      |
+|----|----------------------------------------------------------------------------------------------|------------------|
+| T1 | Actualizar / definir documento arquitectura que incluya el detalle de coleccionista          | Andres Echeverry |
+| T2 | Crear pantalla de detalle de coleccionista                                                   | Wendy Arango     |
+| T3 | Consumir servicio backend correspondiente desde la pantalla de detalle                       | Wendy Arango     |
+| T4 | Crear componentes de detalle para datos principales del coleccionista                        | Julio Urian      |
+| T5 | Implementar secciones para comentarios, performers favoritos y álbumes (si aplica)           | Sebastian Vega   |
+| T6 | Implementar navegación de regreso del detalle al listado                                     | Julio Urian      |
+| T7 | Revisión / implementación de elementos de interfaz de usuario                                | Andres Echeverry |
+| T8 | Pruebas manuales del flujo listado → detalle → listado                                       | Sebastian Vega   |
+| T9 | Casos de prueba para detalle y retorno al listado                                            | Sebastian Vega   |
 
 ---
 
-### HU07 - Crear un album
+### HU07 - Crear un álbum
 
-**Como** coleccionista **quiero** agregar un album al listado.
+**Como** coleccionista **quiero** agregar un álbum al listado.
 
 **Story Points:** 8  
-**Iteracion:** Sprint 3  
+**Iteracion:** Sprint 3
 
 #### Criterios de aceptacion
 
-- El coleccionista puede ingresar los datos del album desde un formulario en la app.
-- Los campos obligatorios son: nombre, genero, sello discografico, descripcion, fecha de lanzamiento y URL de la portada.
-- Al guardar exitosamente, el nuevo album aparece en el catalogo (HU01).
-- Si la peticion falla, se muestra un mensaje de error al usuario.
-- Los campos vacios u obligatorios sin llenar muestran validacion visual antes de enviar.
+- El coleccionista puede ingresar los datos del álbum desde un formulario en la app.
+- Los campos obligatorios son: nombre, género, sello discográfico, descripción, fecha de lanzamiento y URL de la portada.
+- Al guardar exitosamente, el nuevo álbum aparece en el catálogo (HU01).
+- Si la petición falla, se muestra un mensaje de error al usuario.
+- Los campos vacíos u obligatorios sin llenar muestran validación visual antes de enviar.
 
 #### Tareas
 
-| #  | Tarea                                                                                 | Responsable |
-|----|---------------------------------------------------------------------------------------|-------------|
-| T1 | Actualizar / definir documento de arquitectura que incluya la creacion de albumes     | Julio Urian|
-| T2 | Añadir navegacion desde el boton + en la pantalla del catalogo de albumes             | Andres Echeverry |
-| T3 | Crear vista del formulario de crear album (Activity)                                  | Andres Echeverry |
-| T4 | Agregar logica y validaciones del formulario de crear album                           | Sebastian Vega  |
-| T5 | Crear servicio de registro de un album / consumir endpoint POST /albums del backend   | Sebastian Vega  |
-| T6 | Crear ventanas de error y exito en el registro                                        | Wendy Arango |
-| T7 | Añadir navegacion para volver a la pantalla del catalogo de albumes                   | Andres Echeverry |
-| T8 | Pruebas manuales de la funcionalidad                                                  | Julio Urian |
-| T9 | Casos de prueba E2E en Espresso                                                       | Sebastian Vega  |
+| #  | Tarea                                                                               | Responsable      |
+|----|-------------------------------------------------------------------------------------|------------------|
+| T1 | Actualizar / definir documento de arquitectura que incluya la creacion de albumes   | Julio Urian      |
+| T2 | Añadir navegacion desde el botón + en la pantalla del catálogo de álbumes           | Andres Echeverry |
+| T3 | Crear vista del formulario de crear álbum (Activity)                                | Andres Echeverry |
+| T4 | Agregar lógica y validaciones del formulario de crear álbum                         | Sebastian Vega   |
+| T5 | Crear servicio de registro de un álbum / consumir endpoint POST /albums del backend | Sebastian Vega   |
+| T6 | Crear ventanas de error y éxito en el registro                                      | Wendy Arango     |
+| T7 | Añadir navegacion para volver a la pantalla del catálogo de álbumes                 | Andres Echeverry |
+| T8 | Pruebas manuales de la funcionalidad                                                | Julio Urian      |
+| T9 | Casos de prueba E2E en Espresso                                                     | Sebastian Vega   |
 
 ---
 
-### HU08 - Asociar tracks con un album
+### HU08 - Asociar tracks con un álbum
 
-**Como** coleccionista **quiero** agregar tracks a un album **para** actualizar el catalogo.
+**Como** coleccionista **quiero** agregar tracks a un álbum **para** actualizar el catálogo.
 
 **Story Points:** 5  
-**Iteracion:** Sprint 3  
+**Iteracion:** Sprint 3
 
 #### Criterios de aceptacion
 
-- Desde el detalle de un album (HU02), el coleccionista puede agregar un nuevo track.
-- Los campos del track son: nombre, duracion y URL del recurso de audio.
-- Al guardar exitosamente, el track aparece en el listado de tracks del album.
-- Si la peticion falla, se muestra un mensaje de error al usuario.
-- Los campos vacios u obligatorios sin llenar muestran validacion visual antes de enviar.
+- Desde el detalle de un álbum (HU02), el coleccionista puede agregar un nuevo track.
+- Los campos del track son: nombre, duración y URL del recurso de audio.
+- Al guardar exitosamente, el track aparece en el listado de tracks del álbum.
+- Si la petición falla, se muestra un mensaje de error al usuario.
+- Los campos vacíos u obligatorios sin llenar muestran validación visual antes de enviar.
 
 #### Tareas
 
-| #  | Tarea                                                                                        | Responsable |
-|----|----------------------------------------------------------------------------------------------|-------------|
-| T1 | Actualizar / definir documento de arquitectura que incluya la asociacion de tracks a albumes | Sebastian Vega |
-| T2 | Añadir navegacion desde el boton + en la pantalla de detalle del album                       | Julio Urian |
-| T3 | Crear vista del formulario de asociar track a un album (Activity)                            | Andres Echeverry |
-| T4 | Agregar logica y validaciones del formulario de asociar track                                | Sebastian Vega |
-| T5 | Crear servicio de asociacion de track / consumir endpoint POST /albums/:id/tracks            | Wendy Arango |
-| T6 | Crear ventanas de error y exito en la asociacion                                             | Andres Echeverry |
-| T7 | Añadir navegacion para volver a la pantalla de detalle del album                             | Julio Urian |
-| T8 | Pruebas manuales de la funcionalidad                                                         | Sebastian Vega |
-| T9 | Casos de prueba E2E en Espresso                                                              | Wendy Arango |
-
+| #  | Tarea                                                                                        | Responsable      |
+|----|----------------------------------------------------------------------------------------------|------------------|
+| T1 | Actualizar / definir documento de arquitectura que incluya la asociacion de tracks a albumes | Sebastian Vega   |
+| T2 | Añadir navegacion desde el botón + en la pantalla de detalle del álbum                       | Julio Urian      |
+| T3 | Crear vista del formulario de asociar track a un álbum (Activity)                            | Andres Echeverry |
+| T4 | Agregar lógica y validaciones del formulario de asociar track                                | Sebastian Vega   |
+| T5 | Crear servicio de asociacion de track / consumir endpoint POST /albums/:id/tracks            | Wendy Arango     |
+| T6 | Crear ventanas de error y éxito en la asociación                                             | Andres Echeverry |
+| T7 | Añadir navegacion para volver a la pantalla de detalle del álbum                             | Julio Urian      |
+| T8 | Pruebas manuales de la funcionalidad                                                         | Sebastian Vega   |
+| T9 | Casos de prueba E2E en Espresso                                                              | Wendy Arango     |
 
 ---
 
@@ -290,13 +296,41 @@ El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, com
 
 ### Pantallas incluidas en el prototipo
 
-| HU   | Pantalla(s)                                                      |
-|------|------------------------------------------------------------------|
-| HU01 | Pantalla principal - Catálogo de álbumes                         |
-| HU02 | Detalle de álbum (portada, descripcion, tracks, performers)      |
-| HU03 | Listado de artistas                                              |
-| HU04 | Detalle de artista (foto, descripción, álbumes asociados)        |
-| HU05 | Listado de coleccionistas                                        |
-| HU06 | Detalle de coleccionista (datos, álbumes y artistas favoritos)   |
-| HU07 | Formulario de creación de álbum (campos + validación)            |
-| HU08 | Formulario de asociación de track a album (campos + validacion)  |
+| HU   | Pantalla(s)                                                     |
+|------|-----------------------------------------------------------------|
+| HU01 | Pantalla principal — Catálogo de álbumes                        |
+| HU02 | Detalle de álbum (portada, descripción, tracks, performers)     |
+| HU03 | Listado de artistas                                             |
+| HU04 | Detalle de artista (foto, descripción, álbumes asociados)       |
+| HU05 | Listado de coleccionistas                                       |
+| HU06 | Detalle de coleccionista (datos, álbumes y artistas favoritos)  |
+| HU07 | Formulario de creación de álbum (campos + validación)           |
+| HU08 | Formulario de asociación de track a álbum (campos + validación) |
+
+### Capturas del prototipo
+
+A continuación se presentan capturas de las pantallas principales del prototipo como respaldo de referencia visual:
+
+> **HU01 — Catálogo de álbumes**  
+> _Agregar captura aquí_
+
+> **HU02 — Detalle de álbum**  
+> _Agregar captura aquí_
+
+> **HU03 — Listado de artistas**  
+> _Agregar captura aquí_
+
+> **HU04 — Detalle de artista**  
+> _Agregar captura aquí_
+
+> **HU05 — Listado de coleccionistas**  
+> _Agregar captura aquí_
+
+> **HU06 — Detalle de coleccionista**  
+> _Agregar captura aquí_
+
+> **HU07 — Formulario crear álbum**  
+> _Agregar captura aquí_
+
+> **HU08 — Formulario asociar track**  
+> _Agregar captura aquí_
