@@ -316,24 +316,24 @@ A continuación se presentan capturas de las pantallas principales del prototipo
 
 
 > **HU02 — Detalle de álbum**  
-<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/81d861b4-9716-46a4-899c-67068c5e5bdc" />
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/81d861b4-9716-46a4-899c-67068c5e5bdc" />
 
 
 > **HU03 — Listado de artistas**  
-<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/3f642df0-f12c-43e8-8381-df596b79ef0c" />
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/3f642df0-f12c-43e8-8381-df596b79ef0c" />
 
 > **HU04 — Detalle de artista**  
-<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/c74addf4-67d8-4751-9364-ef568e47bccb" />
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/c74addf4-67d8-4751-9364-ef568e47bccb" />
 
 > **HU05 — Listado de coleccionistas**  
-<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/2df926c6-bdd3-44bc-99bc-b221ca8c5d25" />
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/2df926c6-bdd3-44bc-99bc-b221ca8c5d25" />
 
 > **HU06 — Detalle de coleccionista**  
-<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/ee9f4500-9f0a-4f89-bcce-63bce2f1515f" />
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/ee9f4500-9f0a-4f89-bcce-63bce2f1515f" />
 
 
 > **HU07 — Formulario crear álbum**  
-<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/5cb03c4b-5e90-435d-aee7-93b68a117264" />
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/5cb03c4b-5e90-435d-aee7-93b68a117264" />
 
 > **HU08 — Formulario asociar track**  
-<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/5583c563-9d0c-4511-837c-0678e1f53f84" />
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/5583c563-9d0c-4511-837c-0678e1f53f84" />
