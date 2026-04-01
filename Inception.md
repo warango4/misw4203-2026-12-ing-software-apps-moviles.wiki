@@ -312,25 +312,28 @@ El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, com
 A continuación se presentan capturas de las pantallas principales del prototipo como respaldo de referencia visual:
 
 > **HU01 — Catálogo de álbumes**  
-> _Agregar captura aquí_
+<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/7f5183a1-daa4-49ce-9f0c-d3ea3877a567" />
+
 
 > **HU02 — Detalle de álbum**  
-> _Agregar captura aquí_
+<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/81d861b4-9716-46a4-899c-67068c5e5bdc" />
+
 
 > **HU03 — Listado de artistas**  
-> _Agregar captura aquí_
+<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/3f642df0-f12c-43e8-8381-df596b79ef0c" />
 
 > **HU04 — Detalle de artista**  
-> _Agregar captura aquí_
+<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/c74addf4-67d8-4751-9364-ef568e47bccb" />
 
 > **HU05 — Listado de coleccionistas**  
-> _Agregar captura aquí_
+<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/2df926c6-bdd3-44bc-99bc-b221ca8c5d25" />
 
 > **HU06 — Detalle de coleccionista**  
-> _Agregar captura aquí_
+<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/ee9f4500-9f0a-4f89-bcce-63bce2f1515f" />
+
 
 > **HU07 — Formulario crear álbum**  
-> _Agregar captura aquí_
+<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/5cb03c4b-5e90-435d-aee7-93b68a117264" />
 
 > **HU08 — Formulario asociar track**  
-> _Agregar captura aquí_
+<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/5583c563-9d0c-4511-837c-0678e1f53f84" />
