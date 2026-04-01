@@ -312,7 +312,7 @@ El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, com
 A continuación se presentan capturas de las pantallas principales del prototipo como respaldo de referencia visual:
 
 > **HU01 — Catálogo de álbumes**  
-<img width="392" height="816" alt="image" src="https://github.com/user-attachments/assets/7f5183a1-daa4-49ce-9f0c-d3ea3877a567" />
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/7f5183a1-daa4-49ce-9f0c-d3ea3877a567" />
 
 
 > **HU02 — Detalle de álbum**  
