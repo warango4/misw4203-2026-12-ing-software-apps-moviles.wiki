@@ -80,6 +80,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T7 | Pruebas manuales de la funcionalidad                                           | Sebastian Vega   |
 | T8 | Casos de prueba en Espresso                                                    | Julio Urian      |
 
+> **Prototipo**  
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/7f5183a1-daa4-49ce-9f0c-d3ea3877a567" />
+
 ---
 
 ### HU02 - Consultar la información detallada de un álbum
@@ -109,6 +112,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T7 | Pruebas manuales de la funcionalidad                                              | Julio Urian      |
 | T8 | Casos de prueba en Espresso                                                       | Julio Urian      |
 
+> **Prototipo**  
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/81d861b4-9716-46a4-899c-67068c5e5bdc" />
+
 ---
 
 ### HU03 - Consultar el listado de artistas
@@ -136,6 +142,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T6 | Revisión / implementación de elementos de interfaz de usuario                  | Andres Echeverry |
 | T7 | Pruebas manuales de la funcionalidad                                           | Sebastian Vega   |
 | T8 | Casos de prueba en Espresso                                                    | Wendy Arango     |
+
+> **Prototipo**  
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/3f642df0-f12c-43e8-8381-df596b79ef0c" />
 
 ---
 
@@ -166,6 +175,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T7 | Pruebas manuales de la funcionalidad                                           | Andres Echeverry |
 | T8 | Casos de prueba en Espresso                                                    | Andres Echeverry |
 
+> **Prototipo**  
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/c74addf4-67d8-4751-9364-ef568e47bccb" />
+
 ---
 
 ### HU05 - Consultar listado de coleccionistas
@@ -193,6 +205,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T6 | Revisión / implementación de elementos de interfaz de usuario                                | Andres Echeverry |
 | T7 | Pruebas manuales de la funcionalidad                                                         | Julio Urian      |
 | T8 | Casos de prueba para listado y navegación a detalle                                          | Wendy Arango     |
+
+> **Prototipo**  
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/2df926c6-bdd3-44bc-99bc-b221ca8c5d25" />
 
 ---
 
@@ -223,6 +238,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T7 | Revisión / implementación de elementos de interfaz de usuario                                | Andres Echeverry |
 | T8 | Pruebas manuales del flujo listado → detalle → listado                                       | Sebastian Vega   |
 | T9 | Casos de prueba para detalle y retorno al listado                                            | Sebastian Vega   |
+
+> **Prototipo**  
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/ee9f4500-9f0a-4f89-bcce-63bce2f1515f" />
 
 ---
 
@@ -255,6 +273,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T8 | Pruebas manuales de la funcionalidad                                                | Julio Urian      |
 | T9 | Casos de prueba E2E en Espresso                                                     | Sebastian Vega   |
 
+> **Prototipo**  
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/5cb03c4b-5e90-435d-aee7-93b68a117264" />
+
 ---
 
 ### HU08 - Asociar tracks con un álbum
@@ -286,6 +307,9 @@ Las historias HU07 y HU08 corresponden a operaciones de escritura (creación y a
 | T8 | Pruebas manuales de la funcionalidad                                                         | Sebastian Vega   |
 | T9 | Casos de prueba E2E en Espresso                                                              | Wendy Arango     |
 
+> **Prototipo**  
+<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/5583c563-9d0c-4511-837c-0678e1f53f84" />
+
 ---
 
 ## Diseño UX/UI
@@ -309,34 +333,3 @@ El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, com
 | HU06 | Detalle de coleccionista (datos, álbumes y artistas favoritos)  |
 | HU07 | Formulario de creación de álbum (campos + validación)           |
 | HU08 | Formulario de asociación de track a álbum (campos + validación) |
-
-### Capturas del prototipo
-
-A continuación se presentan capturas de las pantallas principales del prototipo como respaldo de referencia visual:
-
-> **HU01 — Catálogo de álbumes**  
-<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/7f5183a1-daa4-49ce-9f0c-d3ea3877a567" />
-
-
-> **HU02 — Detalle de álbum**  
-<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/81d861b4-9716-46a4-899c-67068c5e5bdc" />
-
-
-> **HU03 — Listado de artistas**  
-<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/3f642df0-f12c-43e8-8381-df596b79ef0c" />
-
-> **HU04 — Detalle de artista**  
-<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/c74addf4-67d8-4751-9364-ef568e47bccb" />
-
-> **HU05 — Listado de coleccionistas**  
-<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/2df926c6-bdd3-44bc-99bc-b221ca8c5d25" />
-
-> **HU06 — Detalle de coleccionista**  
-<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/ee9f4500-9f0a-4f89-bcce-63bce2f1515f" />
-
-
-> **HU07 — Formulario crear álbum**  
-<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/5cb03c4b-5e90-435d-aee7-93b68a117264" />
-
-> **HU08 — Formulario asociar track**  
-<img width="274" height="571" alt="image" src="https://github.com/user-attachments/assets/5583c563-9d0c-4511-837c-0678e1f53f84" />
