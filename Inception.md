@@ -294,6 +294,9 @@ El prototipo navegable de media fidelidad (wireframe) incluye las pantallas, com
 
 **Enlace al prototipo:** [Prototipo Navegable](https://project-vinyls-music-catalog-502.magicpatterns.app/)
 
+**Enlace Figma:** [Prototipo Figma](https://www.figma.com/design/FiJR92Blp8mzpRqQaPYIUG/Vinyls-music-catalog?node-id=0-1&p=f)
+
+
 ### Pantallas incluidas en el prototipo
 
 | HU   | Pantalla(s)                                                     |
