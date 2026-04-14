@@ -94,7 +94,10 @@ Las capas son:
 
 ### Diagrama de paquetes
 
-> _Agregar imagen del diagrama de paquetes aquí_
+<img width="800" alt="Diagrama de Paquetes" src="https://github.com/user-attachments/assets/05fd1ed5-a4af-43c4-8073-d6911590fdd1" />
+
+<br><br>
+
 
 ### Diagrama de componentes
 
