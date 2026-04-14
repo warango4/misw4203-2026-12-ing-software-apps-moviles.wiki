@@ -102,7 +102,10 @@ Las capas son:
 
 ### Diagrama de clases — HU01 y HU02
 
-> _Agregar imagen del diagrama de clases aquí_
+<img width="800" alt="Diagrama de Clases" src="https://github.com/user-attachments/assets/e3377d4d-db10-4f8c-b82f-8c7900f031fb" />
+
+<br><br>
+
 
 El diagrama incluye las siguientes clases implementadas para el Sprint 1:
 
