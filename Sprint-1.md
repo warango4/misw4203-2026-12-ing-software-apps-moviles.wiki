@@ -23,6 +23,8 @@ Implementar HU01 y HU02: catalogo de albumes y detalle de album.
 
 ## Estrategia de Pruebas
 
+- [Estrategia de Pruebas — Sprint 1](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Estrategia-de-Pruebas-Sprint-1)
+
 ### Enfoque
 
 Las pruebas del Sprint 1 se enfocan en pruebas E2E manuales y automatizadas
