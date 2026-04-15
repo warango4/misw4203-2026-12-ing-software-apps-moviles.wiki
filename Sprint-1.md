@@ -25,41 +25,6 @@ Implementar HU01 y HU02: catalogo de albumes y detalle de album.
 
 - [Estrategia de Pruebas — Sprint 1](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Estrategia-de-Pruebas-Sprint-1)
 
-### Enfoque
-
-Las pruebas del Sprint 1 se enfocan en pruebas E2E manuales y automatizadas
-sobre las historias de usuario HU01 y HU02, implementadas con Espresso.
-
-### Tipos de prueba
-
-| Tipo             | Herramienta | Alcance               |
-|------------------|-------------|-----------------------|
-| E2E automatizada | Espresso    | HU01, HU02            |
-| Manual           | Dispositivo / Emulador | HU01, HU02 |
-
-### Inventario de casos de prueba
-
-#### HU01 — Consultar catálogo de álbumes
-
-| ID    | Descripcion                                              | Resultado esperado                              |
-|-------|----------------------------------------------------------|-------------------------------------------------|
-| TC001 | Acceder al catálogo desde la pantalla principal          | Se muestra el listado de álbumes                |
-| TC002 | El listado muestra carátula, nombre y género de cada álbum | Cada ítem contiene los tres campos visibles   |
-| TC003 | Click en un álbum navega al detalle                      | Se abre la pantalla de detalle del álbum        |
-| TC004 | El listado tiene al menos un elemento                    | RecyclerView con mínimo 1 ítem                  |
-
-#### HU02 — Consultar información detallada de un álbum
-
-| ID    | Descripcion                                              | Resultado esperado                              |
-|-------|----------------------------------------------------------|-------------------------------------------------|
-| TC005 | Acceder al detalle desde el catálogo                     | Se muestra la pantalla de detalle               |
-| TC006 | El detalle muestra carátula, nombre, fecha, descripción, género y sello | Todos los campos son visibles      |
-| TC007 | El detalle muestra el listado de tracks con nombre y duración | Sección de tracks visible con datos        |
-| TC008 | El botón de regresar vuelve al catálogo de álbumes       | Se navega de regreso al listado                 |
-
-### Reporte de defectos
-
-> _Agregar issues de defectos encontrados aquí — enlazar a los issues de GitHub_
 
 ---
 
