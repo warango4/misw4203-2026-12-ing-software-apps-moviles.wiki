@@ -68,7 +68,8 @@ Las capas son:
 
 ### Diagrama de componentes
 
-> _Agregar imagen del diagrama de componentes aquí_
+<img width="800" height="621" alt="DC sprint 1-Nube - DComp drawio" src="https://github.com/user-attachments/assets/9de88501-8b29-45ac-abe1-746586218afe" />
+
 
 ### Diagrama de clases — HU01 y HU02
 
