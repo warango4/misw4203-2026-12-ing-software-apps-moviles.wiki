@@ -17,7 +17,7 @@ Implementar HU01 y HU02: catalogo de albumes y detalle de album.
 
 ## Retrospectiva del Inception
 
-### Link: [Retrospectiva](https://miro.com/app/board/uXjVGhxfrV0=/)
+### Link: [Retrospectiva](https://uniandes-my.sharepoint.com/:b:/g/personal/w_arangoc_uniandes_edu_co/IQCTaB7ifCbzQKDbPABQp5DmATdQT0cHzkeJ9Q3rChulyQ4?e=eL8viQ)
 
 ---
 
