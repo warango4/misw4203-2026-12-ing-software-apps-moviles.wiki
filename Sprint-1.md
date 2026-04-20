@@ -177,5 +177,5 @@ curl -X GET "https://back-vynils-heroku.herokuapp.com/albums/100" \
 
 ## APK
 
-> _Agregar enlace al APK aquí_
+> [Link APK](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/blob/main/app-debug.apk)
 
