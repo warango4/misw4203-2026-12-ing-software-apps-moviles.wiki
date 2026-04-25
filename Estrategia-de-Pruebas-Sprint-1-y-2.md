@@ -46,7 +46,7 @@ usabilidad y comportamiento en condiciones de red real.
 ## 4. Criterios de aceptación de las pruebas
 
 - Todos los casos automatizados deben ejecutarse sin errores en el emulador
-  con API mayor o igual a 24 y menor o igual a 34.
+  con API mayor o igual a 21 y menor o igual a 34.
 - Ninguna prueba debe generar un crash o ANR durante la ejecución.
 - Los casos manuales deben ejecutarse en al menos un dispositivo físico o
   emulador antes de la entrega del sprint.
