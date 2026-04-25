@@ -38,15 +38,15 @@ capas **Repository** y **Service Adapter**.
 
 Las capas son:
 
-- **UI** — Fragments y Activities. Observan LiveData del ViewModel. Sin lógica
+- **UI**: Fragments y Activities. Observan LiveData del ViewModel. Sin lógica
   de negocio.
-- **ViewModel** — Expone estado a la UI mediante LiveData. Llama al Repository
+- **ViewModel**: Expone estado a la UI mediante LiveData. Llama al Repository
   usando coroutines.
-- **Repository** — Única fuente de verdad. Decide si los datos vienen de red o
+- **Repository**: Única fuente de verdad. Decide si los datos vienen de red o
   caché local.
-- **Network / Service Adapter** — Implementa las llamadas HTTP al backend
+- **Network / Service Adapter**: Implementa las llamadas HTTP al backend
   usando Retrofit.
-- **Model** — Clases de datos Kotlin que representan las entidades del dominio.
+- **Model**: Clases de datos Kotlin que representan las entidades del dominio.
 
 ### Stack tecnológico
 
