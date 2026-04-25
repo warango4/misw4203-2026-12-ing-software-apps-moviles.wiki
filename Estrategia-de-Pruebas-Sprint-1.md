@@ -29,7 +29,7 @@ visualización de datos.
 
 **Herramienta:** Espresso (androidx.test.espresso)  
 **Ubicación en el repositorio:** `app/src/androidTest/java/com/misw/vinilos/`  
-**Versión mínima Android:** API 24 (Android 7.0)
+**Versión mínima Android:** API 21 (Android 5.0 Lollipop)
 
 ### 3.2 Pruebas manuales
 
@@ -52,7 +52,108 @@ usabilidad y comportamiento en condiciones de red real.
 
 ---
 
-## 5. Reporte de defectos
+## 5. Análisis de Resultados
+ 
+---
 
-Los defectos encontrados durante la ejecución de las pruebas se registran como
-issues en GitHub con la etiqueta `bug`.
+### 5.1. Resumen Ejecutivo
+
+La ejecución de la suite de pruebas de la Iteración 2 muestra resultados mixtos frente a los tres objetivos planteados. OB01 se cumple parcialmente: se implementaron 19 escenarios E2E (por debajo del mínimo de 24), pero el 100% de ellos pasa en un tiempo de 4 m 58 s, dentro del umbral de 5 minutos. OB02 también se cumple parcialmente: las 4 HUs ya implementadas cuentan con al menos una prueba unitaria y las 32 pruebas pasan al 100%, sin embargo la cobertura JaCoCo alcanzó el 31%, lejos del umbral del 80%, por lo que requiere atención en la siguiente iteración. OB03 se cumple satisfactoriamente: no se registraron defectos críticos (crashes o excepciones no controladas) en ninguna de las funcionalidades implementadas. El veredicto general es que la aplicación es **funcionalmente estable** en las HUs cubiertas, pero la cobertura de código unitario debe incrementarse significativamente antes de la entrega final.
+ 
+---
+
+### 5.2. Resultados por Objetivo
+
+#### OB01 — Pruebas E2E con Espresso
+
+| Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
+|---|---|---|---|
+| Escenarios E2E implementados | 19 | ≥ 24 | Parcial (las 24 pruebas se establecen para todas las HU, en esta iteración se entregan 4) |
+| Escenarios E2E pasando | 19 (100%) | 100% | Sí |
+| Escenarios E2E fallando | 0 | 0 | Sí |
+| Cobertura sobre escenarios planteados | 79.2% (19/24) | ≥ 85% | Parcial |
+| Tiempo de ejecución de la suite E2E | 4 m 58 s | < 5 min | Sí |
+
+#### OB02 — Pruebas Unitarias
+
+| Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
+|---|---|---|---|
+| Cobertura de pruebas unitarias (%) | 31% | ≥ 80% | No |
+| HUs con al menos un caso unitario | 4 / 8 | 8 / 8 | Parcial |
+| Total de pruebas unitarias pasando | 32 (100%) | 100% | Sí |
+
+#### OB03 — Gestión de Defectos
+
+| Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
+|---|---|---|---|
+| Total de defectos reportados en GitHub | 0 | — | Sí |
+| Defectos críticos (crashes / excepciones) | 0 | 0 al cierre | Sí |
+| Defectos de severidad Alta | 0 | — | Sí |
+| Defectos de severidad Media / Baja | 0 | — | Sí |
+| Defectos resueltos al cierre | N/D | 100% críticos | Sí |
+ 
+---
+
+### 5.3. Resultados por Historia de Usuario
+
+| HU | Descripción | E2E Pasando / Total | Unitaria | Defectos encontrados |
+|---|---|---|---|---|
+| HU01 | Consultar catálogo de álbumes | 4 / 4 | Sí | Ninguno |
+| HU02 | Consultar detalle de álbum | 5 / 5 | Sí | Ninguno |
+| HU03 | Consultar listado de artistas | 4 / 4 | Sí | Ninguno |
+| HU04 | Consultar detalle de artista | 5 / 5 | Sí | Ninguno |
+| HU05 | Consultar listado de coleccionistas | N/D | No | N/D |
+| HU06 | Consultar detalle de coleccionista | N/D | No | N/D |
+| HU07 | Crear un álbum | N/D | No | N/D |
+| HU08 | Asociar tracks con un álbum | N/D | No | N/D |
+ 
+---
+
+### 5.4. Registro de Defectos
+
+> No se registraron defectos durante la ejecución de la suite de pruebas de la Iteración 2. La tabla se mantiene como plantilla para futuras iteraciones.
+
+| ID | Issue GitHub | HU Afectada | Severidad | Descripción breve | Estado | API del dispositivo |
+|---|---|---|---|---|---|---|
+| — | — | — | — | Sin defectos reportados | — | — |
+ 
+---
+
+### 5.5. Evidencias de Ejecución
+
+> Los reportes no se versionan en el repositorio. Usar los comandos indicados para regenerarlos localmente.
+
+| Tipo de Prueba | Herramienta | Comando de ejecución | Artefacto generado |
+|---|---|---|---|
+| Pruebas unitarias e integración | JUnit + Robolectric | `./gradlew test` | `build/reports/tests/testDebugUnitTest/index.html` |
+| Pruebas E2E | Espresso | `./gradlew connectedAndroidTest` | Reporte en consola / CI |
+| Cobertura de código | JaCoCo | `./gradlew jacocoUnitTestReport` | `build/reports/coverage/test/debug/index.html` |
+| Pruebas de rendimiento | JMeter | `jmeter -t jmeter/vinilos_api_performance.jmx` | `jmeter/results/vinilos_results.jtl` |
+| Pruebas exploratorias | Manual (capturas) | N/A — ejecución manual | Capturas adjuntas en el issue correspondiente |
+ 
+---
+
+### 5.6. Lecciones Aprendidas y Recomendaciones
+
+**¿Qué funcionó bien en la estrategia de pruebas?**
+
+Se implementaron pruebas unitarias, de integración y E2E para todas las historias de usuario desarrolladas, validando que las funcionalidades se comportan de la manera esperada. La ejecución de la suite E2E alcanzó un 100% de escenarios pasando sin ningún fallo, y no se detectó ningún crash ni excepción no controlada en las funcionalidades cubiertas. El tiempo de ejecución de la suite Espresso (4 m 58 s) se mantuvo dentro del umbral establecido, lo que facilita su integración en el pipeline de CI/CD.
+
+**¿Qué dificultades se encontraron durante la ejecución?**
+
+La compatibilidad entre la versión de Espresso y el nivel de API de Android representó un obstáculo significativo. Fue necesario iterar sobre distintas combinaciones hasta encontrar una configuración estable: Espresso 3.5.1 con API 34. Esta restricción limita la ejecución de las pruebas E2E a emuladores o dispositivos con dicho nivel de API, lo que puede afectar la reproducibilidad en entornos con versiones diferentes.
+
+**¿Qué ajustaríamos para la siguiente iteración?**
+
+El principal punto de mejora es la cobertura de pruebas unitarias: el 31% obtenido está muy por debajo del umbral del 80% definido en OB02. Para la siguiente iteración se debe incrementar la cantidad de casos unitarios, priorizando la lógica de negocio en ViewModels y repositorios. Adicionalmente, se deben completar los escenarios E2E para HU05–HU08 con el objetivo de alcanzar el mínimo de 24 escenarios planteados en OB01. Por último, los tests E2E actuales usan `Thread.sleep()` para esperar la carga de datos, lo que los hace innecesariamente lentos y frágiles ante variaciones en el tiempo de respuesta; en la siguiente iteración se debe migrar a mecanismos de sincronización propios de Espresso como `IdlingResource`, que bloquean la ejecución solo el tiempo necesario y eliminan las esperas fijas.
+ 
+---
+
+### 5.7. Adjuntos de pruebas de ejecución
+
+<img width="1209" height="436" alt="image" src="https://github.com/user-attachments/assets/e56aa589-2592-458e-b699-f74ad26fcc08" />
+
+<img width="1373" height="879" alt="image" src="https://github.com/user-attachments/assets/527041ec-7ec7-4281-a5f4-8bab586bce0e" />
+
+<img width="1122" height="443" alt="image" src="https://github.com/user-attachments/assets/2306f963-6cd1-450d-b40d-aa1a5eea489a" />
+
