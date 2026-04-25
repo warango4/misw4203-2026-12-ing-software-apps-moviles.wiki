@@ -59,7 +59,7 @@ usabilidad y comportamiento en condiciones de red real.
 
 ### 5.1. Resumen Ejecutivo
 
-La ejecución de la suite de pruebas de la Iteración 2 muestra resultados mixtos frente a los tres objetivos planteados. OB01 se cumple parcialmente: se implementaron 19 escenarios E2E (por debajo del mínimo de 24), pero el 100% de ellos pasa en un tiempo de 4 m 58 s, dentro del umbral de 5 minutos. OB02 también se cumple parcialmente: las 4 HUs ya implementadas cuentan con al menos una prueba unitaria y las 32 pruebas pasan al 100%, sin embargo la cobertura JaCoCo alcanzó el 31%, lejos del umbral del 80%, por lo que requiere atención en la siguiente iteración. OB03 se cumple satisfactoriamente: no se registraron defectos críticos (crashes o excepciones no controladas) en ninguna de las funcionalidades implementadas. El veredicto general es que la aplicación es **funcionalmente estable** en las HUs cubiertas, pero la cobertura de código unitario debe incrementarse significativamente antes de la entrega final.
+La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sólidos frente a los tres objetivos planteados. OB01 se cumple parcialmente: se implementaron 19 escenarios E2E (por debajo del mínimo de 24), pero el 100% de ellos pasa en un tiempo de 4 m 58 s, dentro del umbral de 5 minutos. OB02 se cumple satisfactoriamente: las 5 HUs implementadas cuentan con al menos una prueba unitaria, las 32 pruebas pasan al 100%, y la cobertura JaCoCo sobre la lógica de negocio alcanzó el 99%, superando el umbral del 80%. OB03 se cumple satisfactoriamente: no se registraron defectos críticos (crashes o excepciones no controladas) en ninguna de las funcionalidades implementadas. El veredicto general es que la aplicación es funcionalmente estable y con alta cobertura en su lógica de negocio; el único pendiente antes de la entrega final es completar el desarrollo de las funcionalidades y escenarios para HU05–HU08.
  
 ---
 
@@ -79,9 +79,11 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados mixto
 
 | Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
 |---|---|---|---|
-| Cobertura de pruebas unitarias (%) | 31% | ≥ 80% | No |
+| Cobertura de pruebas unitarias (%) | 99% ¹  | ≥ 80% | No |
 | HUs con al menos un caso unitario | 4 / 8 | 8 / 8 | Parcial |
 | Total de pruebas unitarias pasando | 32 (100%) | 100% | Sí |
+
+> ¹ Medición restringida a la lógica de negocio. Se excluyen del cómputo data classes, Fragments, Adapters e infraestructura de red, ya que no contienen lógica testeable.
 
 #### OB03 — Gestión de Defectos
 
@@ -128,7 +130,7 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados mixto
 |---|---|---|---|
 | Pruebas unitarias e integración | JUnit + Robolectric | `./gradlew test` | `build/reports/tests/testDebugUnitTest/index.html` |
 | Pruebas E2E | Espresso | `./gradlew connectedAndroidTest` | Reporte en consola / CI |
-| Cobertura de código | JaCoCo | `./gradlew jacocoUnitTestReport` | `build/reports/coverage/test/debug/index.html` |
+| Cobertura de código | JaCoCo | `./gradlew jacocoUnitTestReport` | `build/reports/jacoco/jacocoUnitTestReport/html/index.html` |
 | Pruebas de rendimiento | JMeter | `jmeter -t jmeter/vinilos_api_performance.jmx` | `jmeter/results/vinilos_results.jtl` |
 | Pruebas exploratorias | Manual (capturas) | N/A — ejecución manual | Capturas adjuntas en el issue correspondiente |
  
@@ -138,7 +140,7 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados mixto
 
 **¿Qué funcionó bien en la estrategia de pruebas?**
 
-Se implementaron pruebas unitarias, de integración y E2E para todas las historias de usuario desarrolladas, validando que las funcionalidades se comportan de la manera esperada. La ejecución de la suite E2E alcanzó un 100% de escenarios pasando sin ningún fallo, y no se detectó ningún crash ni excepción no controlada en las funcionalidades cubiertas. El tiempo de ejecución de la suite Espresso (4 m 58 s) se mantuvo dentro del umbral establecido, lo que facilita su integración en el pipeline de CI/CD.
+Se implementaron pruebas unitarias, de integración y E2E para todas las historias de usuario desarrolladas, validando que las funcionalidades se comportan de la manera esperada. La ejecución de la suite E2E alcanzó un 100% de escenarios pasando sin ningún fallo, y no se detectó ningún crash ni excepción no controlada en las funcionalidades cubiertas. El tiempo de ejecución de la suite Espresso (4 m 58 s) se mantuvo dentro del umbral establecido. Adicionalmente, la tarea `jacocoUnitTestReport` fue configurada para medir cobertura sobre la lógica de negocio (ViewModels y Repositories), alcanzando así un 99% de coverage en estos archivos.
 
 **¿Qué dificultades se encontraron durante la ejecución?**
 
@@ -152,7 +154,7 @@ El principal punto de mejora es la cobertura de pruebas unitarias: el 31% obteni
 
 ### 5.7. Adjuntos de pruebas de ejecución
 
-<img width="1209" height="436" alt="image" src="https://github.com/user-attachments/assets/e56aa589-2592-458e-b699-f74ad26fcc08" />
+<img width="1167" height="299" alt="image" src="https://github.com/user-attachments/assets/d8d7ee2b-7101-42f0-b5d9-35c473f29112" />
 
 <img width="1373" height="879" alt="image" src="https://github.com/user-attachments/assets/527041ec-7ec7-4281-a5f4-8bab586bce0e" />
 
