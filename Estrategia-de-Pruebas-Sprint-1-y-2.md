@@ -28,9 +28,10 @@ Simulan las interacciones reales del usuario sobre la aplicación instalada en
 el emulador o dispositivo. Verifican flujos completos de navegación y
 visualización de datos.
 
-**Herramienta:** Espresso (androidx.test.espresso)  
-**Ubicación en el repositorio:** `app/src/androidTest/java/com/misw/vinilos/`  
-**Versión mínima Android:** API 21 (Android 5.0 Lollipop)
+- **Herramienta:** Espresso (androidx.test.espresso)  
+- **Ubicación en el repositorio:** `app/src/androidTest/java/com/misw/vinilos/`  
+- **Versión mínima Android:** API 21 (Android 5.0 Lollipop)
+- **Versión máxima Android:** API 34 (Android 14)
 
 ### 3.2 Pruebas manuales
 
