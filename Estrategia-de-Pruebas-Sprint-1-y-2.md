@@ -1,4 +1,4 @@
-# Estrategia de Pruebas — Sprint 1
+# Estrategia de Pruebas — Sprint 1 y 2
 
 ## 1. Objetivo
 
@@ -16,7 +16,8 @@ Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/g/personal/w_arango
 |------|-------------------------------------------|------------------------|
 | HU01 | Consultar catálogo de álbumes             | E2E automatizada + manual |
 | HU02 | Consultar información detallada de un álbum | E2E automatizada + manual |
-
+| HU03 | Consultar listado de artistas | E2E automatizada + manual |
+| HU04 | Consultar información detallada de un artista | E2E automatizada + manual |
 ---
 
 ## 3. Tipos de prueba
