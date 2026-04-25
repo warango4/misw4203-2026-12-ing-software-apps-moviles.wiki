@@ -148,7 +148,7 @@ La compatibilidad entre la versión de Espresso y el nivel de API de Android rep
 
 **¿Qué ajustaríamos para la siguiente iteración?**
 
-El principal punto de mejora es la cobertura de pruebas unitarias: el 31% obtenido está muy por debajo del umbral del 80% definido en OB02. Para la siguiente iteración se debe incrementar la cantidad de casos unitarios, priorizando la lógica de negocio en ViewModels y repositorios. Adicionalmente, se deben completar los escenarios E2E para HU05–HU08 con el objetivo de alcanzar el mínimo de 24 escenarios planteados en OB01. Por último, los tests E2E actuales usan `Thread.sleep()` para esperar la carga de datos, lo que los hace innecesariamente lentos y frágiles ante variaciones en el tiempo de respuesta; en la siguiente iteración se debe migrar a mecanismos de sincronización propios de Espresso como `IdlingResource`, que bloquean la ejecución solo el tiempo necesario y eliminan las esperas fijas.
+Se deben completar los escenarios E2E para HU05–HU08 con el objetivo de alcanzar el mínimo de 24 escenarios planteados en OB01. Adicionalmente, los tests E2E actuales usan `Thread.sleep()` para esperar la carga de datos, lo que los hace innecesariamente lentos y frágiles ante variaciones en el tiempo de respuesta; en la siguiente iteración se debe migrar a mecanismos de sincronización propios de Espresso como `IdlingResource`, que bloquean la ejecución solo el tiempo necesario y eliminan las esperas fijas.
  
 ---
 
