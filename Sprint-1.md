@@ -63,19 +63,17 @@ Las capas son:
 ### Diagrama de paquetes
 
 <img width="800" alt="Diagrama de Paquetes" src="https://github.com/user-attachments/assets/05fd1ed5-a4af-43c4-8073-d6911590fdd1" />
-
 <br><br>
 
 
 ### Diagrama de componentes
 
-<img width="800" height="621" alt="DC sprint 1-Nube - DComp drawio" src="https://github.com/user-attachments/assets/9de88501-8b29-45ac-abe1-746586218afe" />
-
+<img width="790" height="621" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/db986601-9a0c-48e8-82b3-8c80cfec8ec6" />
+<br><br>
 
 ### Diagrama de clases — HU01 y HU02
 
 <img width="800" alt="Diagrama de Clases" src="https://github.com/user-attachments/assets/e3377d4d-db10-4f8c-b82f-8c7900f031fb" />
-
 <br><br>
 
 
