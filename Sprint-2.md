@@ -1,26 +1,389 @@
 ## Objetivo del Sprint
 
-Implementar HU03, HU04 y HU05: listado y detalle de artistas, listado de coleccionistas.
+Implementar HU03, HU04 y HU05: listado de artistas, detalle de artista y
+listado de coleccionistas. Al finalizar este sprint se acumulan 5 historias
+de usuario implementadas.
 
 ## Fechas
 
-- **Inicio:** [Fecha de inicio]
-- **Fin:** [Fecha de cierre] (domingo 11:59 PM hora Colombia)
+- **Inicio:** 27-Abril-2026
+- **Fin:** 10-Mayo-2026 (domingo 11:59 PM hora Colombia)
 
-## Historias de usuario del Sprint
+## Reuniones del Equipo
 
-- HU03 - Consultar el listado de artistas
-- HU04 - Consultar la informacion detallada de un artista
-- HU05 - Consultar listado de coleccionistas
+### Semana 5: [Grabacion Semana 5](REEMPLAZAR_CON_LINK_REAL)
 
-## Estrategia de pruebas
+### Semana 6: [Grabacion Semana 6](REEMPLAZAR_CON_LINK_REAL)
 
+---
 
-## Artefactos de pruebas
+## Retrospectiva del Sprint 1
 
+### Link: [Retrospectiva Sprint 1](REEMPLAZAR_CON_LINK_REAL)
 
-## Evidencia de reunion de equipo
+---
 
+## Velocidad del Sprint 1
 
-## Retrospectiva
+### Gráfica de velocidad
 
+> _Agregar imagen de la gráfica burn down chart del Sprint 1 aquí_
+
+### Reflexión sobre la estimación
+
+> _Agregar texto de reflexión aquí — comparar los puntos planeados vs ejecutados,
+> identificar causas de desviación y acciones de mejora para el Sprint 2_
+
+---
+
+## Estrategia de Pruebas
+
+- [Estrategia de Pruebas — Sprint 1 y 2](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Estrategia-de-Pruebas-Sprint-1-y-2)
+
+---
+
+## Diseño Arquitectónico
+
+### Descripción general
+
+La aplicación implementa el patrón **MVVM** (Model-View-ViewModel) con las
+capas **Repository** y **Service Adapter**.
+
+Las capas son:
+
+- **UI**: Fragments y Activities. Observan LiveData del ViewModel. Sin lógica
+  de negocio.
+- **ViewModel**: Expone estado a la UI mediante LiveData. Llama al Repository
+  usando coroutines.
+- **Repository**: Única fuente de verdad. Decide si los datos vienen de red o
+  caché local.
+- **Network / Service Adapter**: Implementa las llamadas HTTP al backend
+  usando Retrofit.
+- **Model**: Clases de datos Kotlin que representan las entidades del dominio.
+
+### Stack tecnológico
+
+| Componente        | Tecnología                          |
+|-------------------|-------------------------------------|
+| Lenguaje          | Kotlin                              |
+| Arquitectura      | MVVM + Repository + Service Adapter |
+| Asincronismo      | Kotlin Coroutines                   |
+| Navegación        | Jetpack Navigation Component        |
+| Pruebas E2E       | Espresso                            |
+| Pruebas unitarias | JUnit 4 + Robolectric               |
+| Backend           | https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com |
+
+### Diagrama de paquetes
+
+<img width="800" alt="Diagrama de Paquetes" src="https://github.com/user-attachments/assets/05fd1ed5-a4af-43c4-8073-d6911590fdd1" />
+<br><br>
+
+### Diagrama de componentes
+
+<img width="790" height="621" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/db986601-9a0c-48e8-82b3-8c80cfec8ec6" />
+<br><br>
+
+### Diagrama de clases — HU01 a HU05
+
+> _Actualizar imagen del diagrama de clases para incluir las clases de HU03,
+> HU04 y HU05 aquí_
+
+El diagrama incluye las siguientes clases implementadas para los Sprints 1 y 2:
+
+**Modelos de dominio (`data.models`):**
+
+| Clase            | Atributos principales                                                                                                                                                                                     |
+|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Album`          | id: Int, name: String, cover: String, genre: String, description: String?, recordLabel: String?, releaseDate: String?, tracks: List\<Track\>?, performers: List\<Performer\>?, comments: List\<Comment\>? |
+| `Track`          | id: Int, name: String, duration: String                                                                                                                                                                   |
+| `Performer`      | id: Int, name: String, image: String, description: String, birthDate: String?, creationDate: String?, albums: List\<Album\>?, musicians: List\<Performer\>?, performerPrizes: List\<PerformerPrize\>?     |
+| `Comment`        | id: Int, description: String, rating: Int                                                                                                                                                                 |
+| `PerformerPrize` | id: Int, premiationDate: String, prize: Prize                                                                                                                                                             |
+| `Prize`          | id: Int, name: String, description: String, organization: String                                                                                                                                          |
+| `Collector`      | id: Int, name: String, telephone: String, email: String                                                                                                                                                   |
+
+---
+
+## Micro-optimizaciones
+
+### Herramientas utilizadas
+
+| Herramienta    | Uso                                              |
+|----------------|--------------------------------------------------|
+| Android Lint   | Detección de código ineficiente y advertencias   |
+| Android Profiler | Análisis de CPU, memoria y red en tiempo real  |
+
+### Optimizaciones aplicadas
+
+> _Detallar aquí cada micro-optimización realizada, por ejemplo:_
+> - _Uso de `viewLifecycleOwner` en observers para evitar memory leaks_
+> - _Cancelación de coroutines en `onDestroyView`_
+> - _Uso de `DiffUtil` en RecyclerView adapters para evitar redraws innecesarios_
+> - _Carga diferida de imágenes con Glide usando placeholder_
+> - _Evitar operaciones de red en el hilo principal mediante `Dispatchers.IO`_
+
+### Uso de coroutines para evitar ANRs
+
+Todas las llamadas al backend se ejecutan en `Dispatchers.IO` mediante
+`viewModelScope.launch`, garantizando que el hilo principal nunca se bloquea.
+
+```kotlin
+fun fetchAlbums() {
+    viewModelScope.launch {
+        try {
+            _albums.value = repository.getAlbums()
+        } catch (e: Exception) {
+            _error.value = e.message
+        }
+    }
+}
+```
+
+### Reducción de consumo de memoria
+
+> _Agregar detalles de las prácticas aplicadas para reducir consumo de memoria,
+> por ejemplo: limpieza de binding en onDestroyView, uso de listas paginadas,
+> evitar referencias a contextos de larga duración, etc._
+
+---
+
+## Reporte de Perfilamiento
+
+Perfilamiento realizado con Android Profiler sobre las 5 historias de usuario
+implementadas en dispositivos físicos.
+
+### Dispositivos utilizados
+
+| Dispositivo | Version Android | API Level |
+|-------------|-----------------|-----------|
+| _Agregar_   | _Agregar_       | _Agregar_ |
+| _Agregar_   | _Agregar_       | _Agregar_ |
+| _Agregar_   | _Agregar_       | _Agregar_ |
+
+### Resultados por historia de usuario
+
+#### HU01 — Catálogo de álbumes
+
+> _Agregar captura del profiler y métricas: tiempo de carga, consumo de memoria,
+> uso de CPU durante la carga del listado_
+
+#### HU02 — Detalle de álbum
+
+> _Agregar captura del profiler y métricas_
+
+#### HU03 — Listado de artistas
+
+> _Agregar captura del profiler y métricas_
+
+#### HU04 — Detalle de artista
+
+> _Agregar captura del profiler y métricas_
+
+#### HU05 — Listado de coleccionistas
+
+> _Agregar captura del profiler y métricas_
+
+---
+
+## Historias de Usuario implementadas en Sprint 2
+
+### HU03 — Consultar el listado de artistas
+
+**Endpoints:** `GET /musicians` y `GET /bands`  
+**Descripción:** Retorna el listado unificado de músicos y bandas. La app
+consume ambos endpoints y los combina en un único listado de performers.
+
+**Request — Músicos:**
+```bash
+curl -X GET "https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com/musicians" \
+     -H "Accept: application/json"
+```
+
+**Response — Músicos:**
+```json
+[
+  {
+    "id": 100,
+    "name": "Rubén Blades Bellido de Luna",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Ruben_Blades_by_Gage_Skidmore.jpg/800px-Ruben_Blades_by_Gage_Skidmore.jpg",
+    "description": "Es un cantante, compositor, músico, actor, abogado y político panameño.",
+    "birthDate": "1948-07-16T00:00:00.000Z"
+  }
+]
+```
+
+**Request — Bandas:**
+```bash
+curl -X GET "https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com/bands" \
+     -H "Accept: application/json"
+```
+
+**Response — Bandas:**
+```json
+[
+  {
+    "id": 1,
+    "name": "Rubén Blades y Seis del Solar",
+    "image": "https://i.pinimg.com/564x/aa/54/37/aa5437bc5b4fe3339e4f318b7c784861.jpg",
+    "description": "Grupo musical conformado por Rubén Blades y músicos de jazz y salsa.",
+    "creationDate": "1984-01-01T00:00:00.000Z"
+  }
+]
+```
+
+**Diferencia entre músico y banda:**
+
+| Campo          | Musician        | Band            |
+|----------------|-----------------|-----------------|
+| `id`           | Int             | Int             |
+| `name`         | String          | String          |
+| `image`        | String (URL)    | String (URL)    |
+| `description`  | String          | String          |
+| `birthDate`    | String ISO 8601 | No existe       |
+| `creationDate` | No existe       | String ISO 8601 |
+
+---
+
+### HU04 — Consultar información detallada de un artista
+
+**Endpoints:** `GET /musicians/{id}` y `GET /bands/{id}`  
+**Descripción:** Retorna el detalle completo del artista incluyendo sus álbumes
+asociados y premios. El endpoint a consumir depende del tipo de performer
+(músico o banda), determinado desde el listado de HU03.
+
+**Request — Detalle de músico:**
+```bash
+curl -X GET "https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com/musicians/100" \
+     -H "Accept: application/json"
+```
+
+**Response — Detalle de músico:**
+```json
+{
+  "id": 100,
+  "name": "Rubén Blades Bellido de Luna",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Ruben_Blades_by_Gage_Skidmore.jpg/800px-Ruben_Blades_by_Gage_Skidmore.jpg",
+  "description": "Es un cantante, compositor, músico, actor, abogado y político panameño.",
+  "birthDate": "1948-07-16T00:00:00.000Z",
+  "albums": [
+    {
+      "id": 100,
+      "name": "Buscando América",
+      "cover": "https://i.pinimg.com/564x/aa/5f/ed/aa5fed7fac61cc8f41d1e79db917a7cd.jpg",
+      "releaseDate": "1984-08-01T00:00:00.000Z",
+      "description": "Buscando América es el primer álbum de la banda de Rubén Blades...",
+      "genre": "Salsa",
+      "recordLabel": "Elektra"
+    }
+  ],
+  "performerPrizes": [
+    {
+      "id": 1,
+      "premiationDate": "1985-03-01T00:00:00.000Z",
+      "prize": {
+        "id": 1,
+        "name": "Grammy Latino",
+        "description": "Premio de la Academia Latina de la Grabación",
+        "organization": "Latin Recording Academy"
+      }
+    }
+  ]
+}
+```
+
+**Request — Detalle de banda:**
+```bash
+curl -X GET "https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com/bands/1" \
+     -H "Accept: application/json"
+```
+
+**Response — Detalle de banda:**
+```json
+{
+  "id": 1,
+  "name": "Rubén Blades y Seis del Solar",
+  "image": "https://i.pinimg.com/564x/aa/54/37/aa5437bc5b4fe3339e4f318b7c784861.jpg",
+  "description": "Grupo musical conformado por Rubén Blades y músicos de jazz y salsa.",
+  "creationDate": "1984-01-01T00:00:00.000Z",
+  "albums": [
+    {
+      "id": 100,
+      "name": "Buscando América",
+      "cover": "https://i.pinimg.com/564x/aa/5f/ed/aa5fed7fac61cc8f41d1e79db917a7cd.jpg",
+      "releaseDate": "1984-08-01T00:00:00.000Z",
+      "description": "Buscando América es el primer álbum de la banda de Rubén Blades...",
+      "genre": "Salsa",
+      "recordLabel": "Elektra"
+    }
+  ],
+  "musicians": [
+    {
+      "id": 100,
+      "name": "Rubén Blades Bellido de Luna",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Ruben_Blades_by_Gage_Skidmore.jpg/800px-Ruben_Blades_by_Gage_Skidmore.jpg",
+      "description": "Cantante y compositor panameño.",
+      "birthDate": "1948-07-16T00:00:00.000Z"
+    }
+  ],
+  "performerPrizes": [
+    {
+      "id": 2,
+      "premiationDate": "1986-03-01T00:00:00.000Z",
+      "prize": {
+        "id": 1,
+        "name": "Grammy Latino",
+        "description": "Premio de la Academia Latina de la Grabación",
+        "organization": "Latin Recording Academy"
+      }
+    }
+  ]
+}
+```
+
+**Diferencia entre detalle de músico y banda:**
+
+| Campo             | Musician        | Band            |
+|-------------------|-----------------|-----------------|
+| `birthDate`       | String ISO 8601 | No existe       |
+| `creationDate`    | No existe       | String ISO 8601 |
+| `albums`          | Si              | Si              |
+| `performerPrizes` | Si              | Si              |
+| `musicians`       | No existe       | Si              |
+
+---
+
+### HU05 — Consultar listado de coleccionistas
+
+**Endpoint:** `GET /collectors`  
+**Descripción:** Retorna el listado de coleccionistas mostrando nombre,
+teléfono y correo de cada uno.
+
+**Request:**
+```bash
+curl -X GET "https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com/collectors" \
+     -H "Accept: application/json"
+```
+
+**Response:**
+```json
+[
+  {
+    "id": 1,
+    "name": "Manolo Bellon",
+    "telephone": "3502457896",
+    "email": "manollo@caracol.com.co"
+  },
+  {
+    "id": 2,
+    "name": "Jaime Monsalve",
+    "telephone": "3012357936",
+    "email": "jaime.monsalve@minmusicacol.com.co"
+  }
+]
+```
+
+---
+
+## APK
+
+> [Link APK](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/blob/main/app-debug.apk)
