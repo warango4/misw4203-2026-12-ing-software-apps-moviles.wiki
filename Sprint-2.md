@@ -19,7 +19,8 @@ de usuario implementadas.
 
 ## Retrospectiva del Sprint 1
 
-### Link: [Retrospectiva Sprint 1](REEMPLAZAR_CON_LINK_REAL)
+### Link: [Retrospectiva Sprint 1](https://miro.com/app/board/uXjVHb0-ebI=/)
+
 
 ---
 
