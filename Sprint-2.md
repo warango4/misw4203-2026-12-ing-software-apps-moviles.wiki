@@ -28,7 +28,8 @@ de usuario implementadas.
 
 ### Gráfica de velocidad
 
-> _Agregar imagen de la gráfica burn down chart del Sprint 1 aquí_
+<img width="1034" height="519" alt="image" src="https://github.com/user-attachments/assets/b066a3e7-af1a-4ed4-84d3-f2d24da49cb0" />
+
 
 ### Reflexión sobre la estimación
 
