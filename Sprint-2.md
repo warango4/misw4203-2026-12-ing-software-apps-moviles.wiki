@@ -81,7 +81,7 @@ Las capas son:
 
 ### Diagrama de componentes
 
-<img width="790" height="621" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/db986601-9a0c-48e8-82b3-8c80cfec8ec6" />
+<img width="800" height="580" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/db986601-9a0c-48e8-82b3-8c80cfec8ec6" />
 <br><br>
 
 ### Diagrama de clases — HU01 a HU05
