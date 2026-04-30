@@ -33,8 +33,17 @@ de usuario implementadas.
 
 ### Reflexión sobre la estimación
 
-> _Agregar texto de reflexión aquí — comparar los puntos planeados vs ejecutados,
-> identificar causas de desviación y acciones de mejora para el Sprint 2_
+<p align="justify">
+Durante el Sprint 2 se planearon dos historias de usuario (HU01 y HU02), cada una con diferentes actividades distribuidas entre los integrantes del equipo. En general, la ejecución fue exitosa, ya que las tareas se completaron de acuerdo con lo planificado y la distribución del trabajo permitió avanzar de manera anticipada en gran parte de las historias HU03 y HU04.
+</p>
+
+<p align="justify">
+En cuanto a desviaciones, se identificó una ligera diferencia entre los mockups definidos inicialmente y la interfaz finalmente implementada. Sin embargo, esta variación no tuvo un impacto significativo en la funcionalidad ni en la experiencia del usuario, ya que la similitud alcanzada fue suficientemente alta. Por esta razón, el equipo decidió continuar sin realizar ajustes adicionales en este aspecto.
+</p>
+
+<p align="justify">
+Como acciones de mejora, se acordó mantener la estrategia actual de planeación y distribución de tareas, dado que ha demostrado ser efectiva. Adicionalmente, se propone continuar adelantando trabajo de sprints futuros cuando la capacidad del equipo lo permita, con el fin de optimizar tiempos y reducir riesgos en entregas posteriores.
+</p>
 
 ---
 
