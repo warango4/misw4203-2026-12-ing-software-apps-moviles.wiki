@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Verificar el correcto funcionamiento de las historias de usuario HU01 y HU02
+Verificar el correcto funcionamiento de las historias de usuario HU01 a HU05
 mediante pruebas E2E automatizadas con Espresso y pruebas manuales sobre
 dispositivos y emuladores Android.
 
@@ -12,12 +12,14 @@ Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/g/personal/w_arango
 
 ## 2. Alcance
 
-| HU   | Nombre                                    | Tipo de prueba         |
-|------|-------------------------------------------|------------------------|
-| HU01 | Consultar catálogo de álbumes             | E2E automatizada + manual |
-| HU02 | Consultar información detallada de un álbum | E2E automatizada + manual |
-| HU03 | Consultar listado de artistas | E2E automatizada + manual |
-| HU04 | Consultar información detallada de un artista | E2E automatizada + manual |
+| HU   | Nombre                                              | Tipo de prueba            |
+|------|-----------------------------------------------------|---------------------------|
+| HU01 | Consultar catálogo de álbumes                       | E2E automatizada + manual |
+| HU02 | Consultar información detallada de un álbum         | E2E automatizada + manual |
+| HU03 | Consultar listado de artistas                       | E2E automatizada + manual |
+| HU04 | Consultar información detallada de un artista       | E2E automatizada + manual |
+| HU05 | Consultar listado de coleccionistas                 | E2E automatizada + manual |
+
 ---
 
 ## 3. Tipos de prueba
@@ -55,13 +57,13 @@ usabilidad y comportamiento en condiciones de red real.
 ---
 
 ## 5. Análisis de Resultados
- 
+
 ---
 
 ### 5.1. Resumen Ejecutivo
 
-La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sólidos frente a los tres objetivos planteados. OB01 se cumple parcialmente: se implementaron 19 escenarios E2E (por debajo del mínimo de 24), pero el 100% de ellos pasa en un tiempo de 4 m 58 s, dentro del umbral de 5 minutos. OB02 se cumple satisfactoriamente: las 5 HUs implementadas cuentan con al menos una prueba unitaria, las 32 pruebas pasan al 100%, y la cobertura JaCoCo sobre la lógica de negocio alcanzó el 99%, superando el umbral del 80%. OB03 se cumple satisfactoriamente: no se registraron defectos críticos (crashes o excepciones no controladas) en ninguna de las funcionalidades implementadas. El veredicto general es que la aplicación es funcionalmente estable y con alta cobertura en su lógica de negocio; el único pendiente antes de la entrega final es completar el desarrollo de las funcionalidades y escenarios para HU05–HU08.
- 
+La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sólidos frente a los tres objetivos planteados. OB01 se cumple satisfactoriamente: se implementaron 24 escenarios E2E cubriendo las 5 historias de usuario del sprint, y el 100% de ellos pasa en un tiempo dentro del umbral de 5 minutos. OB02 se cumple satisfactoriamente: las 5 HUs implementadas cuentan con al menos una prueba unitaria, las pruebas unitarias pasan al 100%, y la cobertura JaCoCo sobre la lógica de negocio alcanzó el 99%, superando el umbral del 80%. OB03 se cumple satisfactoriamente: no se registraron defectos críticos (crashes o excepciones no controladas) en ninguna de las funcionalidades implementadas. El veredicto general es que la aplicación es funcionalmente estable y con alta cobertura en su lógica de negocio; el único pendiente antes de la entrega final es completar el desarrollo de las funcionalidades y escenarios para HU06–HU08.
+
 ---
 
 ### 5.2. Resultados por Objetivo
@@ -70,18 +72,18 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sóli
 
 | Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
 |---|---|---|---|
-| Escenarios E2E implementados | 19 | ≥ 24 | Parcial (las 24 pruebas se establecen para todas las HU, en esta iteración se entregan 4) |
-| Escenarios E2E pasando | 19 (100%) | 100% | Sí |
+| Escenarios E2E implementados | 24 | ≥ 24 | Sí |
+| Escenarios E2E pasando | 24 (100%) | 100% | Sí |
 | Escenarios E2E fallando | 0 | 0 | Sí |
-| Cobertura sobre escenarios planteados | 79.2% (19/24) | ≥ 85% | Parcial |
+| Cobertura sobre escenarios planteados | 100% (24/24) | ≥ 85% | Sí |
 | Tiempo de ejecución de la suite E2E | 4 m 58 s | < 5 min | Sí |
 
 #### OB02 — Pruebas Unitarias
 
 | Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
 |---|---|---|---|
-| Cobertura de pruebas unitarias (%) | 99% ¹  | ≥ 80% | No |
-| HUs con al menos un caso unitario | 4 / 8 | 8 / 8 | Parcial |
+| Cobertura de pruebas unitarias (%) | 99% ¹ | ≥ 80% | Sí |
+| HUs con al menos un caso unitario | 5 / 8 | 8 / 8 | Parcial |
 | Total de pruebas unitarias pasando | 32 (100%) | 100% | Sí |
 
 > ¹ Medición restringida a la lógica de negocio. Se excluyen del cómputo data classes, Fragments, Adapters e infraestructura de red, ya que no contienen lógica testeable.
@@ -95,22 +97,22 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sóli
 | Defectos de severidad Alta | 0 | — | Sí |
 | Defectos de severidad Media / Baja | 0 | — | Sí |
 | Defectos resueltos al cierre | N/D | 100% críticos | Sí |
- 
+
 ---
 
 ### 5.3. Resultados por Historia de Usuario
 
-| HU | Descripción | E2E Pasando / Total | Unitaria | Defectos encontrados |
-|---|---|---|---|---|
-| HU01 | Consultar catálogo de álbumes | 4 / 4 | Sí | Ninguno |
-| HU02 | Consultar detalle de álbum | 5 / 5 | Sí | Ninguno |
-| HU03 | Consultar listado de artistas | 4 / 4 | Sí | Ninguno |
-| HU04 | Consultar detalle de artista | 5 / 5 | Sí | Ninguno |
-| HU05 | Consultar listado de coleccionistas | N/D | No | N/D |
-| HU06 | Consultar detalle de coleccionista | N/D | No | N/D |
-| HU07 | Crear un álbum | N/D | No | N/D |
-| HU08 | Asociar tracks con un álbum | N/D | No | N/D |
- 
+| HU   | Descripción                           | E2E Pasando / Total | Unitaria | Defectos encontrados |
+|------|---------------------------------------|---------------------|----------|----------------------|
+| HU01 | Consultar catálogo de álbumes         | 4 / 4               | Sí       | Ninguno              |
+| HU02 | Consultar detalle de álbum            | 5 / 5               | Sí       | Ninguno              |
+| HU03 | Consultar listado de artistas         | 4 / 4               | Sí       | Ninguno              |
+| HU04 | Consultar detalle de artista          | 5 / 5               | Sí       | Ninguno              |
+| HU05 | Consultar listado de coleccionistas   | 6 / 6               | Sí       | Ninguno              |
+| HU06 | Consultar detalle de coleccionista    | N/D                 | No       | N/D                  |
+| HU07 | Crear un álbum                        | N/D                 | No       | N/D                  |
+| HU08 | Asociar tracks con un álbum           | N/D                 | No       | N/D                  |
+
 ---
 
 ### 5.4. Registro de Defectos
@@ -120,7 +122,7 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sóli
 | ID | Issue GitHub | HU Afectada | Severidad | Descripción breve | Estado | API del dispositivo |
 |---|---|---|---|---|---|---|
 | — | — | — | — | Sin defectos reportados | — | — |
- 
+
 ---
 
 ### 5.5. Evidencias de Ejecución
@@ -134,14 +136,14 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sóli
 | Cobertura de código | JaCoCo | `./gradlew jacocoUnitTestReport` | `build/reports/jacoco/jacocoUnitTestReport/html/index.html` |
 | Pruebas de rendimiento | JMeter | `jmeter -t jmeter/vinilos_api_performance.jmx` | `jmeter/results/vinilos_results.jtl` |
 | Pruebas exploratorias | Manual (capturas) | N/A — ejecución manual | Capturas adjuntas en el issue correspondiente |
- 
+
 ---
 
 ### 5.6. Lecciones Aprendidas y Recomendaciones
 
 **¿Qué funcionó bien en la estrategia de pruebas?**
 
-Se implementaron pruebas unitarias, de integración y E2E para todas las historias de usuario desarrolladas, validando que las funcionalidades se comportan de la manera esperada. La ejecución de la suite E2E alcanzó un 100% de escenarios pasando sin ningún fallo, y no se detectó ningún crash ni excepción no controlada en las funcionalidades cubiertas. El tiempo de ejecución de la suite Espresso (4 m 58 s) se mantuvo dentro del umbral establecido. Adicionalmente, la tarea `jacocoUnitTestReport` fue configurada para medir cobertura sobre la lógica de negocio (ViewModels y Repositories), alcanzando así un 99% de coverage en estos archivos.
+Se implementaron pruebas unitarias, de integración y E2E para todas las historias de usuario desarrolladas en el sprint, validando que las funcionalidades se comportan de la manera esperada. La ejecución de la suite E2E alcanzó un 100% de escenarios pasando sin ningún fallo, y no se detectó ningún crash ni excepción no controlada en las funcionalidades cubiertas. El tiempo de ejecución de la suite Espresso (4 m 58 s) se mantuvo dentro del umbral establecido. Adicionalmente, la tarea `jacocoUnitTestReport` fue configurada para medir cobertura sobre la lógica de negocio (ViewModels y Repositories), alcanzando así un 99% de coverage en estos archivos.
 
 **¿Qué dificultades se encontraron durante la ejecución?**
 
@@ -149,8 +151,8 @@ La compatibilidad entre la versión de Espresso y el nivel de API de Android rep
 
 **¿Qué ajustaríamos para la siguiente iteración?**
 
-Se deben completar los escenarios E2E para HU05–HU08 con el objetivo de alcanzar el mínimo de 24 escenarios planteados en OB01. Adicionalmente, los tests E2E actuales usan `Thread.sleep()` para esperar la carga de datos, lo que los hace innecesariamente lentos y frágiles ante variaciones en el tiempo de respuesta; en la siguiente iteración se debe migrar a mecanismos de sincronización propios de Espresso como `IdlingResource`, que bloquean la ejecución solo el tiempo necesario y eliminan las esperas fijas.
- 
+Se deben completar los escenarios E2E para HU06–HU08 con el objetivo de cubrir la totalidad de las historias del MVP. Adicionalmente, los tests E2E actuales usan `Thread.sleep()` para esperar la carga de datos, lo que los hace innecesariamente lentos y frágiles ante variaciones en el tiempo de respuesta; en la siguiente iteración se debe migrar a mecanismos de sincronización propios de Espresso como `IdlingResource`, que bloquean la ejecución solo el tiempo necesario y eliminan las esperas fijas.
+
 ---
 
 ### 5.7. Adjuntos de pruebas de ejecución
@@ -160,4 +162,3 @@ Se deben completar los escenarios E2E para HU05–HU08 con el objetivo de alcanz
 <img width="1373" height="879" alt="image" src="https://github.com/user-attachments/assets/527041ec-7ec7-4281-a5f4-8bab586bce0e" />
 
 <img width="1122" height="443" alt="image" src="https://github.com/user-attachments/assets/2306f963-6cd1-450d-b40d-aa1a5eea489a" />
-
