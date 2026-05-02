@@ -19,6 +19,7 @@ Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/g/personal/w_arango
 | HU03 | Consultar listado de artistas                       | E2E automatizada + manual |
 | HU04 | Consultar información detallada de un artista       | E2E automatizada + manual |
 | HU05 | Consultar listado de coleccionistas                 | E2E automatizada + manual |
+| HU06 | Consultar la información detallada de coleccionista                 | E2E automatizada + manual |
 
 ---
 
