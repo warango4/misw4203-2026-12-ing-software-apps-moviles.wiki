@@ -133,6 +133,20 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1 y 2:
 > - _Carga diferida de imágenes con Glide usando placeholder_
 > - _Evitar operaciones de red en el hilo principal mediante `Dispatchers.IO`_
 
+### Micro-optimización de caché HTTP
+
+| Categoría | Detalle |
+|---|---|
+| **Problema** | El backend de Vinilos no envía cabeceras `Cache-Control`, por lo que OkHttp descarta cada respuesta sin guardarla. Cada navegación entre pantallas genera una petición de red completa aunque los datos no hayan cambiado. |
+| **Solución 1 — `CacheControlInterceptor`** | Intercepta respuestas GET exitosas y agrega `public, max-age=60` si el servidor no trajo `Cache-Control`, forzando a OkHttp a persistir la respuesta en disco. |
+| **Solución 2 — `OkHttpClient` con caché en disco** | Configura un `Cache` de 10 MB en disco. Sin esto, la cabecera inyectada por el interceptor no tiene efecto. |
+| **TTL de 60 segundos** | Corto a propósito para minimizar el riesgo de mostrar datos desactualizados. |
+| **Solo GET idempotentes** | POST/PUT/DELETE no se tocan para no interferir con mutaciones. |
+| **`CacheControlInterceptor.kt`** | Clase nueva — interceptor que inyecta `Cache-Control` en respuestas GET sin cabecera. |
+| **`VinilosServiceAdapter.kt`** | Agrega `OkHttpClient` con caché de disco de 10 MB y el interceptor. |
+| **`ui/*/Fragment.kt`** | Actualización de llamadas a `createApiService(requireContext())` para pasar el contexto necesario. |
+
+
 ### Uso de coroutines para evitar ANRs
 
 Todas las llamadas al backend se ejecutan en `Dispatchers.IO` mediante
