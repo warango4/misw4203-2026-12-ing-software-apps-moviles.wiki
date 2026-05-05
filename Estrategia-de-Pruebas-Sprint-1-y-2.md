@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Verificar el correcto funcionamiento de las historias de usuario HU01 a HU05
+Verificar el correcto funcionamiento de las historias de usuario HU01 a HU06
 mediante pruebas E2E automatizadas con Espresso y pruebas manuales sobre
 dispositivos y emuladores Android.
 
@@ -12,14 +12,14 @@ Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/g/personal/w_arango
 
 ## 2. Alcance
 
-| HU   | Nombre                                              | Tipo de prueba            |
-|------|-----------------------------------------------------|---------------------------|
-| HU01 | Consultar catálogo de álbumes                       | E2E automatizada + manual |
-| HU02 | Consultar información detallada de un álbum         | E2E automatizada + manual |
-| HU03 | Consultar listado de artistas                       | E2E automatizada + manual |
-| HU04 | Consultar información detallada de un artista       | E2E automatizada + manual |
-| HU05 | Consultar listado de coleccionistas                 | E2E automatizada + manual |
-| HU06 | Consultar la información detallada de coleccionista                 | E2E automatizada + manual |
+| HU   | Nombre                                                  | Tipo de prueba            |
+|------|---------------------------------------------------------|---------------------------|
+| HU01 | Consultar catálogo de álbumes                           | E2E automatizada + manual |
+| HU02 | Consultar información detallada de un álbum             | E2E automatizada + manual |
+| HU03 | Consultar listado de artistas                           | E2E automatizada + manual |
+| HU04 | Consultar información detallada de un artista           | E2E automatizada + manual |
+| HU05 | Consultar listado de coleccionistas                     | E2E automatizada + manual |
+| HU06 | Consultar la información detallada de coleccionista     | E2E automatizada + manual |
 
 ---
 
@@ -63,7 +63,7 @@ usabilidad y comportamiento en condiciones de red real.
 
 ### 5.1. Resumen Ejecutivo
 
-La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sólidos frente a los tres objetivos planteados. OB01 se cumple satisfactoriamente: se implementaron 24 escenarios E2E cubriendo las 5 historias de usuario del sprint, y el 100% de ellos pasa en un tiempo dentro del umbral de 5 minutos. OB02 se cumple satisfactoriamente: las 5 HUs implementadas cuentan con al menos una prueba unitaria, las pruebas unitarias pasan al 100%, y la cobertura JaCoCo sobre la lógica de negocio alcanzó el 99%, superando el umbral del 80%. OB03 se cumple satisfactoriamente: no se registraron defectos críticos (crashes o excepciones no controladas) en ninguna de las funcionalidades implementadas. El veredicto general es que la aplicación es funcionalmente estable y con alta cobertura en su lógica de negocio; el único pendiente antes de la entrega final es completar el desarrollo de las funcionalidades y escenarios para HU06–HU08.
+La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sólidos frente a los tres objetivos planteados. OB01 se cumple satisfactoriamente: se implementaron 24 escenarios E2E cubriendo las 6 historias de usuario del sprint, y el 100% de ellos pasa en un tiempo dentro del umbral de 5 minutos. OB02 se cumple satisfactoriamente: las 6 HUs implementadas cuentan con al menos una prueba unitaria, las pruebas unitarias pasan al 100%, y la cobertura JaCoCo sobre la lógica de negocio alcanzó el 99%, superando el umbral del 80%. OB03 se cumple satisfactoriamente: no se registraron defectos críticos (crashes o excepciones no controladas) en ninguna de las funcionalidades implementadas. El veredicto general es que la aplicación es funcionalmente estable y con alta cobertura en su lógica de negocio; el único pendiente antes de la entrega final es completar el desarrollo de las funcionalidades y escenarios para HU07 y HU08.
 
 ---
 
@@ -84,7 +84,7 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sóli
 | Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
 |---|---|---|---|
 | Cobertura de pruebas unitarias (%) | 99% ¹ | ≥ 80% | Sí |
-| HUs con al menos un caso unitario | 5 / 8 | 8 / 8 | Parcial |
+| HUs con al menos un caso unitario | 6 / 8 | 8 / 8 | Parcial |
 | Total de pruebas unitarias pasando | 32 (100%) | 100% | Sí |
 
 > ¹ Medición restringida a la lógica de negocio. Se excluyen del cómputo data classes, Fragments, Adapters e infraestructura de red, ya que no contienen lógica testeable.
@@ -103,16 +103,16 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sóli
 
 ### 5.3. Resultados por Historia de Usuario
 
-| HU   | Descripción                           | E2E Pasando / Total | Unitaria | Defectos encontrados |
-|------|---------------------------------------|---------------------|----------|----------------------|
-| HU01 | Consultar catálogo de álbumes         | 4 / 4               | Sí       | Ninguno              |
-| HU02 | Consultar detalle de álbum            | 5 / 5               | Sí       | Ninguno              |
-| HU03 | Consultar listado de artistas         | 4 / 4               | Sí       | Ninguno              |
-| HU04 | Consultar detalle de artista          | 5 / 5               | Sí       | Ninguno              |
-| HU05 | Consultar listado de coleccionistas   | 6 / 6               | Sí       | Ninguno              |
-| HU06 | Consultar detalle de coleccionista    | N/D                 | No       | N/D                  |
-| HU07 | Crear un álbum                        | N/D                 | No       | N/D                  |
-| HU08 | Asociar tracks con un álbum           | N/D                 | No       | N/D                  |
+| HU   | Descripción                              | E2E Pasando / Total | Unitaria | Defectos encontrados |
+|------|------------------------------------------|---------------------|----------|----------------------|
+| HU01 | Consultar catálogo de álbumes            | 4 / 4               | Sí       | Ninguno              |
+| HU02 | Consultar detalle de álbum               | 5 / 5               | Sí       | Ninguno              |
+| HU03 | Consultar listado de artistas            | 4 / 4               | Sí       | Ninguno              |
+| HU04 | Consultar detalle de artista             | 5 / 5               | Sí       | Ninguno              |
+| HU05 | Consultar listado de coleccionistas      | 6 / 6               | Sí       | Ninguno              |
+| HU06 | Consultar detalle de coleccionista       | 6 / 6               | Sí       | Ninguno              |
+| HU07 | Crear un álbum                           | N/D                 | No       | N/D                  |
+| HU08 | Asociar tracks con un álbum              | N/D                 | No       | N/D                  |
 
 ---
 
@@ -152,7 +152,7 @@ La compatibilidad entre la versión de Espresso y el nivel de API de Android rep
 
 **¿Qué ajustaríamos para la siguiente iteración?**
 
-Se deben completar los escenarios E2E para HU06–HU08 con el objetivo de cubrir la totalidad de las historias del MVP. Adicionalmente, los tests E2E actuales usan `Thread.sleep()` para esperar la carga de datos, lo que los hace innecesariamente lentos y frágiles ante variaciones en el tiempo de respuesta; en la siguiente iteración se debe migrar a mecanismos de sincronización propios de Espresso como `IdlingResource`, que bloquean la ejecución solo el tiempo necesario y eliminan las esperas fijas.
+Se deben completar los escenarios E2E para HU07 y HU08 con el objetivo de cubrir la totalidad de las historias del MVP. Adicionalmente, los tests E2E actuales usan `Thread.sleep()` para esperar la carga de datos, lo que los hace innecesariamente lentos y frágiles ante variaciones en el tiempo de respuesta; en la siguiente iteración se debe migrar a mecanismos de sincronización propios de Espresso como `IdlingResource`, que bloquean la ejecución solo el tiempo necesario y eliminan las esperas fijas.
 
 ---
 
