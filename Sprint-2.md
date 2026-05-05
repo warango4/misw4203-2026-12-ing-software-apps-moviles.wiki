@@ -1,8 +1,8 @@
 ## Objetivo del Sprint
 
-Implementar HU03, HU04 y HU05: listado de artistas, detalle de artista y
-listado de coleccionistas. Al finalizar este sprint se acumulan 5 historias
-de usuario implementadas.
+Implementar HU03, HU04, HU05 y HU06: listado de artistas, detalle de artista,
+listado de coleccionistas y detalle de coleccionista. Al finalizar este sprint
+se acumulan 6 historias de usuario implementadas.
 
 ## Fechas
 
@@ -21,7 +21,6 @@ de usuario implementadas.
 
 ### Link: [Retrospectiva Sprint 1](https://miro.com/app/board/uXjVHb0-ebI=/)
 
-
 ---
 
 ## Velocidad del Sprint 1
@@ -29,7 +28,6 @@ de usuario implementadas.
 ### Gráfica de velocidad
 
 <img width="1034" height="519" alt="image" src="https://github.com/user-attachments/assets/b066a3e7-af1a-4ed4-84d3-f2d24da49cb0" />
-
 
 ### Reflexión sobre la estimación
 
@@ -94,7 +92,7 @@ Las capas son:
 <img width="800" height="580" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/db986601-9a0c-48e8-82b3-8c80cfec8ec6" />
 <br><br>
 
-### Diagrama de clases — HU01 a HU05
+### Diagrama de clases — HU01 a HU06
 
 <img width="800" alt="Diagrama de Clases" src="https://github.com/user-attachments/assets/e3377d4d-db10-4f8c-b82f-8c7900f031fb" />
 <br><br>
@@ -112,6 +110,8 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1 y 2:
 | `PerformerPrize` | id: Int, premiationDate: String, prize: Prize                                                                                                                                                             |
 | `Prize`          | id: Int, name: String, description: String, organization: String                                                                                                                                          |
 | `Collector`      | id: Int, name: String, telephone: String, email: String                                                                                                                                                   |
+| `CollectorAlbum` | id: Int, price: Int, status: String, album: Album                                                                                                                                                         |
+| `CollectorDetail`| id: Int, name: String, telephone: String, email: String, collectorAlbums: List\<CollectorAlbum\>?, favoritePerformers: List\<Performer\>?, comments: List\<Comment\>?                                     |
 
 ---
 
@@ -119,10 +119,10 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1 y 2:
 
 ### Herramientas utilizadas
 
-| Herramienta    | Uso                                              |
-|----------------|--------------------------------------------------|
-| Android Lint   | Detección de código ineficiente y advertencias   |
-| Android Profiler | Análisis de CPU, memoria y red en tiempo real  |
+| Herramienta      | Uso                                              |
+|------------------|--------------------------------------------------|
+| Android Lint     | Detección de código ineficiente y advertencias   |
+| Android Profiler | Análisis de CPU, memoria y red en tiempo real    |
 
 ### Optimizaciones aplicadas
 
@@ -138,7 +138,6 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1 y 2:
 | **`CacheControlInterceptor.kt`** | Clase nueva — interceptor que inyecta `Cache-Control` en respuestas GET sin cabecera. |
 | **`VinilosServiceAdapter.kt`** | Agrega `OkHttpClient` con caché de disco de 10 MB y el interceptor. |
 | **`ui/*/Fragment.kt`** | Actualización de llamadas a `createApiService(requireContext())` para pasar el contexto necesario. |
-
 
 ### Uso de coroutines para evitar ANRs
 
@@ -181,9 +180,11 @@ val albumDetails = coroutineScope {
 }
 ```
 
+---
+
 ## Reporte de Perfilamiento
 
-Perfilamiento realizado con Android Profiler sobre las 5 historias de usuario
+Perfilamiento realizado con Android Profiler sobre las 6 historias de usuario
 implementadas en dispositivos físicos.
 
 ### Dispositivos utilizados
@@ -214,6 +215,10 @@ implementadas en dispositivos físicos.
 > _Agregar captura del profiler y métricas_
 
 #### HU05 — Listado de coleccionistas
+
+> _Agregar captura del profiler y métricas_
+
+#### HU06 — Detalle de coleccionista
 
 > _Agregar captura del profiler y métricas_
 
@@ -416,6 +421,61 @@ curl -X GET "https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com/collectors" 
 ]
 ```
 
+---
+
+### HU06 — Consultar información detallada de un coleccionista
+
+**Endpoint:** `GET /collectors/{id}`  
+**Descripción:** Retorna el detalle completo del coleccionista incluyendo sus
+álbumes asociados, performers favoritos y comentarios.
+
+**Request:**
+```bash
+curl -X GET "https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com/collectors/1" \
+     -H "Accept: application/json"
+```
+
+**Response:**
+```json
+{
+  "id": 1,
+  "name": "Manolo Bellon",
+  "telephone": "3502457896",
+  "email": "manollo@caracol.com.co",
+  "collectorAlbums": [
+    {
+      "id": 1,
+      "price": 10,
+      "status": "Activo",
+      "album": {
+        "id": 100,
+        "name": "Buscando América",
+        "cover": "https://i.pinimg.com/564x/aa/5f/ed/aa5fed7fac61cc8f41d1e79db917a7cd.jpg",
+        "releaseDate": "1984-08-01T00:00:00.000Z",
+        "description": "Buscando América es el primer álbum de la banda de Rubén Blades...",
+        "genre": "Salsa",
+        "recordLabel": "Elektra"
+      }
+    }
+  ],
+  "favoritePerformers": [
+    {
+      "id": 100,
+      "name": "Rubén Blades Bellido de Luna",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Ruben_Blades_by_Gage_Skidmore.jpg/800px-Ruben_Blades_by_Gage_Skidmore.jpg",
+      "description": "Es un cantante, compositor, músico, actor, abogado y político panameño.",
+      "birthDate": "1948-07-16T00:00:00.000Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "description": "El mejor álbum de salsa de todos los tiempos",
+      "rating": 5
+    }
+  ]
+}
+```
 ---
 
 ## APK
