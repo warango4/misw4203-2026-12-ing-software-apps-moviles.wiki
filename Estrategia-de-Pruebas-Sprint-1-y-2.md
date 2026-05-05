@@ -87,7 +87,7 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sóli
 |---|---|---|---|
 | Cobertura de pruebas unitarias (%) | 99% ¹ | ≥ 80% | Sí |
 | HUs con al menos un caso unitario | 6 / 8 | 8 / 8 | Parcial |
-| Total de pruebas unitarias pasando | 32 (100%) | 100% | Sí |
+| Total de pruebas unitarias pasando | 78 (100%) | 100% | Sí |
 
 > ¹ Medición restringida a la lógica de negocio. Se excluyen del cómputo data classes, Fragments, Adapters e infraestructura de red, ya que no contienen lógica testeable.
 
