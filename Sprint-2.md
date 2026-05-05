@@ -126,13 +126,6 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1 y 2:
 
 ### Optimizaciones aplicadas
 
-> _Detallar aquí cada micro-optimización realizada, por ejemplo:_
-> - _Uso de `viewLifecycleOwner` en observers para evitar memory leaks_
-> - _Cancelación de coroutines en `onDestroyView`_
-> - _Uso de `DiffUtil` en RecyclerView adapters para evitar redraws innecesarios_
-> - _Carga diferida de imágenes con Glide usando placeholder_
-> - _Evitar operaciones de red en el hilo principal mediante `Dispatchers.IO`_
-
 ### Micro-optimización de caché HTTP
 
 | Categoría | Detalle |
@@ -149,28 +142,44 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1 y 2:
 
 ### Uso de coroutines para evitar ANRs
 
-Todas las llamadas al backend se ejecutan en `Dispatchers.IO` mediante
-`viewModelScope.launch`, garantizando que el hilo principal nunca se bloquea.
+### Micro-optimización: fetch paralelo de álbumes en detalle de coleccionista
+
+| Categoría | Detalle |
+|---|---|
+| **Problema** | `CollectorDetailViewModel.fetchCollector()` resolvía los álbumes de un coleccionista de forma **secuencial** en la ruta de fallback (cuando el backend no embebe los objetos `album`). Con N álbumes el tiempo de carga era `t₁ + t₂ + … + tₙ`, uno tras otro. |
+| **Solución** | Reemplazar el `mapNotNull { albumRepository.getAlbum(id) }` secuencial por `coroutineScope { map { async { … } }.awaitAll().filterNotNull() }`, lanzando todas las peticiones simultáneamente y esperando la más lenta. |
+| **Impacto** | El tiempo de carga pasa de `N × latencia` a `≈ 1 × latencia` (la del álbum más lento). Con 5 álbumes a 300 ms cada uno: de 1 500 ms a ~300 ms. |
+| **Patrón de referencia** | El mismo mecanismo `coroutineScope + async + awaitAll` ya estaba establecido en `PerformerRepository.kt:13-17` para obtener músicos y bandas en paralelo. El cambio es consistente con la arquitectura existente. |
+| **Manejo de fallos parciales** | El `try/catch` se mantiene **dentro** de cada `async`, por lo que un álbum fallido devuelve `null` y se filtra sin cancelar los demás ni propagar el error al padre. |
+| **`CollectorDetailViewModel.kt`** | Único archivo modificado. Se añaden los imports `async`, `awaitAll` y `coroutineScope`. Sin cambios en repositorios, fragments ni contratos de LiveData. |
+
+#### Fragmento del cambio
 
 ```kotlin
-fun fetchAlbums() {
-    viewModelScope.launch {
-        try {
-            _albums.value = repository.getAlbums()
-        } catch (e: Exception) {
-            _error.value = e.message
-        }
+// ANTES — secuencial: cada getAlbum() espera al anterior
+val albumDetails = albumIds.mapNotNull { id ->
+    try {
+        albumRepository.getAlbum(id)
+    } catch (e: Exception) {
+        Log.w(TAG, "fetchCollector albumFetchFailure albumId=$id message=${e.message}")
+        null
     }
 }
+
+// DESPUÉS — paralelo: todas las peticiones se lanzan a la vez
+val albumDetails = coroutineScope {
+    albumIds.map { id ->
+        async {
+            try {
+                albumRepository.getAlbum(id)
+            } catch (e: Exception) {
+                Log.w(TAG, "fetchCollector albumFetchFailure albumId=$id message=${e.message}")
+                null
+            }
+        }
+    }.awaitAll().filterNotNull()
+}
 ```
-
-### Reducción de consumo de memoria
-
-> _Agregar detalles de las prácticas aplicadas para reducir consumo de memoria,
-> por ejemplo: limpieza de binding en onDestroyView, uso de listas paginadas,
-> evitar referencias a contextos de larga duración, etc._
-
----
 
 ## Reporte de Perfilamiento
 
