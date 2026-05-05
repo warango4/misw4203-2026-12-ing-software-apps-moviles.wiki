@@ -158,7 +158,7 @@ Se deben completar los escenarios E2E para HU07 y HU08 con el objetivo de cubrir
 
 ### 5.7. Adjuntos de pruebas de ejecución
 
-<img width="1167" height="299" alt="image" src="https://github.com/user-attachments/assets/d8d7ee2b-7101-42f0-b5d9-35c473f29112" />
+<img width="1167" height="299" alt="image" src="https://github.com/user-attachments/assets/0ce4df86-26e4-4471-9f1a-f9be76f5e4de" />
 
 <img width="1373" height="879" alt="image" src="https://github.com/user-attachments/assets/527041ec-7ec7-4281-a5f4-8bab586bce0e" />
 
