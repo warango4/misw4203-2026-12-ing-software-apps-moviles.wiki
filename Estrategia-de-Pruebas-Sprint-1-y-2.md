@@ -75,11 +75,11 @@ La ejecución de la suite de pruebas de la Iteración 2 muestra resultados sóli
 
 | Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
 |---|---|---|---|
-| Escenarios E2E implementados | 24 | ≥ 24 | Sí |
-| Escenarios E2E pasando | 24 (100%) | 100% | Sí |
+| Escenarios E2E implementados | 33 | ≥ 30 | Sí |
+| Escenarios E2E pasando | 30 (100%) | 100% | Sí |
 | Escenarios E2E fallando | 0 | 0 | Sí |
-| Cobertura sobre escenarios planteados | 100% (24/24) | ≥ 85% | Sí |
-| Tiempo de ejecución de la suite E2E | 4 m 58 s | < 5 min | Sí |
+| Cobertura sobre escenarios planteados | 100% (33/30) | ≥ 85% | Sí |
+| Tiempo de ejecución de la suite E2E | 3 m 03 s | < 5 min | Sí |
 
 #### OB02 — Pruebas Unitarias
 
