@@ -6,7 +6,7 @@ Verificar el correcto funcionamiento de las historias de usuario HU01 a HU06
 mediante pruebas E2E automatizadas con Espresso y pruebas manuales sobre
 dispositivos y emuladores Android.
 
-Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/g/personal/w_arangoc_uniandes_edu_co/IQD-47vT-9cCS5qa9Ed_YsFEAXvbQabDiHGMlqWzAtTtehU?e=70dw5G) con estrategia de pruebas detallada para más información
+Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/r/personal/js_vegag1_uniandes_edu_co/Documents/Estrategia_de_pruebas_Back_Vynils_v2.docx?d=wbfd05d4729d448e2ade722c8c424f638&csf=1&web=1&e=RV5HAr) con estrategia de pruebas detallada para más información
 
 ---
 
