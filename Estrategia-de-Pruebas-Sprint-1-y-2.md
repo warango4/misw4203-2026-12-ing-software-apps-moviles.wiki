@@ -173,3 +173,6 @@ Se deben completar los escenarios E2E para HU07 y HU08 con el objetivo de cubrir
 <img width="1167" height="879" alt="image" src="https://github.com/user-attachments/assets/c3da4a82-56b6-4275-807b-0de55058bc68" />
 
 <img width="1167" height="879" alt="image" src="https://github.com/user-attachments/assets/6bb2e70a-1844-4569-b571-7564792d818d" />
+
+<img width="1167" height="879" alt="image" src="https://github.com/user-attachments/assets/ae808c07-5c74-4526-8ed1-7a84ce350e89" />
+
