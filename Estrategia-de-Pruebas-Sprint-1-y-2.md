@@ -158,10 +158,18 @@ Se deben completar los escenarios E2E para HU07 y HU08 con el objetivo de cubrir
 
 ---
 
-### 5.7. Adjuntos de pruebas de ejecución
+### 5.7. Adjuntos de pruebas de ejecución Sprint 1
 
 <img width="1167" height="299" alt="image" src="https://github.com/user-attachments/assets/0ce4df86-26e4-4471-9f1a-f9be76f5e4de" />
 
 <img width="1373" height="879" alt="image" src="https://github.com/user-attachments/assets/527041ec-7ec7-4281-a5f4-8bab586bce0e" />
 
 <img width="1122" height="443" alt="image" src="https://github.com/user-attachments/assets/a3bedc58-8791-44c4-bd69-17073ac88477" />
+
+--- 
+
+### 5.8. Adjuntos de pruebas de ejecución Sprint 2
+
+<img width="1167" height="879" alt="image" src="https://github.com/user-attachments/assets/c3da4a82-56b6-4275-807b-0de55058bc68" />
+
+<img width="1167" height="879" alt="image" src="https://github.com/user-attachments/assets/6bb2e70a-1844-4569-b571-7564792d818d" />
