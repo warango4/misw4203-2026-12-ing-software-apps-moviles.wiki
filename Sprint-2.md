@@ -207,19 +207,19 @@ implementadas en dispositivos físicos.
 
 #### HU03 — Listado de artistas
 
-> _Agregar captura del profiler y métricas_
+- [Perfilamiento-HU03](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Perfilamiento-HU03)
 
 #### HU04 — Detalle de artista
 
-> _Agregar captura del profiler y métricas_
+- [Perfilamiento-HU04](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Perfilamiento-HU04)
 
 #### HU05 — Listado de coleccionistas
 
-> _Agregar captura del profiler y métricas_
+- [Perfilamiento-HU05](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Perfilamiento-HU05)
 
 #### HU06 — Detalle de coleccionista
 
-> _Agregar captura del profiler y métricas_
+- [Perfilamiento-HU06](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Perfilamiento-HU06)
 
 ---
 
