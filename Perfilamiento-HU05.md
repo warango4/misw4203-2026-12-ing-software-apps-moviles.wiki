@@ -4,6 +4,9 @@
 
 ### Live View
 
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/8cd6fae3-e044-464e-86e9-cd1771f496d7" />
+
+
 **Duración de la sesión:** 14.44 segundos — cubre el arranque desde la pestaña
 de coleccionistas, la carga del listado y la navegación al detalle de un
 coleccionista.
@@ -55,6 +58,9 @@ que genera más trabajo de composición en GPU.
 ---
 
 ### Memory (Java/Kotlin Allocations)
+
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/75a8685c-16b2-466c-b82c-69b49caf2a7a" />
+
 
 **Duración de la sesión:** 15.53 segundos.
 
@@ -108,6 +114,9 @@ bindings, observers de LiveData y el `CollectorsFragment` activo en memoria.
 ## Dispositivo 2
 
 ### Live View
+
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/f1df0283-b968-46fe-bb0c-bcdfd72b81a7" />
+
 
 **Duración de la sesión:** 14.53 segundos — cubre el arranque desde la
 pestaña de coleccionistas, la carga del listado y la navegación al detalle
@@ -166,6 +175,9 @@ de composición en la GPU del Samsung (Mali).
 ---
 
 ### Memory (Java/Kotlin Allocations)
+
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/c6f190fb-1016-4bd9-b722-67b205356408" />
+
 
 **Duración de la sesión:** 12.97 segundos.
 
