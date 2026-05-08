@@ -150,6 +150,9 @@ el runtime de la app.
 
 ### Memory (Java/Kotlin Allocations)
 
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/9caabaf0-3ad8-4fb4-ad98-66ee30499bf6" />
+
+
 **Duración de la sesión:** 12.57 segundos.
 
 #### Resumen de allocations — fase HU01
