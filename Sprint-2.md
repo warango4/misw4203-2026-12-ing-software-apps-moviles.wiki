@@ -13,7 +13,7 @@ se acumulan 6 historias de usuario implementadas.
 
 ### Semana 5: [Grabacion Semana 5](https://uniandes-my.sharepoint.com/:v:/g/personal/w_arangoc_uniandes_edu_co/IQAN4dPG8QIzQK7w_AquNkmvATW5SNf5nUZY4ZiFHWk-Q0w?e=e4IQsr&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-### Semana 6: [Grabacion Semana 6](REEMPLAZAR_CON_LINK_REAL)
+### Semana 6: [Grabacion Semana 6](https://uniandes-my.sharepoint.com/:v:/g/personal/w_arangoc_uniandes_edu_co/IQB3cIZE_zDST7YxkM1QqQZyAQhOl0xb4HE8BeCfBrpONCs?e=SBbJ5K&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 ---
 
