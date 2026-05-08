@@ -4,6 +4,9 @@
 
 ### Live View
 
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/2cfbc54d-0b59-4b21-954d-5a0a11a92524" />
+
+
 **Duración de la sesión:** 15.16 segundos — cubre el arranque desde la pestaña
 de artistas, la carga del listado unificado de músicos y bandas, y la
 navegación al detalle de un artista.
@@ -59,6 +62,8 @@ listado a `≈ max(t_musicians, t_bands)` en lugar de `t_musicians + t_bands`.
 
 ### Memory (Java/Kotlin Allocations)
 
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/4f576ed0-82c3-4df0-bac8-1c674a9090a9" />
+
 **Duración de la sesión:** 17.44 segundos.
 
 #### Resumen de allocations — fase HU03 (t=0s a t=11s)
@@ -108,6 +113,9 @@ Fragment de listado está visible.
 ## Dispositivo 2
 
 ### Live View
+
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/7b073f50-261e-407d-b92e-62be4b737b6e" />
+
 
 **Duración de la sesión:** 11.73 segundos — cubre el arranque desde la
 pestaña de artistas, la carga del listado unificado de músicos y bandas,
@@ -174,6 +182,9 @@ paralela de dos JSONes de forma más agresiva que el Snapdragon del Xiaomi.
 ---
 
 ### Memory (Java/Kotlin Allocations)
+
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/2ce46f7c-2fd9-4a8d-a90b-1da6adf9bbc5" />
+
 
 **Duración de la sesión:** 13.72 segundos.
 
