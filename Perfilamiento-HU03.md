@@ -87,24 +87,6 @@ Fragment de listado está visible.
 | t=7s    | 20          | Animaciones de transición al detalle — `FragmentAnim`, `ProfileInstaller`         |
 | t=8s    | 15          | TLS handshake — `OpenSSLECPublicKey`, `NativeCrypto`, `Http1xStream`              |
 
-#### Clases clave allocadas en HU03
-
-| Clase                                                              | Tiempo   | Significado                                                  |
-|--------------------------------------------------------------------|----------|--------------------------------------------------------------|
-| `com.google.gson.FieldAttributes`                                  | t=2.19s  | Gson desserializando campos de músicos y bandas desde JSON   |
-| `androidx.recyclerview.widget.DiffUtil.DiffResult`                 | t=4.62s  | Diff calculado para el listado unificado de artistas         |
-| `com.bumptech.glide.load.engine.EngineJobListener`                 | t=4.78s  | Glide monitoreando carga de cada foto de artista             |
-| `com.bumptech.glide.load.engine.executor.GlideExecutor.DefaultPriorityThreadFactory` | t=4.87s | Glide creando executor de descarga prioritaria |
-| `com.bumptech.glide.load.resource.bitmap.ParcelFileDescriptorBitmapDecoder` | t=4.95s | Glide decodificando bitmaps de fotos de artistas |
-| `com.bumptech.glide.manager.RequestTracker`                        | t=5.03s  | Glide gestionando peticiones de imagen activas               |
-| `com.google.android.material.card.MaterialCardView`                | t=5.12s  | Cards del listado de artistas infladas en el RecyclerView    |
-| `android.text.Layout.Directions`                                   | t=5.26s  | Renderizado de texto de nombres de artistas en la UI         |
-| `com.bumptech.glide.load.engine.GlideException.IndentedAppendable` | t=6.51s | Glide manejando posibles fallos en carga de imágenes         |
-| `androidx.recyclerview.widget.RecyclerView.SavedState.1`           | t=6.88s  | Estado del RecyclerView guardado antes de navegar al detalle |
-| `androidx.fragment.app.FragmentAnim`                               | t=7.12s  | Animación de transición al Fragment de detalle               |
-| `com.android.org.conscrypt.OpenSSLECPublicKey`                     | t=8.09s  | TLS handshake para petición HTTPS al backend                 |
-| `com.android.okhttp.internal.http.Http1xStream`                    | t=8.52s  | Streaming de respuesta HTTP para detalle de artista          |
-
 ---
 
 ### Conclusión HU03
@@ -125,7 +107,123 @@ Fragment de listado está visible.
 
 ## Dispositivo 2
 
+### Live View
 
+**Duración de la sesión:** 11.73 segundos — cubre el arranque desde la
+pestaña de artistas, la carga del listado unificado de músicos y bandas,
+y la navegación al detalle de un artista.
+
+#### Cronología de threads y eventos clave
+
+| Tiempo          | Thread / Evento                        | Significado                                                                         |
+|-----------------|----------------------------------------|-------------------------------------------------------------------------------------|
+| t=0.01s         | Main thread, Signal Catcher            | Arranque del proceso — Samsung inicializa el runtime más rápido que el Xiaomi       |
+| t=0.03s         | JIT, HeapTaskDaemon, RenderThread      | JIT y GC activos desde el inicio — optimización agresiva del runtime Samsung        |
+| t=0.04s         | hwuiTask0, hwuiTask1                   | **Hardware UI rendering activo desde t=0.04s** — el más temprano de todos los análisis realizados |
+| t=0.04s         | Studio:Agent, Studio:Socket            | Profiler conectado sin delay desde el arranque                                      |
+| t=0.21s         | OkHttp TaskRunner x2, Okio Watchdog   | **Llamadas HTTP paralelas a `/musicians` y `/bands` en t=0.21s** — el inicio de red más rápido registrado |
+| t=0.41s         | EmojiCompatInit, glide-active          | Inicialización de emoji y Glide casi simultáneas — Samsung pre-carga recursos       |
+| t=0.81s         | glide-disk-cache                       | Glide accede al caché en disco para fotos de artistas                               |
+| t=1.01s         | glide-source-thread x4, OkHttp Connecti | **Cuatro instancias simultáneas de glide-source** — descarga masiva de fotos       |
+| t=1.21s         | Thread- x6, EmojiCompatInit           | Threads auxiliares del sistema Samsung activos durante la carga                     |
+| t=2.76s — 2.80s | CPU session event (3 entradas)         | Pico sostenido y cierre — listado de artistas completamente renderizado             |
+| t=3.10s         | OkHttp (nueva instancia)               | Segunda ronda de carga HTTP — artistas fuera del viewport al hacer scroll           |
+| t=3.49s — 3.91s | glide-source-thread x4                 | Segunda tanda de descarga de fotos — 4 instancias simultáneas de Glide             |
+| t=6.73s         | glide-source-thread                    | Tercera ronda de Glide — fotos de artistas cargadas al seguir haciendo scroll       |
+
+#### Threads relevantes observados
+
+| Thread                | Eventos | Rol                                                                    |
+|-----------------------|---------|------------------------------------------------------------------------|
+| `om.misw.vinilos`     | 12      | Hilo principal — UI y coordinación                                     |
+| `Jit thread pool`     | 10      | Compilación JIT — más activa que en Xiaomi (9 eventos) y desde t=0.03s |
+| `HeapTaskDaemon`      | 3       | GC proactivo de Samsung                                                |
+| `RenderThread`        | 1       | Renderizado de UI — hwuiTask toma el relevo casi inmediatamente        |
+| `hwuiTask`            | 2       | **Activo desde t=0.04s** — el inicio más temprano de GPU rendering registrado |
+| `Studio:Socket`       | 19      | Canal de comunicación con el profiler                                  |
+| `OkHttp TaskRunner`   | 3       | Dos llamadas paralelas + una adicional para scroll                     |
+| `Okio Watchdog`       | 2       | Supervisión de timeouts de red                                         |
+| `glide-active`        | 1       | Gestión de recursos de imagen en memoria                               |
+| `glide-disk-cache`    | 2       | Caché en disco — dos rondas de acceso                                  |
+| `glide-source-thread` | 8       | **8 instancias** — el mayor número de threads Glide de todos los análisis |
+| `Thread-`             | 6       | Threads auxiliares del firmware Samsung                                |
+
+**Dato más destacado de todo el análisis:** el Samsung inicia las llamadas HTTP
+paralelas a `/musicians` y `/bands` en **t=0.21s**, frente a t=1.22s del Xiaomi.
+Esto representa **1.01 segundos de ventaja** en el inicio de la carga de datos,
+directamente atribuible al mayor rendimiento del procesador Samsung Exynos.
+
+**Segundo dato destacado:** 8 instancias de `glide-source-thread` en tres rondas
+(t=1.01s, t=3.49s, t=6.73s) frente a 6 del Xiaomi — el Samsung descarga
+más fotos en paralelo y en más rondas, aprovechando mejor el ancho de banda
+disponible.
+
+#### Picos de CPU (Kind=602)
+
+| Tiempo              | Causa                                                                           |
+|---------------------|---------------------------------------------------------------------------------|
+| t=1.17s — t=1.18s   | **Pico inicial denso** — 5 snapshots en 10ms — deserialización simultánea de JSON de `/musicians` y `/bands` |
+| t=2.84s — t=2.91s   | Renderizado completo del RecyclerView de artistas con todas las fotos cargadas  |
+| t=6.22s — t=6.26s   | Navegación al detalle de artista — inflado del Fragment de detalle              |
+| t=8.93s — t=8.97s   | Regreso al listado — re-inicialización del Fragment y coroutines                |
+
+**5 snapshots de CPU en apenas 10ms en t=1.17s** — la ráfaga de CPU más intensa
+de todos los análisis. Esto confirma que el Exynos ejecuta la deserialización
+paralela de dos JSONes de forma más agresiva que el Snapdragon del Xiaomi.
 
 ---
 
+### Memory (Java/Kotlin Allocations)
+
+**Duración de la sesión:** 13.72 segundos.
+
+#### Resumen de allocations — fase HU03
+
+| Métrica                   | Valor                                       |
+|---------------------------|---------------------------------------------|
+| Allocations registradas   | 301                                         |
+| Deallocations registradas | 291                                         |
+| Objetos netos retenidos   | 10                                          |
+| Net retention ratio       | 3.32%                                       |
+
+**301 allocations vs 208 del Xiaomi** en HU03 — el Samsung genera más
+allocations pero libera casi todas (291 vs 193 del Xiaomi). El ratio de
+3.32% confirma el GC más agresivo de Samsung frente al 7.2% del Xiaomi.
+
+#### Cronología de allocations — HU03
+
+| Segundo | Allocations | Fase                                                                                  |
+|---------|--------------|---------------------------------------------------------------------------------------|
+| t=2s    | 12           | Inicialización del sistema Samsung — clases de ICU, ContentCapture, seguridad de red  |
+| t=3s    | 44           | Okio, Gson TypeAdapters — librerías de red y serialización inicializadas              |
+| t=4s    | 54           | Carga progresiva del listado — bitmaps de fotos de artistas en proceso               |
+| t=5s    | 59           | **Pico** — RecyclerView llenando el viewport con tarjetas de artistas                |
+| t=6s    | 48           | Scroll en el listado — segunda tanda de fotos + animaciones de transición             |
+| t=7s    | 42           | `ViewFlinger`, `AnimatorSet`, `KeyframeSet` — animaciones de scroll y transición      |
+| t=8s    | 12           | Navegación al detalle — `FragmentAnim`, `ShapeableImageView`, `ProfileInstaller`      |
+| t=9s    | 19           | HU04 activa — TLS handshake, `NestedScrollView`, Retrofit, Glide                     |
+| t=10s   | 9            | Carga completa del detalle — `HeaderBehavior`, `NavController`, coroutines            |
+| t=11s   | 2            | Actividad residual post-render                                                        |
+
+---
+
+### Conclusión HU03
+
+- **Tiempo hasta primer render visible:** ~2.84 segundos desde arranque —
+  **el más rápido de todos los dispositivos analizados** y **3.76 segundos
+  más rápido que el Xiaomi (6.6s)**. El inicio de OkHttp en t=0.21s y
+  hwuiTask en t=0.04s son los factores determinantes.
+- **Fetch paralelo confirmado con mayor rendimiento:** dos instancias de
+  OkHttp desde t=0.21s ejecutan `/musicians` y `/bands` en paralelo.
+  El Samsung completa esta operación 1 segundo antes que el Xiaomi.
+- **8 instancias de `glide-source-thread`** en tres rondas — mayor
+  paralelismo en la descarga de fotos de artistas que cualquier otro
+  dispositivo analizado.
+- **`com.samsung.android.media.AudioFxHelper`** — clase exclusiva del
+  firmware Samsung allocada al navegar al detalle, sin equivalente en Xiaomi.
+  No representa un problema de rendimiento pero confirma que el firmware
+  Samsung agrega capas adicionales al ciclo de vida de la navegación.
+- **Sin memory leaks.** 10 objetos retenidos — ratio de 3.32%.
+- **Sin ANR ni crashes.**
+
+---
