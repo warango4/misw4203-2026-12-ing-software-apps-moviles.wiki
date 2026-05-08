@@ -4,7 +4,7 @@
 
 ### Live View
 
-<img width="1278" height="451" alt="image" src="https://github.com/user-attachments/assets/5f6f7067-f66a-42e2-935a-0175f84ab44b" />
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/5f6f7067-f66a-42e2-935a-0175f84ab44b" />
 
 
 **Duración de la sesión:** 12.15 segundos — cubre el arranque de la app y la carga completa del catálogo.
