@@ -49,7 +49,7 @@ El main thread no se bloqueó en ningún momento. Las llamadas al backend se eje
 
 ### Memory (Java/Kotlin Allocations)
 
-<img width="1278" height="451" alt="image" src="https://github.com/user-attachments/assets/4ac7c99b-8058-4457-a5ba-c89a4cbade91" />
+<img width="1704" height="602" alt="image" src="https://github.com/user-attachments/assets/4ac7c99b-8058-4457-a5ba-c89a4cbade91" />
 
 
 **Duración de la sesión:** 18.96 segundos.
