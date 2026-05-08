@@ -77,3 +77,9 @@ El main thread no se bloqueó en ningún momento. Las llamadas al backend se eje
 - **RecyclerView con DiffUtil** implementado correctamente — eficiente para el listado de álbumes.
 
 ---
+
+## Dispositivo 2
+
+
+
+---
