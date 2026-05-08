@@ -88,6 +88,9 @@ El main thread no se bloqueó en ningún momento. Las llamadas al backend se eje
 
 ### Live View
 
+<img width="1779" height="602" alt="image" src="https://github.com/user-attachments/assets/69884fa9-2226-4588-a961-2bcb302890a7" />
+
+
 **Duración de la sesión:** 11.02 segundos — cubre el arranque de la app,
 la carga completa del catálogo de álbumes y la navegación al detalle.
 
