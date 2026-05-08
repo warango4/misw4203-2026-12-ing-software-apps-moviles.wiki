@@ -83,25 +83,6 @@ bindings, observers de LiveData y el `CollectorsFragment` activo en memoria.
 | t=7s    | 2           | `ProfileInstaller.DiagnosticsCallback` — baseline profile                         |
 | t=8s    | 1           | Actividad residual post-render                                                    |
 
-#### Clases clave allocadas en HU05
-
-| Clase                                                              | Tiempo   | Significado                                                         |
-|--------------------------------------------------------------------|----------|---------------------------------------------------------------------|
-| `androidx.arch.core.internal.SafeIterableMap`                      | t=2.12s  | LiveData del ViewModel gestionando observers del listado            |
-| `okhttp3.Cookie.Companion`                                         | t=3.91s  | OkHttp gestionando cookies de sesión HTTPS                          |
-| `com.google.android.material.appbar.HeaderBehavior.FlingRunnable`  | t=4.05s  | Comportamiento de fling en la AppBar del listado                    |
-| `com.bumptech.glide.ModelTypes`                                    | t=4.25s  | Glide inicializando tipos de modelo para URLs de avatares           |
-| `com.bumptech.glide.load.engine.EngineJobListener`                 | t=4.35s  | Glide monitoreando carga de cada avatar de coleccionista            |
-| `com.bumptech.glide.manager.ConnectivityMonitor.ConnectivityListener` | t=4.40s | Glide monitoreando conectividad para reintentos automáticos      |
-| `com.google.android.material.card.MaterialCardView`                | t=4.63s  | Cards del listado de coleccionistas infladas en el RecyclerView     |
-| `android.graphics.drawable.RippleDrawable`                         | t=4.57s  | Efecto ripple táctil en las tarjetas de coleccionistas              |
-| `com.bumptech.glide.load.engine.EngineJob.EngineResourceFactory`   | t=4.98s  | Glide construyendo recursos bitmap para avatares                    |
-| `com.bumptech.glide.disklrucache.DiskLruCache.DiskLruCacheThreadFactory` | t=5.13s | Glide gestionando el caché LRU en disco para avatares         |
-| `javax.net.ssl.SSLContext`                                         | t=5.41s  | Contexto SSL para conexiones HTTPS seguras al backend               |
-| `com.misw.vinilos.ui.collectors.CollectorsFragment`                | t=5.61s  | Fragment del listado de coleccionistas instanciado en memoria       |
-| `com.misw.vinilos.data.repository.CollectorRepository.getCollector.1` | t=6.34s | Coroutine del repositorio cargando el listado de coleccionistas  |
-| `com.misw.vinilos.data.models.CollectorAlbum`                      | t=6.48s  | Modelo de dominio `CollectorAlbum` instanciado desde la respuesta   |
-
 ---
 
 ### Conclusión HU05
@@ -126,6 +107,116 @@ bindings, observers de LiveData y el `CollectorsFragment` activo en memoria.
 
 ## Dispositivo 2
 
+### Live View
 
+**Duración de la sesión:** 14.53 segundos — cubre el arranque desde la
+pestaña de coleccionistas, la carga del listado y la navegación al detalle
+de un coleccionista.
+
+#### Cronología de threads y eventos clave
+
+| Tiempo          | Thread / Evento                        | Significado                                                                         |
+|-----------------|----------------------------------------|-------------------------------------------------------------------------------------|
+| t=0.01s         | Main thread, Signal Catcher, JIT       | Arranque inmediato del runtime Samsung                                              |
+| t=0.02s         | HeapTaskDaemon, FinalizerDaemon x3, Studio:Agent | GC proactivo Samsung activo desde el inicio                              |
+| t=0.03s         | RenderThread, hwuiTask0, hwuiTask1     | **GPU rendering activo en t=0.03s** — el inicio más temprano de todos los análisis  |
+| t=0.21s         | OkHttp TaskRunner, Okio Watchdog       | Primera llamada HTTP al backend — endpoint `/collectors` en t=0.21s               |
+| t=0.41s         | EmojiCompatInit, glide-active          | Emoji y Glide inicializados simultáneamente                                         |
+| t=0.61s         | RenderThread, glide-disk-cache         | Pre-renderizado de la UI + Glide accede al caché en disco para avatares             |
+| t=0.81s — 0.83s | RenderThread, glide-disk-cache, glide-source, EmojiCompatInit | Glide descarga avatares + EmojiCompat finaliza   |
+| t=1.01s         | OkHttp Connecti, Studio:CmdHdler      | Pool de conexiones HTTP activo + canal de comandos del profiler                     |
+| t=3.84s — 3.93s | CPU session event                      | Pico y cierre — listado de coleccionistas completamente renderizado                 |
+| t=4.06s         | CPU estabilización                     | UI del listado estable — todos los datos y avatares cargados                        |
+| t=7.42s — 7.64s | RenderThread x4                        | **Cuatro eventos de RenderThread** — transición animada al detalle del coleccionista |
+
+#### Threads relevantes observados
+
+| Thread                | Eventos | Rol                                                               |
+|-----------------------|---------|-------------------------------------------------------------------|
+| `om.misw.vinilos`     | 11      | Hilo principal — UI y coordinación                                |
+| `Jit thread pool`     | 6       | Compilación JIT desde t=0.01s                                     |
+| `FinalizerDaemon`     | 3       | GC finalizador — Samsung ejecuta finalización más frecuentemente  |
+| `RenderThread`        | 12      | **12 eventos** — el más activo de todos los análisis de HU05      |
+| `hwuiTask`            | 2       | GPU rendering activo desde t=0.03s                                |
+| `Studio:Socket`       | 25      | **25 eventos** — canal de profiler más activo de todos los análisis |
+| `Studio:MemoryAgent`  | 5       | Agente de memoria con monitoreo intensivo                         |
+| `OkHttp TaskRunner`   | 2       | Llamada HTTP al endpoint `/collectors`                            |
+| `glide-disk-cache`    | 2       | Caché en disco para avatares de coleccionistas                    |
+| `glide-source-thread` | 1       | Descarga de avatar desde red — solo uno (caché efectivo)          |
+
+**Dato clave:** `glide-source-thread` solo aparece **1 vez** en t=0.82s,
+frente a 2 del Xiaomi. Esto indica que el Samsung tiene la mayoría de los
+avatares de coleccionistas en caché desde sesiones anteriores, y solo
+necesita descargar uno desde red.
+
+**RenderThread con 12 eventos** es el valor más alto de todos los análisis
+de HU05. Esto refleja que el layout de las tarjetas de coleccionistas
+(`MaterialCardView` + `RippleDrawable` + avatares) genera mayor actividad
+de composición en la GPU del Samsung (Mali).
+
+#### Picos de CPU (Kind=602)
+
+| Tiempo              | Causa                                                                          |
+|---------------------|--------------------------------------------------------------------------------|
+| t=0.96s — t=0.97s   | **Pico denso** — 5 snapshots en 10ms — deserialización JSON de `/collectors` + renderizado inicial |
+| t=3.98s — t=4.06s   | Renderizado completo del RecyclerView de coleccionistas con avatares           |
+| t=7.11s — t=7.16s   | Transición animada al detalle del coleccionista — inflado del Fragment         |
+| t=10.46s — t=10.52s | Regreso al listado — re-inicialización del Fragment y coroutines               |
+
+---
+
+### Memory (Java/Kotlin Allocations)
+
+**Duración de la sesión:** 12.97 segundos.
+
+#### Resumen de allocations — fase HU05 (t=0s a t=7s)
+
+| Métrica                   | Valor                                     |
+|---------------------------|-------------------------------------------|
+| Allocations registradas   | 290                                       |
+| Deallocations registradas | 282                                       |
+| Objetos netos retenidos   | 8                                         |
+| Net retention ratio       | 2.76%                                     |
+
+**290 allocations vs 181 del Xiaomi** — el Samsung genera más allocations
+pero libera casi todas (282 vs 166 del Xiaomi). Ratio de **2.76%** frente
+al 8.3% del Xiaomi — GC Samsung significativamente más agresivo.
+
+#### Cronología de allocations — HU05
+
+| Segundo | Allocations | Fase                                                                                  |
+|---------|--------------|---------------------------------------------------------------------------------------|
+| t=2s    | 8            | Inicialización del sistema Samsung — clases ICU, ContentCapture, seguridad de red    |
+| t=3s    | 39           | Okio, Gson TypeAdapters — librerías de red y serialización                           |
+| t=4s    | 58           | Carga progresiva — bitmaps de avatares, MaterialCardView, RippleDrawable             |
+| t=5s    | 67           | **Pico máximo** — RecyclerView llenando viewport + animaciones de tarjetas           |
+| t=6s    | 43           | Scroll en el listado — segunda tanda + transiciones                                   |
+| t=7s    | 45           | `AudioFxHelper`, `ViewUtilsBase`, `AnimatorSet`, `KeyframeSet` — animación al detalle |
+| t=8s    | 16           | HU06 — `CollectorAlbum`, `FragmentAnim`, `ShadowRenderer`, `CheckableGroup`          |
+| t=9s    | 11           | HU06 activa — `ChipDrawable`, `DiffUtil`, `ItemAlbumBinding`, `HeaderBehavior`       |
+| t=10s   | 3            | Finalización — coroutines, `CollectorAdapter.DiffCallback`                           |
+
+---
+
+### Conclusión HU05
+
+- **Tiempo hasta primer render visible:** ~3.98 segundos desde arranque —
+  **el más rápido de todos los análisis de HU05** y **4 segundos más rápido
+  que el Xiaomi (7.97s)**. El inicio de OkHttp en t=0.21s y hwuiTask en
+  t=0.03s son los factores determinantes.
+- **`glide-source-thread` solo 1 vez** — el Samsung tiene la mayoría de
+  avatares en caché, demostrando que el caché LRU de Glide es efectivo
+  entre sesiones. El Xiaomi necesitó 2 descargas desde red.
+- **`CollectorAlbum` allocado en t=7.97s** — el modelo de datos anidado
+  del detalle se instancia durante la transición al detalle, preparando
+  la carga de HU06 antes de que el Fragment esté visible.
+- **RenderThread con 12 eventos** — mayor actividad GPU que en Xiaomi (11),
+  refleja el driver Mali del Samsung procesando las animaciones de las
+  tarjetas con mayor granularidad de frames.
+- **`dalvik.system.VMRuntime`** allocado durante la transición — Samsung
+  accede al runtime de la VM para optimizaciones durante la animación,
+  comportamiento no observado en Xiaomi.
+- **Sin memory leaks.** 8 objetos retenidos — ratio de 2.76%.
+- **Sin ANR ni crashes.**
 
 ---
