@@ -189,11 +189,10 @@ implementadas en dispositivos físicos.
 
 ### Dispositivos utilizados
 
-| Dispositivo | Version Android | API Level |
-|-------------|-----------------|-----------|
-| _Agregar_   | _Agregar_       | _Agregar_ |
-| _Agregar_   | _Agregar_       | _Agregar_ |
-| _Agregar_   | _Agregar_       | _Agregar_ |
+| Dispositivo              | Version Android | API Level |
+|--------------------------|-----------------|-----------|
+| Xiaomi Redmi Note 8      | Android 10      | API 29    |
+| Samsung SM-A057M (Galaxy A05s) | Android 14 | API 34   |
 
 ### Resultados por historia de usuario
 
