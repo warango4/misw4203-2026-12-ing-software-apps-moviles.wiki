@@ -1,6 +1,6 @@
-## Dispositivo 1 
-
 ## HU04 — Consultar información detallada de un artista
+
+## Dispositivo 1 
 
 ### Live View
 
@@ -60,23 +60,6 @@ infraestructura ya inicializada en HU03 (OkHttp, Glide, coroutines).
 | t=14s   | 27          | **Regreso al listado** — `NavController`, coroutines, `DiffUtil`, Glide      |
 | t=15s   | 2           | `DiffUtil.Callback` — actualización diferencial del listado de artistas       |
 
-#### Clases clave allocadas en HU04
-
-| Clase                                                              | Tiempo    | Significado                                                          |
-|--------------------------------------------------------------------|-----------|----------------------------------------------------------------------|
-| `androidx.core.widget.NestedScrollView.AccessibilityDelegate`      | t=10.22s  | Scroll con accesibilidad habilitada para la pantalla de detalle      |
-| `com.misw.vinilos.ui.performers.PerformerDetailViewModel.Companion` | t=10.65s | ViewModel del detalle de artista instanciado por primera vez         |
-| `okio.AsyncTimeout.Companion`                                      | t=10.77s  | Timeout de red para la petición al endpoint de detalle               |
-| `androidx.core.widget.NestedScrollView`                            | t=10.84s  | Contenedor de scroll de la pantalla de detalle                       |
-| `com.bumptech.glide.manager.RequestManagerRetriever`               | t=11.09s  | Glide re-inicializando el gestor de peticiones para el detalle       |
-| `com.android.org.conscrypt.AbstractSessionContext`                 | t=11.18s  | TLS session context para la conexión HTTPS al backend                |
-| `com.google.android.material.appbar.HeaderBehavior`                | t=13.48s  | Comportamiento de la barra de navegación del detalle                 |
-| `kotlin.collections.SetsKt__SetsJVMKt`                            | t=14.37s  | Procesamiento de la colección de álbumes del artista                 |
-| `com.bumptech.glide.manager.LifecycleLifecycle`                    | t=14.44s  | Glide vinculado al ciclo de vida al regresar al listado              |
-| `androidx.navigation.NavController`                                | t=14.70s  | Navigation Component gestionando el back stack al regresar           |
-| `kotlinx.coroutines.JobKt__JobKt`                                  | t=14.76s  | Coroutine re-lanzada al volver al listado de artistas                |
-| `androidx.recyclerview.widget.DiffUtil.Callback`                   | t=14.99s  | Actualización diferencial del RecyclerView de artistas               |
-
 ---
 
 ### Conclusión HU04
@@ -104,6 +87,89 @@ infraestructura ya inicializada en HU03 (OkHttp, Glide, coroutines).
 
 ## Dispositivo 2
 
+### Live View
 
+**Duración de la sesión:** misma sesión continua de 11.73 segundos — la
+navegación al detalle ocurre a partir de t=6.16s.
+
+#### Cronología de threads y eventos clave
+
+| Tiempo          | Thread / Evento                        | Significado                                                                       |
+|-----------------|----------------------------------------|-----------------------------------------------------------------------------------|
+| t=6.16s — 6.20s | CPU session event                      | Inflado del Fragment de detalle del artista                                       |
+| t=6.22s — 6.26s | CPU pico                               | Deserialización JSON del endpoint `/musicians/{id}` o `/bands/{id}`               |
+| t=6.73s         | glide-source-thread (nueva instancia)  | Glide cargando la foto del artista en resolución completa para el detalle         |
+| t=8.79s — 8.88s | CPU session event                      | Carga de álbumes asociados al artista + renderizado de la sección de álbumes      |
+| t=8.93s — 8.97s | CPU pico + cierre                      | Detalle completamente renderizado — álbumes, biografía e imagen visibles          |
+
+#### Threads relevantes — fase HU04
+
+| Thread                  | Rol                                                                              |
+|-------------------------|----------------------------------------------------------------------------------|
+| `om.misw.vinilos`       | Hilo principal — inflado del Fragment de detalle                                 |
+| `glide-source-thread`   | Descarga de la foto del artista en resolución completa desde red                 |
+| `Jit thread pool`       | JIT compilando el código del Fragment de detalle por primera vez                 |
+
+**Dato clave:** a diferencia del Xiaomi, el Samsung **no genera un `pool-2-thread`**
+explícito para el fetch del detalle. El `om.misw.vinilos` (main thread) delega
+la coroutine a los `Runtime workers` ya existentes en el pool de coroutines de
+Kotlin, sin necesidad de crear un nuevo thread. Esto es más eficiente en
+términos de overhead de creación de threads.
+
+#### Picos de CPU (Kind=602)
+
+| Tiempo              | Causa                                                                             |
+|---------------------|-----------------------------------------------------------------------------------|
+| t=6.22s — t=6.26s   | Deserialización JSON del detalle del artista + inflado del Fragment               |
+| t=8.93s — t=8.97s   | Renderizado final del detalle con todos los álbumes asociados cargados            |
+
+---
+
+### Memory (Java/Kotlin Allocations)
+
+#### Resumen de allocations — fase HU04 (t=8s a t=13.72s)
+
+| Métrica                   | Valor |
+|---------------------------|-------|
+| Allocations registradas   | 64    |
+| Deallocations registradas | ~62   |
+| Objetos netos retenidos   | ~2    |
+
+Overhead mínimo. Solo 2 objetos netos retenidos — idéntico al resultado
+de HU02 en Samsung, el mejor de todos los análisis.
+
+#### Cronología de allocations — HU04
+
+| Segundo | Allocations | Fase                                                                              |
+|---------|-------------|-----------------------------------------------------------------------------------|
+| t=8s    | 12          | Transición al detalle — `FragmentAnim`, `ShapeableImageView`, `ProfileInstaller`  |
+| t=9s    | 19          | HU04 activa — TLS, `NestedScrollView`, Retrofit, Glide, `EdgeEffect`             |
+| t=10s   | 9           | Carga completa — `HeaderBehavior`, `NavController`, coroutines                    |
+| t=11s   | 2           | Actividad residual — `DiffUtil.Callback`                                          |
+
+---
+
+### Conclusión HU04
+
+- **Tiempo de navegación al detalle:** transición iniciada en t=6.16s con
+  carga completa en t=8.97s. Tiempo efectivo de carga del detalle: **~2.81
+  segundos** — frente a ~3.4 segundos del Xiaomi, una mejora de **0.59
+  segundos**.
+- **Sin `pool-2-thread` creado** — el Samsung reutiliza los `Runtime workers`
+  del pool de coroutines existente para el fetch del detalle, evitando el
+  overhead de creación de un nuevo thread. Este es un comportamiento más
+  eficiente que el Xiaomi.
+- **`ShapeableImageView`** allocado — la foto del artista usa imagen redondeada
+  con `ShapeableImageView` de Material Design, lo que añade una transformación
+  de bitmap adicional gestionada por Glide.
+- **`NetworkSecurityConfig` y `OpenSSLX509CertificateFactory`** — Samsung
+  aplica su propia capa de validación de certificados TLS adicional a la del
+  estándar Android, lo que explica el mayor número de clases de seguridad
+  observadas respecto al Xiaomi.
+- **`DiffUtil.Callback`** en t=10.96s — el RecyclerView de álbumes asociados
+  al artista usa diff diferencial correcto, evitando redibujos innecesarios.
+- **Solo 2 objetos netos retenidos** — idéntico al resultado de HU02 en
+  Samsung, confirmando consistencia en la gestión de memoria del dispositivo.
+- **Sin memory leaks ni ANR detectados** en toda la sesión de HU04.
 
 ---
