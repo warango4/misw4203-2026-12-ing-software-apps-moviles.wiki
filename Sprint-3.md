@@ -76,13 +76,14 @@ Las capas son:
 
 ### Diagrama de paquetes
 
-> _Actualizar imagen del diagrama de paquetes para incluir los paquetes de
-> HU07 y HU08 aquí_
+<img width="800" height="580" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/d860b60e-459e-4939-899a-cc4563d38566" />
+<br><br>
+
 
 ### Diagrama de componentes
 
-> _Actualizar imagen del diagrama de componentes para incluir los componentes
-> de HU07 y HU08 aquí_
+<img width="800" height="580" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/db986601-9a0c-48e8-82b3-8c80cfec8ec6" />
+<br><br>
 
 ### Diagrama de clases — HU01 a HU08
 
