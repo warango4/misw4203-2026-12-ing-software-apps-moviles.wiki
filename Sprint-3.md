@@ -76,7 +76,7 @@ Las capas son:
 
 ### Diagrama de paquetes
 
-<img width="800" height="580" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/1784971e-e80f-4121-9d01-02dd114d5829" />
+<img width="800" height="700" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/1784971e-e80f-4121-9d01-02dd114d5829" />
 <br><br>
 
 
