@@ -19,7 +19,7 @@ completando el MVP de la aplicación Vinilos.
 
 ## Retrospectiva del Sprint 2
 
-### Link: [Retrospectiva Sprint 2](REEMPLAZAR_CON_LINK_REAL)
+### Link: [Retrospectiva Sprint 2](https://miro.com/app/board/uXjVHUnG1SM=/)
 
 ---
 
