@@ -87,8 +87,8 @@ Las capas son:
 
 ### Diagrama de clases — HU01 a HU08
 
-> _Actualizar imagen del diagrama de clases para incluir las clases de HU07
-> y HU08 aquí_
+<img width="800" alt="Diagrama de Clases" src="https://github.com/user-attachments/assets/e3377d4d-db10-4f8c-b82f-8c7900f031fb" />
+<br><br>
 
 El diagrama incluye las siguientes clases implementadas para los Sprints 1, 2 y 3:
 
@@ -146,11 +146,6 @@ fun createAlbum(albumRequest: AlbumRequest) {
     }
 }
 ```
-
-### Reducción de consumo de memoria
-
-> _Agregar detalles de las prácticas aplicadas para reducir consumo de memoria
-> en Sprint 3_
 
 ### Análisis de accesibilidad
 
