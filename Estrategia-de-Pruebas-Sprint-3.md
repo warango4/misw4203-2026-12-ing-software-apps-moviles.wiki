@@ -6,7 +6,7 @@ Verificar el correcto funcionamiento de las historias de usuario HU07 y HU08
 mediante pruebas E2E automatizadas con Espresso y pruebas manuales sobre
 dispositivos y emuladores Android.
 
-Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/g/personal/w_arangoc_uniandes_edu_co/IQBkK3_4auKkTICmOpQo-hTdAdNjsDiuFMQgSYGoIKiR1r4?e=d6Kpqd) con estrategia de pruebas detallada para más información
+Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/g/personal/w_arangoc_uniandes_edu_co/IQBkK3_4auKkTICmOpQo-hTdAdNjsDiuFMQgSYGoIKiR1r4?e=lkd4Q6) con estrategia de pruebas detallada para más información
 
 ---
 
