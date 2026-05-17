@@ -207,7 +207,7 @@ El grafo de navegación generado por el Robo Test muestra recorrido de las sigui
 
 2. **Crecimiento sostenido de memoria:** la tendencia continua de RAM de 50 KiB a 200 KiB con caída brusca al minuto 5 merece revisión. Se recomienda analizar el logcat en busca de warnings de `onTrimMemory` o heap dumps asociados.
 
-3. **Pantallas no alcanzadas:** AddAlbumFragment y AddTrackFragment (HU07 y HU08) no aparecen en el sitemap. Estas pantallas requieren flujo autenticado de coleccionista, lo que el Robo no resolvió automáticamente. Para cubrirlas, se requiere un script de Robo con credenciales o una prueba E2E dirigida.
+3. **Pantallas no alcanzadas:** AddAlbumFragment y AddTrackFragment (HU07 y HU08) no aparecen en el sitemap. Estas pantallas requieren flujo de selección de rol como coleccionista, lo que el Robo no resolvió automáticamente. Para cubrirlas, se requiere un script de Robo que sea capaz de interceptar el drop down de roles y seleccionar el de "Coleccionista" (validado a través de pruebas E2E).
 
 4. **Sin tráfico de red:** la ausencia de actividad de red sugiere que el Robo no llegó a pantallas con carga remota, o que los datos se sirvieron desde caché local. Confirmar revisando el logcat.
 
@@ -243,7 +243,7 @@ Adicional a esto, tanto el Monkey como el Robo Test no lograron cubrir HU07 (cre
 
 **¿Qué ajustaríamos para la siguiente iteración?**
 
-En los tests E2E de HU08 se debe agregar una llamada de limpieza al final de cada ejecución (teardown) para eliminar el álbum creado durante el setup, evitando la acumulación de datos de prueba en el backend. Adicionalmente, para cubrir HU07 y HU08 en la exploración automatizada, se recomienda configurar un script de Robo con las acciones de cambio de rol, o incluir pruebas E2E dirigidas que complementen lo que la herramienta no puede resolver de forma autónoma. Por último, se recomienda repetir las pruebas Monkey con conectividad de red activa para evaluar el comportamiento de la app bajo carga aleatoria de UI con respuestas API reales.
+En los tests E2E de HU08 se debe agregar una llamada de limpieza al final de cada ejecución (teardown) para eliminar el álbum creado durante el setup, evitando la acumulación de datos de prueba en el backend. Adicionalmente, para cubrir HU07 y HU08 en la exploración automatizada, se recomienda configurar un script de Robo con las acciones de cambio de rol. No obstante, se incluyeron puebas E2E que validan estos flujos y demuestran la correctitud de las funcionalidades. Por último, se recomienda repetir las pruebas Monkey con conectividad de red activa para evaluar el comportamiento de la app bajo carga aleatoria de UI con respuestas API reales.
 
 ---
 
