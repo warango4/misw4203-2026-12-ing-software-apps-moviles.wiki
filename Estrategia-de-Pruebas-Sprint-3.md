@@ -8,8 +8,6 @@ dispositivos y emuladores Android.
 
 Referenciar [archivo](https://uniandes-my.sharepoint.com/:w:/g/personal/w_arangoc_uniandes_edu_co/IQBkK3_4auKkTICmOpQo-hTdAdNjsDiuFMQgSYGoIKiR1r4?e=d6Kpqd) con estrategia de pruebas detallada para más información
 
-
-
 ---
 
 ## 2. Alcance
@@ -61,7 +59,7 @@ usabilidad y comportamiento en condiciones de red real.
 
 ### 5.1. Resumen Ejecutivo
 
-TBD
+La ejecución de la suite de pruebas de la Iteración 3 muestra resultados sólidos frente a los cuatro objetivos planteados. OB01 se cumple satisfactoriamente: se implementaron 39 escenarios E2E cubriendo las 8 historias de usuario del sprint, y el 100% de ellos pasa sin ningún fallo en el dispositivo emulador (Pixel 8a, Android 14, API 34), superando tanto el umbral de 30 escenarios como el de 85% de cobertura sobre los escenarios planteados. OB02 se cumple satisfactoriamente: las 8 HUs cuentan con al menos una prueba unitaria, los 108 casos pasan al 100%, y la cobertura JaCoCo sobre instrucciones alcanzó el 96%, superando con amplio margen el umbral del 80%; la cobertura de ramas se situó en 71%, con el paquete `ui.albumdetail` como área de menor cobertura (0% de ramas). OB03 se cumple satisfactoriamente: no se registró ningún defecto ni crash en ninguna de las 8 funcionalidades implementadas. OB04 se cumple con una observación: el Monkey completó 5 ejecuciones acumulando 31.100 eventos sin ningún crash ni ANR, y la exploración automatizada con Firebase Robo Test recorrió 6 de las 8 pantallas sin interrupciones; las pantallas de creación de álbum (HU07) y asociación de tracks (HU08) no fueron alcanzadas por el Robo al requerir un flujo autenticado de coleccionista que la herramienta no resolvió automáticamente. El veredicto general es que la aplicación es funcionalmente estable y con alta cobertura tanto en su lógica de negocio como en sus flujos de usuario; los únicos pendientes de seguimiento son ampliar la cobertura de ramas en `ui.albumdetail`, repetir las pruebas Monkey con conectividad activa, y cubrir HU07 y HU08 en la exploración automatizada mediante un script de Robo que pueda seleccionar correctamente el rol coleccionista para poder acceder a los formularios.
 
 ---
 
@@ -71,19 +69,19 @@ TBD
 
 | Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
 |---|---|---|---|
-| Escenarios E2E implementados | 33 | ≥ 30 | Sí |
-| Escenarios E2E pasando | 30 (100%) | 100% | Sí |
+| Escenarios E2E implementados | 39 | ≥ 30 | Sí |
+| Escenarios E2E pasando | 39 (100%) | 100% | Sí |
 | Escenarios E2E fallando | 0 | 0 | Sí |
-| Cobertura sobre escenarios planteados | 100% (33/30) | ≥ 85% | Sí |
-| Tiempo de ejecución de la suite E2E | 3 m 03 s | < 5 min | Sí |
+| Cobertura sobre escenarios planteados | 100% | ≥ 85% | Sí |
+| Tiempo de ejecución de la suite E2E | 3m 4s | < 5 min | Sí |
 
 #### OB02 — Pruebas Unitarias
 
 | Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
 |---|---|---|---|
-| Cobertura de pruebas unitarias (%) | 99% ¹ | ≥ 80% | Sí |
-| HUs con al menos un caso unitario | 6 / 8 | 8 / 8 | Parcial |
-| Total de pruebas unitarias pasando | 78 (100%) | 100% | Sí |
+| Cobertura de instrucciones (JaCoCo) | 96% (1456 / 1506) | ≥ 80% | Sí |
+| HUs con al menos un caso unitario | 8 / 8 | 8 / 8 | Sí |
+| Total de pruebas unitarias pasando | 108 / 108 (100%) | 100% | Sí |
 
 > ¹ Medición restringida a la lógica de negocio. Se excluyen del cómputo data classes, Fragments, Adapters e infraestructura de red, ya que no contienen lógica testeable.
 
@@ -97,26 +95,37 @@ TBD
 | Defectos de severidad Media / Baja | 0 | — | Sí |
 | Defectos resueltos al cierre | N/D | 100% críticos | Sí |
 
+#### OB04 — Pruebas Monkey y Exploración Automatizada
+
+| Métrica | Valor Obtenido | Umbral Esperado | ¿Cumple? |
+|---|---|---|---|
+| Ejecuciones Monkey completadas | 5 | ≥ 1 | Sí |
+| Crashes detectados por Monkey | 0 | 0 al cierre | Sí |
+| ANR detectados por Monkey | 0 | 0 al cierre | Sí |
+| Ejecuciones Exploración completadas | 1 (Firebase Robo Test) | ≥ 1 | Sí |
+| Pantallas recorridas por Exploración | 6 / 8 HUs (HU07 y HU08 no alcanzadas) | 8 / 8 HUs | No |
+| Crashes detectados por Exploración | 0 | 0 al cierre | Sí |
+
 ---
 
 ### 5.3. Resultados por Historia de Usuario
 
-| HU   | Descripción                              | E2E Pasando / Total | Unitaria | Defectos encontrados |
-|------|------------------------------------------|---------------------|----------|----------------------|
-| HU01 | Consultar catálogo de álbumes            | 4 / 4               | Sí       | Ninguno              |
-| HU02 | Consultar detalle de álbum               | 5 / 5               | Sí       | Ninguno              |
-| HU03 | Consultar listado de artistas            | 4 / 4               | Sí       | Ninguno              |
-| HU04 | Consultar detalle de artista             | 5 / 5               | Sí       | Ninguno              |
-| HU05 | Consultar listado de coleccionistas      | 6 / 6               | Sí       | Ninguno              |
-| HU06 | Consultar detalle de coleccionista       | 6 / 6               | Sí       | Ninguno              |
-| HU07 | Crear un álbum                           | N/D                 | No       | N/D                  |
-| HU08 | Asociar tracks con un álbum              | N/D                 | No       | N/D                  |
+| HU   | Descripción                              | E2E Pasando / Total | Unitaria | Monkey/Exploración   | Defectos encontrados |
+|------|------------------------------------------|---------------------|----------|----------------------|----------------------|
+| HU01 | Consultar catálogo de álbumes            | 4 / 4               | Sí       | Monkey (5/5) · Robo  | Ninguno              |
+| HU02 | Consultar detalle de álbum               | 5 / 5               | Sí       | Monkey (5/5) · Robo  | Ninguno              |
+| HU03 | Consultar listado de artistas            | 4 / 4               | Sí       | Monkey (5/5) · Robo  | Ninguno              |
+| HU04 | Consultar detalle de artista             | 5 / 5               | Sí       | Monkey (5/5) · Robo  | Ninguno              |
+| HU05 | Consultar listado de coleccionistas      | 6 / 6               | Sí       | Monkey (5/5) · Robo  | Ninguno              |
+| HU06 | Consultar detalle de coleccionista       | 6 / 6               | Sí       | Monkey (5/5) · Robo  | Ninguno              |
+| HU07 | Crear un álbum                           | 3 / 3               | Sí       | Monkey (5/5)         | Ninguno              |
+| HU08 | Asociar tracks con un álbum              | 3 / 3               | Sí       | Monkey (5/5)         | Ninguno              |
 
 ---
 
 ### 5.4. Registro de Defectos
 
-> No se registraron defectos durante la ejecución de la suite de pruebas de la Iteración 2. La tabla se mantiene como plantilla para futuras iteraciones.
+> No se registraron defectos durante la ejecución de la suite de pruebas de la Iteración 3. La tabla se mantiene como plantilla para futuras iteraciones.
 
 | ID | Issue GitHub | HU Afectada | Severidad | Descripción breve | Estado | API del dispositivo |
 |---|---|---|---|---|---|---|
@@ -124,7 +133,87 @@ TBD
 
 ---
 
-### 5.5. Evidencias de Ejecución
+### 5.5. Resultados Monkey Testing
+
+**Herramienta:** ADB UI/Application Exerciser Monkey — **Paquete:** `com.misw.vinilos`
+
+#### Resumen de ejecuciones
+
+| Prueba | Eventos | Flags especiales | Tiempo (ms) | Resultado |
+|---|---:|---|---:|---|
+| prueba1 | 1.000 | Ninguno | 5.062 | Completada |
+| prueba2 | 100 | Ninguno | 469 | Completada |
+| prueba3 | 10.000 | `--ignore-crashes` | 30.873 | Completada |
+| prueba4 | 10.000 | Ninguno | 25.211 | Completada |
+| prueba5 | 10.000 | `--ignore-crashes` `--ignore-timeouts` `--ignore-security-exceptions` `--ignore-native-crashes` `--throttle 200` | 19.062 | Completada |
+| **Total** | **31.100** | | | **0 crashes · 0 ANR** |
+
+#### Eventos descartados (Dropped)
+
+| Prueba | Keys | Pointers | Trackballs | Flips¹ | Rotations |
+|---|:---:|:---:|:---:|:---:|:---:|
+| prueba1 | 0 | 0 | 0 | 1 | 0 |
+| prueba2 | 0 | 0 | 0 | 0 | 0 |
+| prueba3 | 0 | 0 | 0 | 33 | 0 |
+| prueba4 | 0 | 0 | 0 | 17 | 0 |
+| prueba5 | 0 | 0 | 0 | 27 | 0 |
+
+> ¹ Los flips descartados corresponden al error `java.io.FileNotFoundException: /dev/input/event0: open failed: EACCES` al intentar simular apertura/cierre del teclado físico. Es una restricción del SO (permisos insuficientes del proceso Monkey), **no un fallo de la aplicación**.
+
+#### Hallazgos principales
+
+1. **Sin crashes ni ANR:** ninguna de las 5 pruebas registró un crash ni un evento Application Not Responding. La app superó exitosamente 10.000 eventos consecutivos en tres ejecuciones distintas.
+
+2. **Errores de inyección de flip de teclado (recurrentes, no críticos):** el intento de simular apertura/cierre del teclado físico falló en pruebas con más de 1.000 eventos por restricción de permisos del SO. No representa un riesgo para la estabilidad de Vinilos.
+
+3. **Intents rechazados correctamente:** el sistema rechazó los intentos de abrir apps externas fuera del scope (Chrome, YouTube Music, marcador, contactos), confirmando que el aislamiento del paquete `com.misw.vinilos` funcionó correctamente.
+
+4. **Sin actividad de red:** todas las estadísticas de red muestran 0 ms en mobile y WiFi. Las pruebas se ejecutaron sin conectividad activa; se recomienda repetir con red para evaluar el comportamiento bajo carga aleatoria de UI con respuestas API reales.
+
+---
+
+### 5.6. Resultados Exploración Automatizada (Firebase Robo Test)
+
+**Build:** `web-build_20260515_sp2m` — **Dispositivo:** Google Pixel 5 (`redfin`) · Android 11 · SDK 30 · Portrait · en_US
+
+#### Métricas de rendimiento
+
+| Métrica | Resultado | Observación |
+|---|---|---|
+| Tiempo de inicio de la app (TTID) | **845 ms** | Dentro de umbrales normales |
+| Uso de CPU | Picos de hasta 10–12%, sin valores sostenidos altos | Comportamiento normal para interacciones de UI activas |
+| Memoria RAM | Crecimiento de ~50 KiB → ~200 KiB en 5 min, seguido de caída abrupta | Posible ciclo de GC tardío o leak que se libera al cerrar un componente; requiere revisión |
+| Actividad de red | 0 ms en toda la sesión | El Robo no alcanzó pantallas con carga de datos, o los datos estaban en caché |
+| Crashes detectados | **0** | App navegable sin interrupciones |
+
+#### Flujo explorado (timeline)
+
+| Tiempo | Evento |
+|---|---|
+| 0:08 | Se inició la actividad principal |
+| 0:11 | Se presionó un elemento — `CollectorsFragment` |
+| 0:14 | Se presionó un elemento — `PerformerListFragment` |
+| 0:16 | Se presionó un elemento — `CollectorsFragment` |
+| 0:18 | Se presionó un elemento — `action_role` |
+| 0:20 | Se presionó un elemento — `actionCollector` (parcialmente visible) |
+
+#### Pantallas recorridas [Robo sitemap](https://uniandes-my.sharepoint.com/:i:/g/personal/w_arangoc_uniandes_edu_co/IQCaxbTmoh0jQ7QCA_ZICIXSAUhXQwzvaIT1ujqWuMEWxbU?e=EZA8uN)
+
+El grafo de navegación generado por el Robo Test muestra recorrido de las siguientes pantallas: actividad principal, catálogo de álbumes, detalle de álbum, listado de artistas, detalle de artista, listado de coleccionistas, detalle de coleccionista, y pantalla de selección de rol. Las pantallas de creación de álbum (AddAlbumFragment) y asociación de tracks (AddTrackFragment) **no fueron alcanzadas** por el Robo en esta sesión, ya que requieren un flujo de selección de rol como coleccionista que el Robo no completó automáticamente.
+
+#### Hallazgos principales
+
+1. **Sin crashes:** la app arrancó correctamente y fue completamente navegable sin interrupciones durante los ~6 minutos de sesión.
+
+2. **Crecimiento sostenido de memoria:** la tendencia continua de RAM de 50 KiB a 200 KiB con caída brusca al minuto 5 merece revisión. Se recomienda analizar el logcat en busca de warnings de `onTrimMemory` o heap dumps asociados.
+
+3. **Pantallas no alcanzadas:** AddAlbumFragment y AddTrackFragment (HU07 y HU08) no aparecen en el sitemap. Estas pantallas requieren flujo autenticado de coleccionista, lo que el Robo no resolvió automáticamente. Para cubrirlas, se requiere un script de Robo con credenciales o una prueba E2E dirigida.
+
+4. **Sin tráfico de red:** la ausencia de actividad de red sugiere que el Robo no llegó a pantallas con carga remota, o que los datos se sirvieron desde caché local. Confirmar revisando el logcat.
+
+---
+
+### 5.7. Evidencias de Ejecución
 
 > Los reportes no se versionan en el repositorio. Usar los comandos indicados para regenerarlos localmente.
 
@@ -134,30 +223,46 @@ TBD
 | Pruebas E2E | Espresso | `./gradlew connectedAndroidTest` | Reporte en consola / CI |
 | Cobertura de código | JaCoCo | `./gradlew jacocoUnitTestReport` | `build/reports/jacoco/jacocoUnitTestReport/html/index.html` |
 | Pruebas de rendimiento | JMeter | `jmeter -t jmeter/vinilos_api_performance.jmx` | `jmeter/results/vinilos_results.jtl` |
+| Monkey Testing | ADB Monkey | `adb shell monkey -p com.misw.vinilos -v <N>` | Log en consola (5 ejecuciones, 31.100 eventos) |
+| Exploración Automatizada| Firebase Test Lab Robo Test | Firebase Console / `gcloud firebase test android run` | Video · Logcat · Sitemap PNG (web-build_20260515_sp2m) |
 | Pruebas exploratorias | Manual (capturas) | N/A — ejecución manual | Capturas adjuntas en el issue correspondiente |
 
 ---
 
-### 5.6. Lecciones Aprendidas y Recomendaciones
+### 5.8. Lecciones Aprendidas y Recomendaciones
 
 **¿Qué funcionó bien en la estrategia de pruebas?**
 
-TBD
+Se implementaron pruebas unitarias, de integración y E2E para las 8 historias de usuario del sprint, validando que todas las funcionalidades se comportan de la manera esperada. Los 39 escenarios E2E pasaron al 100% sin ningún fallo, y no se detectó ningún crash ni excepción no controlada en las funcionalidades cubiertas. La cobertura JaCoCo sobre instrucciones alcanzó el 96%, superando con amplio margen el umbral del 80%. Un logro destacado de esta iteración fue la migración completa de las pruebas E2E a `IdlingResource` con un interceptor de OkHttp, eliminando los `Thread.sleep` fijos que hacían los tests lentos y frágiles ante variaciones en el tiempo de respuesta del backend; los tests ahora bloquean la ejecución solo el tiempo estrictamente necesario. Las pruebas Monkey completaron 5 ejecuciones acumulando 31.100 eventos sin ningún crash ni ANR, confirmando la resiliencia de la app ante interacciones aleatorias.
 
 **¿Qué dificultades se encontraron durante la ejecución?**
 
 La compatibilidad entre la versión de Espresso y el nivel de API de Android representó un obstáculo significativo. Fue necesario iterar sobre distintas combinaciones hasta encontrar una configuración estable: Espresso 3.5.1 con API 34. Esta restricción limita la ejecución de las pruebas E2E a emuladores o dispositivos con dicho nivel de API, lo que puede afectar la reproducibilidad en entornos con versiones diferentes.
 
+Adicional a esto, tanto el Monkey como el Robo Test no lograron cubrir HU07 (crear álbum) y HU08 (asociar tracks), ya que estas funcionalidades requieren que el usuario seleccione el rol de coleccionista antes de acceder a ellas. El Monkey genera eventos táctiles aleatorios sin capacidad de razonar sobre flujos de autenticación, y el Robo Test tampoco completó el cambio de rol de forma autónoma; en ambos casos, la herramienta nunca alcanzó los formularios protegidos.
+
 **¿Qué ajustaríamos para la siguiente iteración?**
 
-TBD
+En los tests E2E de HU08 se debe agregar una llamada de limpieza al final de cada ejecución (teardown) para eliminar el álbum creado durante el setup, evitando la acumulación de datos de prueba en el backend. Adicionalmente, para cubrir HU07 y HU08 en la exploración automatizada, se recomienda configurar un script de Robo con las acciones de cambio de rol, o incluir pruebas E2E dirigidas que complementen lo que la herramienta no puede resolver de forma autónoma. Por último, se recomienda repetir las pruebas Monkey con conectividad de red activa para evaluar el comportamiento de la app bajo carga aleatoria de UI con respuestas API reales.
 
 ---
 
-### 5.7. Adjuntos de pruebas de ejecución Sprint 3
+### 5.9. Adjuntos de pruebas de ejecución Sprint 3
 
-TBD
+<img width="1042" height="844" alt="image" src="https://github.com/user-attachments/assets/8c8b10b9-8df8-48c2-9d56-bbedddff7cfc" />
+
+<img width="942" height="1288" alt="image" src="https://github.com/user-attachments/assets/afb1fa00-2a8f-4f78-82bc-5bc090602eb7" />
+
+<img width="1309" height="1018" alt="image" src="https://github.com/user-attachments/assets/1f4d900c-5d31-440f-b0d9-ce7355c9a87c" />
+
+<img width="1068" height="229" alt="image" src="https://github.com/user-attachments/assets/f978b641-9b2f-41d2-b8da-a289d0824636" />
+
 
 --- 
 
+### 5.10 Archivos adicionales de evidencia
 
+- [Video de la prueba](https://storage.cloud.google.com/test-lab-9cxmtjw6ah0hz-mqic7fz09yk3k/web-build_20260515_sp2m/redfin-30-en_US-portrait/video.mp4)
+- [Logcat](https://uniandes-my.sharepoint.com/:t:/g/personal/w_arangoc_uniandes_edu_co/IQAMVgES_ShXTL9lQ3EVGK5mATyuoAvN1599e9BUi85Jmuo?e=h5FXqx)
+
+--- 
