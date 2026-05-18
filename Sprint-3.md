@@ -31,9 +31,11 @@ completando el MVP de la aplicación Vinilos.
 
 ### Reflexión sobre la estimación
 
-> _Agregar texto de reflexión aquí — comparar los puntos planeados vs ejecutados
-> en el Sprint 2, identificar causas de desviación y acciones de mejora para
-> el Sprint 3_
+Durante el Sprint 2 se planearon tres historias de usuario (HU03, HU04 y HU05), cada una con diferentes actividades distribuidas entre los integrantes del equipo. En general, la ejecución fue exitosa, ya que todas las tareas definidas se completaron de acuerdo con lo planificado. Además, la adecuada organización y distribución del trabajo permitió adelantar y completar en su totalidad la HU06, la cual estaba contemplada inicialmente para el siguiente sprint.
+
+En cuanto a desviaciones, no se presentaron diferencias significativas entre lo planeado y lo ejecutado. Por el contrario, el equipo logró optimizar el tiempo disponible y avanzar en actividades futuras, especialmente en procesos relacionados con la identificación de ANRs, análisis de crashes y perfilamiento de la aplicación, los cuales se realizaron de manera eficiente y dentro de los objetivos establecidos.
+
+Como acciones de mejora para el Sprint 3, se acordó mantener la estrategia actual de planeación y distribución de tareas, dado que ha demostrado ser efectiva para el cumplimiento de los objetivos. Adicionalmente, se propone continuar aprovechando la capacidad disponible del equipo para adelantar trabajo de iteraciones futuras cuando sea posible, con el fin de optimizar tiempos, reducir riesgos y fortalecer la estabilidad y rendimiento de la aplicación.
 
 ---
 
