@@ -27,7 +27,7 @@ completando el MVP de la aplicación Vinilos.
 
 ### Gráfica de velocidad
 
-> _Agregar imagen de la gráfica burn down chart del Sprint 2 aquí_
+<img width="1027" height="603" alt="image" src="https://github.com/user-attachments/assets/95214444-08f1-4368-9045-c0e8e89a69ef" />
 
 ### Reflexión sobre la estimación
 
