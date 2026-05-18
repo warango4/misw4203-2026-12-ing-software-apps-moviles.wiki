@@ -123,9 +123,54 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1, 2 y 
 
 ### Optimizaciones aplicadas
 
-> _Agregar detalle de las micro-optimizaciones realizadas en el Sprint 3,
-> por ejemplo: optimizaciones en el formulario de creación de álbum,
-> validaciones eficientes en el ViewModel, manejo de estados de carga y error_
+#### Micro-optimización: invalidación de caché HTTP tras mutaciones
+
+| Categoría | Detalle |
+|---|---|
+| **Problema** | Al crear un álbum (POST `/albums`) o añadir un track (POST `/albums/{id}/tracks`), el caché HTTP de GET `/albums` seguía vigente 60 segundos. El usuario podía volver a la lista inmediatamente después y ver datos desactualizados porque OkHttp servía la respuesta cacheada. |
+| **Solución 1 — `invalidateCache()` en `VinilosServiceAdapter`** | Se guardó una referencia al `Cache` de OkHttp en el `object` singleton y se expuso el método `invalidateCache()`, que llama a `Cache.evictAll()` para borrar todas las entradas. |
+| **Solución 2 — lambda `onMutationSuccess` en `AlbumRepository`** | El repositorio recibe un lambda `onMutationSuccess: () -> Unit = {}` en su constructor. Lo ejecuta inmediatamente después de cada POST exitoso (`createAlbum`, `addTrack`), desencadenando la limpieza del caché. |
+| **Solo tras éxito** | La invalidación ocurre únicamente si el servidor respondió con éxito. Un error de red o HTTP no limpia el caché innecesariamente. |
+| **`VinilosServiceAdapter.kt`** | Agrega campo `httpCache` y método `fun invalidateCache()`. |
+| **`AlbumRepository.kt`** | Constructor extendido con `onMutationSuccess`; llamada agregada en `createAlbum` y `addTrack`. |
+| **`CreateAlbumFragment.kt` · `AddTrackFragment.kt`** | Pasan `VinilosServiceAdapter::invalidateCache` al construir el repositorio. |
+
+---
+
+#### Micro-optimización: `SingleLiveEvent` para errores y éxito
+
+| Categoría | Detalle |
+|---|---|
+| **Problema** | `_albumCreated` y `_error` eran `MutableLiveData` estándar. Al rotar el dispositivo, el Fragment se re-suscribía y recibía el último valor emitido, causando que el mismo Toast de error o éxito apareciera de nuevo, o que `findNavController().popBackStack()` se llamara una segunda vez. |
+| **Solución — `SingleLiveEvent<T>`** | Clase nueva que extiende `MutableLiveData<T>` y usa un `AtomicBoolean` pendiente. El valor se entrega exactamente una vez: el primer observer que llame a `compareAndSet(true, false)` lo consume; los observers posteriores (por rotación) no reciben nada. |
+| **`isLoading` no cambia** | El estado de carga sigue siendo `MutableLiveData<Boolean>` porque re-emitirlo en cada suscripción es correcto: el botón y la barra de progreso deben reflejar el estado actual, no ignorarlo. |
+| **`util/SingleLiveEvent.kt`** | Clase nueva en el paquete `com.misw.vinilos.util`. |
+| **`CreateAlbumViewModel.kt` · `AddTrackViewModel.kt`** | `_albumCreated`, `_trackAdded` y `_error` cambian de `MutableLiveData` a `SingleLiveEvent`. |
+
+---
+
+#### Micro-optimización: `HttpErrorMapper` — mensajes de error amigables
+
+| Categoría | Detalle |
+|---|---|
+| **Problema** | Los ViewModels publicaban `e.message` directamente. Retrofit expone texto técnico como `"HTTP 400 "` (sin descripción), `"Unable to resolve host..."` o `"timeout"` — mensajes que el usuario final no puede interpretar ni actuar sobre ellos. |
+| **Solución — `HttpErrorMapper.toUserMessage(e)`** | Objeto singleton con una función que examina el tipo de excepción y el código HTTP y devuelve un mensaje en español orientado al usuario: 400 → datos inválidos, 404 → recurso no encontrado, 500/503 → error de servidor, `UnknownHostException`/`ConnectException` → sin conexión, `SocketTimeoutException` → solicitud tardó demasiado, cualquier otro → error inesperado. |
+| **Sin dependencia de `Context`** | Los mensajes están en el mapper, no en recursos de strings, para no acoplar el ViewModel a Android. Esto facilita el testing unitario sin Robolectric. |
+| **`util/HttpErrorMapper.kt`** | Clase nueva en el paquete `com.misw.vinilos.util`. |
+| **`CreateAlbumViewModel.kt` · `AddTrackViewModel.kt`** | Reemplazan `_error.value = e.message` por `_error.value = HttpErrorMapper.toUserMessage(e)`. |
+| **`CreateAlbumViewModelTest.kt` · `AddTrackViewModelTest.kt`** | Se actualiza el valor esperado en los tests de error: de `"sin conexion"` a `"Ocurrió un error inesperado."`, reflejando que `IllegalStateException` cae en la rama `else` del mapper. |
+
+---
+
+#### Micro-optimización: validación de URL en el campo cover
+
+| Categoría | Detalle |
+|---|---|
+| **Problema** | El campo `etAlbumCover` solo verificaba que no estuviera vacío. Texto como `"foto"` o `"portada"` pasaba la validación local pero el servidor lo rechazaba con un error HTTP opaco, sin ningún feedback claro al usuario sobre qué campo era incorrecto. |
+| **Solución** | `validateForm()` verifica que la URL comience con `http://` o `https://` antes de habilitar el envío. El error se muestra directamente en `tilAlbumCover.error` con el mensaje `"La URL debe comenzar con http:// o https://"`. |
+| **Solo validación de prefijo** | No se usa `Patterns.WEB_URL` ni parseo completo de URI para no rechazar URLs válidas pero no convencionales (puertos, rutas con parámetros, etc.). El servidor es la fuente de verdad para la validez del recurso. |
+| **`CreateAlbumFragment.kt`** | La rama `else` de la validación del cover se subdivide en: vacío → campo obligatorio, sin prefijo http(s) → URL inválida, correcto → limpia el error. |
+| **`strings.xml`** | Agrega el recurso `create_album_cover_invalid_url`. |
 
 ### Uso de coroutines para evitar ANRs
 
