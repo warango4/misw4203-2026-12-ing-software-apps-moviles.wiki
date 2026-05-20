@@ -31,11 +31,17 @@ completando el MVP de la aplicación Vinilos.
 
 ### Reflexión sobre la estimación
 
+<p align="justify">
 Durante el Sprint 2 se planearon tres historias de usuario (HU03, HU04 y HU05), cada una con diferentes actividades distribuidas entre los integrantes del equipo. En general, la ejecución fue exitosa, ya que todas las tareas definidas se completaron de acuerdo con lo planificado. Además, la adecuada organización y distribución del trabajo permitió adelantar y completar en su totalidad la HU06, la cual estaba contemplada inicialmente para el siguiente sprint.
+</p>
 
+<p align="justify">
 En cuanto a desviaciones, no se presentaron diferencias significativas entre lo planeado y lo ejecutado. Por el contrario, el equipo logró optimizar el tiempo disponible y avanzar en actividades futuras, especialmente en procesos relacionados con la identificación de ANRs, análisis de crashes y perfilamiento de la aplicación, los cuales se realizaron de manera eficiente y dentro de los objetivos establecidos.
+</p>
 
+<p align="justify">
 Como acciones de mejora para el Sprint 3, se acordó mantener la estrategia actual de planeación y distribución de tareas, dado que ha demostrado ser efectiva para el cumplimiento de los objetivos. Adicionalmente, se propone continuar aprovechando la capacidad disponible del equipo para adelantar trabajo de iteraciones futuras cuando sea posible, con el fin de optimizar tiempos, reducir riesgos y fortalecer la estabilidad y rendimiento de la aplicación.
+</p>
 
 ---
 
@@ -78,9 +84,8 @@ Las capas son:
 
 ### Diagrama de paquetes
 
-<img width="800" height="700" alt="Diagrama de Componentes" src="https://github.com/user-attachments/assets/1784971e-e80f-4121-9d01-02dd114d5829" />
+<img width="800" height="700" alt="Diagrama de Paquetes" src="https://github.com/user-attachments/assets/1784971e-e80f-4121-9d01-02dd114d5829" />
 <br><br>
-
 
 ### Diagrama de componentes
 
@@ -158,7 +163,7 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1, 2 y 
 | **Sin dependencia de `Context`** | Los mensajes están en el mapper, no en recursos de strings, para no acoplar el ViewModel a Android. Esto facilita el testing unitario sin Robolectric. |
 | **`util/HttpErrorMapper.kt`** | Clase nueva en el paquete `com.misw.vinilos.util`. |
 | **`CreateAlbumViewModel.kt` · `AddTrackViewModel.kt`** | Reemplazan `_error.value = e.message` por `_error.value = HttpErrorMapper.toUserMessage(e)`. |
-| **`CreateAlbumViewModelTest.kt` · `AddTrackViewModelTest.kt`** | Se actualiza el valor esperado en los tests de error: de `"sin conexion"` a `"Ocurrió un error inesperado."`, reflejando que `IllegalStateException` cae en la rama `else` del mapper. |
+| **`CreateAlbumViewModelTest.kt` · `AddTrackViewModelTest.kt`** | Se actualiza el valor esperado en los tests de error: de `"sin conexión"` a `"Ocurrió un error inesperado."`, reflejando que `IllegalStateException` cae en la rama `else` del mapper. |
 
 ---
 
@@ -174,9 +179,11 @@ El diagrama incluye las siguientes clases implementadas para los Sprints 1, 2 y 
 
 ### Uso de coroutines para evitar ANRs
 
-Todas las llamadas al backend se ejecutan en `Dispatchers.IO` mediante
-`viewModelScope.launch`, garantizando que el hilo principal nunca se bloquea.
+<p align="justify">
+Todas las llamadas al backend se ejecutan en <code>Dispatchers.IO</code> mediante
+<code>viewModelScope.launch</code>, garantizando que el hilo principal nunca se bloquea.
 Para HU07 y HU08, las operaciones POST siguen el mismo patrón:
+</p>
 
 ```kotlin
 fun createAlbum(albumRequest: AlbumRequest) {
@@ -203,16 +210,18 @@ fun createAlbum(albumRequest: AlbumRequest) {
 
 ## Reporte de Perfilamiento
 
+<p align="justify">
 Perfilamiento realizado con Android Profiler sobre las 8 historias de usuario
 implementadas en dispositivos físicos.
+</p>
 
 ### Dispositivos utilizados
 
-| Dispositivo | Version Android | API Level |
-|-------------|-----------------|-----------|
-| _Agregar_   | _Agregar_       | _Agregar_ |
-| _Agregar_   | _Agregar_       | _Agregar_ |
-| _Agregar_   | _Agregar_       | _Agregar_ |
+| Dispositivo                    | Version Android | API Level |
+|--------------------------------|-----------------|-----------|
+| Xiaomi Redmi Note 8            | Android 10      | API 29    |
+| Samsung SM-A057M (Galaxy A05s) | Android 14      | API 34    |
+| Emulador Android Studio        | Android 7.0     | API 24    |
 
 ### Resultados por historia de usuario
 
@@ -238,15 +247,15 @@ implementadas en dispositivos físicos.
 
 #### HU06 — Detalle de coleccionista
 
-- [Perfilamiento-HU06](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Perfilamiento-HU06)cas_
+- [Perfilamiento-HU06](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Perfilamiento-HU06)
 
 #### HU07 — Crear un álbum
 
-> _Agregar captura del profiler y métricas_
+> _Agregar enlace o captura del profiler y métricas aquí_
 
 #### HU08 — Asociar tracks con un álbum
 
-> _Agregar captura del profiler y métricas_
+> _Agregar enlace o captura del profiler y métricas aquí_
 
 ---
 
@@ -291,14 +300,14 @@ curl -X POST "https://vinyls-backend-miso-01cdf4b5b598.herokuapp.com/albums" \
 
 **Campos del body (request):**
 
-| Campo         | Tipo   | Obligatorio | Descripcion                        |
-|---------------|--------|:-----------:|------------------------------------|
-| `name`        | String | Si          | Nombre del álbum                   |
-| `cover`       | String | Si          | URL de la imagen de portada        |
-| `releaseDate` | String ISO 8601 | Si | Fecha de lanzamiento          |
-| `description` | String | Si          | Descripción del álbum              |
-| `genre`       | String | Si          | Género musical                     |
-| `recordLabel` | String | Si          | Sello discográfico                 |
+| Campo         | Tipo            | Obligatorio | Descripcion                  |
+|---------------|-----------------|:-----------:|------------------------------|
+| `name`        | String          | Si          | Nombre del álbum             |
+| `cover`       | String          | Si          | URL de la imagen de portada  |
+| `releaseDate` | String ISO 8601 | Si          | Fecha de lanzamiento         |
+| `description` | String          | Si          | Descripción del álbum        |
+| `genre`       | String          | Si          | Género musical               |
+| `recordLabel` | String          | Si          | Sello discográfico           |
 
 ---
 
