@@ -13,7 +13,7 @@ completando el MVP de la aplicación Vinilos.
 
 ### Semana 7: [Grabacion Semana 7](https://uniandes-my.sharepoint.com/:v:/g/personal/w_arangoc_uniandes_edu_co/IQAr72hqWntJT4L498jitNv6AWUUfPnjgIV1BeEDN2NrKVw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=hHmvxj)
 
-### Semana 8: [Grabacion Semana 8](REEMPLAZAR_CON_LINK_REAL)
+### Semana 8: [Grabacion Semana 8](https://uniandes-my.sharepoint.com/:v:/g/personal/w_arangoc_uniandes_edu_co/IQBT7qTf9wDcR5aTneqXNJwpAcAzms2IKZ0e2vvr03rWeTI?e=SK9mXj&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 ---
 
