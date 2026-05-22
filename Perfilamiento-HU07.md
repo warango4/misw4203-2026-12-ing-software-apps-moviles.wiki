@@ -4,7 +4,8 @@
 
 ### Live View
 
-> _Agregar captura del Live View aquí_
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/45668aee-bd0d-4ed5-8eac-e26c17ed0de5" />
+
 
 **Duración de la sesión:** 89.83 segundos — cubre el arranque en el catálogo
 de álbumes, la navegación al formulario de creación, el llenado de todos los
@@ -60,7 +61,8 @@ que el envío asíncrono funciona correctamente y no bloquea el hilo principal.
 
 ### Memory (Java/Kotlin Allocations)
 
-> _Agregar captura del Memory Profiler aquí_
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/179990e2-9bde-441d-99a5-66ee8ed131ac" />
+
 
 **Duración de la sesión:** 98.35 segundos.
 
@@ -136,7 +138,8 @@ que el envío asíncrono funciona correctamente y no bloquea el hilo principal.
 
 ### Live View
 
-> _Agregar captura del Live View aquí_
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/ca6d6c2a-fac6-45e1-bb2e-0e1258608bc1" />
+
 
 **Duración de la sesión:** 43.42 segundos — cubre el arranque en el catálogo
 de álbumes, la navegación al formulario de creación, el llenado de todos los
