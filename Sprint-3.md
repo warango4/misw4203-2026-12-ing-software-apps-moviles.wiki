@@ -251,11 +251,11 @@ implementadas en dispositivos físicos.
 
 #### HU07 — Crear un álbum
 
-> _Agregar enlace o captura del profiler y métricas aquí_
+- [Perfilamiento-HU07](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Perfilamiento-HU07)
 
 #### HU08 — Asociar tracks con un álbum
 
-> _Agregar enlace o captura del profiler y métricas aquí_
+- [Perfilamiento-HU08](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Perfilamiento-HU08)
 
 ---
 
