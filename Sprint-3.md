@@ -221,7 +221,6 @@ implementadas en dispositivos físicos.
 |--------------------------------|-----------------|-----------|
 | Xiaomi Redmi Note 8            | Android 10      | API 29    |
 | Samsung SM-A057M (Galaxy A05s) | Android 14      | API 34    |
-| Emulador Android Studio        | Android 7.0     | API 24    |
 
 ### Resultados por historia de usuario
 
