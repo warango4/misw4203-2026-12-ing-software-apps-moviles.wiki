@@ -203,8 +203,7 @@ fun createAlbum(albumRequest: AlbumRequest) {
 
 ### Análisis de accesibilidad
 
-> _Agregar reporte del análisis de accesibilidad realizado con TalkBack y
-> el AccessibilityScanner de Google sobre las 8 historias de usuario_
+- [Análisis de accesibilidad](https://github.com/warango4/misw4203-2026-12-ing-software-apps-moviles/wiki/Análisis-de-accesibilidad)
 
 ---
 
