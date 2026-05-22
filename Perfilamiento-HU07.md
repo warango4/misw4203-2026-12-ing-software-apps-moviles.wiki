@@ -194,7 +194,8 @@ pantalla de consulta.
 
 ### Memory (Java/Kotlin Allocations)
 
-> _Agregar captura del Memory Profiler aquí_
+<img width="852" height="301" alt="image" src="https://github.com/user-attachments/assets/f91c8c32-c527-4c1c-a7b6-1ec7279cbe21" />
+
 
 **Duración de la sesión:** 109.58 segundos — la sesión más larga del proyecto,
 capturando el flujo completo: carga del formulario, llenado campo por campo
